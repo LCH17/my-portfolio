@@ -909,6 +909,12 @@
 
 
     .spot-sketch{float:right;width:clamp(64px,30%,104px);aspect-ratio:1;margin:-4px -5px 4px 8px;background-size:512% 512%;background-repeat:no-repeat;mix-blend-mode:multiply}
+    .bk-info{display:flow-root}
+    .bk-sketch{width:clamp(64px,29%,100px);margin:0 0 6px 10px;float:right}
+    .bk-art-pending{float:right;color:var(--ink-secondary);font-size:10px;margin:0 0 5px 6px}
+    .bk-art-source{display:inline-block;font-size:11px;color:var(--ink-secondary);margin:5px 0 0;text-decoration:underline}
+    .bk-info .order-note{clear:none;overflow-wrap:anywhere}
+    @media(max-width:360px){.bk-sketch{width:56px}}
     .tl-title{overflow-wrap:anywhere;min-width:0}
     .tl-card{display:flow-root;min-width:0}
     .tl-actions{clear:both}
@@ -1107,7 +1113,8 @@
           {"name":"Ginger Farm Kitchen","tag":"One Nimman 內","note":"步行即達，農場直送質感泰菜，不想叫車時的首選。","q":"Ginger Farm Kitchen One Nimman Chiang Mai"},
           {"name":"Chawee","tag":"餐廳・需預約","note":"城北僅 4–5 桌的主廚私房泰菜（週一有開、週二公休）。","q":"Chawee Chiang Mai"},
           {"name":"Saiyut & Doctor Sai Kitchen","tag":"餐廳","note":"精緻傳統泰國宮廷菜與手工前菜拼盤（週一有開）。","q":"Saiyut and Doctor Sai Kitchen Chiang Mai"},
-          {"name":"Kao Soy Nimman","tag":"尼曼 7 巷","note":"步行可達的熱門泰北咖哩麵，想簡單吃很方便。","q":"Kao Soy Nimman Chiang Mai"}
+          {"name":"Kao Soy Nimman","tag":"尼曼 7 巷","note":"步行可達的熱門泰北咖哩麵，想簡單吃很方便。","q":"Kao Soy Nimman Chiang Mai"},
+          {"name":"麥當勞 McDonald’s Nimman","tag":"宵夜備選","q":"McDonald's Nimman Chiang Mai","note":"尼曼路 32/1 號，官方標示 24 小時。買完藥妝或回飯店前若有胃口再試，不增加正式行程。","recommend":"泰國武士豬肉堡（Samurai Pork Burger，照燒豬肉餅），想試在地炸雞飯也可看當日菜單。","source":"https://www.mcdonalds.co.th/mcDelivery/category/burger?lang=en"}
         ],
         backupSpots: [
           {"name":"One Nimman","note":"磚紅廣場、選物店，適合有空再逛。","q":"One Nimman Chiang Mai"},
@@ -1342,7 +1349,8 @@
           {"name":"Pier 21 美食街","tag":"Terminal 21 5F","note":"高 CP 值冷氣美食街，想一次點多樣泰國小吃很方便。","q":"Pier 21 Terminal 21 Bangkok"},
           {"name":"Tiewsri 船麵","q":"Tiewsri Boat Noodle Asok Branch Bangkok","note":"抵達晚就移為備選；通常 16:00 關門，不能當晚餐。","tag":"備選"},
           {"name":"GAPOW TAPAE","q":"GAPOW TAPAE Sukhumvit 23 Bangkok","note":"16:00–20:00 晚餐時段，若第一天太累可另找平日白天吃。","tag":"備選"},
-          {"name":"Kub Kao Kub Pla","q":"Kub Kao Kub Pla One Bangkok","note":"One Bangkok 若有空才順路。","tag":"備選"}
+          {"name":"Kub Kao Kub Pla","q":"Kub Kao Kub Pla One Bangkok","note":"One Bangkok 若有空才順路。","tag":"備選"},
+          {"name":"KFC Terminal 21 Asok","tag":"速食備選","q":"KFC Terminal 21 Asok","note":"Terminal 21 五樓 5021–5022，商場 10:00–22:00。就在 Pier 21 附近，晚餐可替換，不另跑店。","recommend":"泰式酸辣炸雞飯（Spicy Chicken Rice Bowl / ข้าวยำไก่แซ่บ），再試 WingZ Zabb 酸辣雞翅。","source":"https://www.kfc.co.th/menu/rice-bowls"}
         ],
         backupSpots: [
           {"name":"One Bangkok／曼谷藝術雙年展","q":"One Bangkok","note":"雙年展順帶看；2026/10/29–2027/2/28，若改去則取代 Phrom Phong，不來回跨區。","tag":"替換","source":"https://www.onebangkok.com/en/whats-happening/bangkok-art-biennale-2026/"},
@@ -1425,7 +1433,8 @@
           {"name":"Thong Smith 船麵","tag":"Siam Paragon","note":"精品和牛船麵，逛完百貨直接吃最省力。","q":"Thong Smith Siam Paragon Bangkok"},
           {"name":"Nara Thai Cuisine","tag":"CentralWorld","note":"穩健不踩雷的經典質感泰菜。","q":"Nara Thai Cuisine CentralWorld Bangkok"},
           {"name":"Somtum Der","tag":"必比登東北菜","note":"Sala Daeng 知名伊善東北料理與炸雞。","q":"Somtum Der Bangkok"},
-          {"name":"Pang Cha","tag":"米其林推薦冰品","note":"招牌泰奶剉冰，Siam Paragon / CentralWorld 皆有分店。","q":"Pang Cha Siam Paragon Bangkok"}
+          {"name":"Pang Cha","tag":"米其林推薦冰品","note":"招牌泰奶剉冰，Siam Paragon / CentralWorld 皆有分店。","q":"Pang Cha Siam Paragon Bangkok"},
+          {"name":"Taco Bell Siam Paragon","tag":"速食備選","q":"Taco Bell Siam Paragon","note":"Siam Paragon G 樓 Food Hall，公開營業 10:00 起。逛 Siam 時順路試，可兩人分一份，晚餐不必連吃。","recommend":"Wongnai 評論推薦 Naked Chicken Taco（炸雞當外皮，內填生菜、番茄與起司）或 Crunchy Taco。","source":"https://www.wongnai.com/restaurants/394852Au-taco-bell-siam-paragon"}
         ],
         backupSpots: [
           {"name":"MADBACON","q":"MADBACON Ari Bangkok","note":"Ari 選物小店、插畫與玩具，視現場時間。","tag":"備選"},
@@ -1690,6 +1699,31 @@ function saveDaily(box,id){
       const pos=n=>(n*102.4+1.2)/4.12;
       return `<span aria-hidden="true" class="spot-sketch" style="background-image:url('./sketch-${sheet}.jpg');background-position:${pos(index%5)}% ${pos(Math.floor(index/5)%5)}%"></span>`;
     }
+    const backupArt = {"Ginger Farm Kitchen One Nimman Chiang Mai":[0,"https://www.wongnai.com/restaurants/310027uK-ginger-farm-kitchen-one-nimman/photos/4470105a0bfa4e05be2a034037e51d5a",false],"Chawee Chiang Mai":[1,"https://www.wongnai.com/restaurants/2942943wi-chawee-%E0%B8%89%E0%B8%A7%E0%B8%B5-%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88",false],"Saiyut and Doctor Sai Kitchen Chiang Mai":[2,"https://guide.michelin.com/th/th/chiang-mai-region/chiang-mai/restaurant/saiyut-and-doctor-sai-kitchen",false],"Kao Soy Nimman Chiang Mai":[3,"https://www.bigfang.tw/blog/post/kao-soy-nimman-chiangmai",false],"Chicken Rice Koyi Chiang Mai":[4,"https://www.tyouqu.com/ChiangMai/169/1059/1.html",false],"Cherng Doi Roast Chicken Chiang Mai":[5,"https://www.tyouqu.com/ChiangMai/169/1159/1.html",false],"Mooyim JimJum Hotpot Restaurant Chiang Mai":[6,"https://www.chictrip.com.tw/?action=poiInfo&poiId=337eebec-cfda-41a6-9de0-4a1f26f8406c",false],"Jaan Joor Chiang Mai":[7,"https://www.chope.co/bangkok-restaurants/restaurant/jaan-joor-chiang-mai",false],"Baan Landai Fine Thai Cuisine 252/13 Phra Pok Klao Road Chiang Mai":[8,"https://www.lemon8-app.com/%40visitmysavedplaces/7148689283883303426?region=sg",false],"Graph Cafe Chiang Mai Old City":[9,"https://www.wongnai.com/reviews/3645058268b64a19b273e5539f80c785",false],"Magnolia Cafe Chiang Mai":[10,"https://magnoliacnx.com/",false],"Euang Kam Sai Chiang Mai":[11,"https://www.wongnai.com/reviews/11fd4d22ef5e4c26ae8df6576ad7c104",false],"SP Chicken Chiang Mai":[12,"https://fanclubthailand.co.uk/12-michelin-recommended-restaurants-to-try-in-chiang-mai/",false],"Fern Forest Cafe Chiang Mai":[13,"https://www.wongnai.com/reviews/d768cd057ad84c4eb920977c567f8fd1",false],"Regina's Ice Cream Chiang Mai":[14,"https://wheretoeat.com.sg/review/reginas-ice-cream-chiang-mai/",false],"Brewginning Coffee Chiang Mai":[15,"https://www.lemon8-app.com/%40cookie.nnc/7331985749497168386?region=th",false],"Ekachan The Wisdom of Ethnic Cuisine Chiang Mai":[16,"https://the-city.asia/articles/mishlenovskiy-restoran-v-chiangmae-ekachan",false],"Lung Khajohn Wat Ket Chiang Mai":[17,"https://food.trueid.net/detail/PlMq3wn3q1wl",false],"Tue Ka Ko Na Prince Chiang Mai":[18,"https://the-city.asia/articles/mishlenovskiy-restoran-v-chiangmae-tue-ka-ko-na-prince",false],"Woo Cafe Art Gallery Lifestyle Shop Chiang Mai":[19,"https://www.thebohoguide.com/bohemian-hotspots/asia-thailand-chiang-mai-woo-cafe-and-art-gallery/",false],"ผัดไทย 5 รส ท่าแพ ช้างม่อย ซอย 3 เชียงใหม่":[20,"https://www.wongnai.com/reviews/c93bb67dbdb8454ba982eb25ac6579e6",false],"HIDELAND.cnx Chiang Mai":[21,"https://th.trip.com/moments/detail/chiang-mai-209-15425198?locale=th-TH",false],"PAD THAI ONE @ THAPAE GATE 277 Tha Phae Road Chiang Mai":[22,"https://www.changpuakmagazine.com/en-article/TOP-5/270091/",false],"Deck One Chiang Mai":[23,"https://www.wongnai.com/reviews/86c2b36bb22142b39c4b67ad503a523d",false],"The Baristro Asian Style Chiang Mai":[24,"https://www.lemon8-app.com/%40muchumatcha/7464479647171232264?region=th",false],"Have a Zeed Terminal 21 Asoke Bangkok":[25,"https://www.wongnai.com/restaurants/11627rR-have-a-zeed-%E0%B9%81%E0%B8%AE%E0%B8%9F%E0%B8%AD%E0%B8%B0%E0%B8%8B%E0%B8%B5%E0%B9%8A%E0%B8%94-terminal-21-%E0%B8%8A%E0%B8%B1%E0%B9%89%E0%B8%994",false],"Sri Trat Restaurant & Bar Bangkok":[26,"https://ameblo.jp/bangkok-housewife/entry-12891676000.html",false],"Baan Ying Terminal 21 Bangkok":[27,"https://www.baanyingfamily.com/store/p47/%E0%B8%81%E0%B8%B8%E0%B9%89%E0%B8%87%E0%B8%84%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B8%9E%E0%B8%A3%E0%B8%B4%E0%B8%81.html",false],"Pier 21 Terminal 21 Bangkok":[28,"https://www.terminal21.co.th/asok/shop/detail/th/670/%E0%B8%81%E0%B8%B4%E0%B8%99%E0%B8%94%E0%B8%B5",false],"Tiewsri Boat Noodle Asok Branch Bangkok":[29,"https://tabelog.com/thailand/A5601/A560114/56003975/",false],"GAPOW TAPAE Sukhumvit 23 Bangkok":[30,"https://www.wongnai.com/reviews/e8e123fa46764a93a809efab43aeb49e",false],"Kub Kao Kub Pla One Bangkok":[31,"https://ca.trip.com/moments/detail/bangkok-191-119645648/",false],"Tanbo Chicken Rice Yaowarat Bangkok":[32,"https://fridaybangkok.com/v/tanbochickenrice",false],"Khao Moo Daeng Si Morakot Bangkok":[33,"https://www.wongnai.com/reviews/2e7833d1df9c473898c03316bc9933bd",false],"NAAM 1608 Bangkok":[34,"https://www.wongnai.com/restaurants/880895Ma-naam-1608-naam-1608/photos/3429589f8c6b4e0d9ac99982ebca00c3",false],"Baan Rim Naam Songwat Bangkok":[35,"https://www.lemon8-app.com/%40mjakkarin/7471605550418084359?region=th",false],"FV Song Wat Bangkok":[36,"https://www.lemon8-app.com/%40ardmeandyou/7368463027093553665?region=th",false],"Groob Glace Bangkok":[37,"https://www.masalathai.com/food/beaming-for-something-chilled-with-a-twist-weve-got-the-inside-scoop-on-how-to-stay-cool-this-season-with-masalas-curated-picks-of-unconventional-ice-creams-worth-the-melt",false],"TumLubThai Khanom Krok Bangkok":[38,"https://restaurantguru.com/TumLubThai-Khanom-Krok-Bangkok",false],"Nay Mong Hoi Thod Bangkok":[39,"https://tw.trip.com/moments/detail/bangkok-191-128387240/",false],"Krua Apsorn Dinso Bangkok":[40,"https://pantip.com/topic/43696587",false],"Here Hai Restaurant Bangkok":[41,"https://www.rexby.com/worldpitou/ttd/delicious-thai-cuisine-in-bangkok",false],"Tang Sui Heng Phochana Bangkok":[42,"https://www.wongnai.com/restaurants/331690fS-%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%8B%E0%B8%B8%E0%B9%88%E0%B8%A2%E0%B9%80%E0%B8%AE%E0%B8%87%E0%B9%82%E0%B8%A0%E0%B8%8A%E0%B8%99%E0%B8%B2-tung-sui-heng-stadium-one/photos/8bc4fa9fd94944998239630b2a3bd0f0",false],"Thong Smith Siam Paragon Bangkok":[43,"https://www.ryoiireview.com/restaurant/view/11303",false],"Nara Thai Cuisine CentralWorld Bangkok":[44,"https://www.wongnai.com/reviews/1eb853361bb141938a7443c08cc7dce1",false],"Somtum Der Bangkok":[45,"https://www.tasteatlas.com/somtum-der",false],"Pang Cha Siam Paragon Bangkok":[46,"https://food.trueid.net/detail/R5ola0lo61Lj",false],"Magic Food Point Suvarnabhumi Airport":[47,"https://tldrlss.com/ko/article/2024/06/bangkok-suvarnabhumi-airport-intro/",false],"Suvarnabhumi Airport":[98,"https://www.vietnamairlines.com/jp/ja/plan-book/travel/travel-guide/san-bay-bangkok-suvarnabhumi",false],"McDonald's Nimman Chiang Mai":[49,"https://www.pinterest.com/pin/mcdonalds-thailand-specialty-the-samurai-pork-burger-jammed-with-teriyakiglazed-pork--450641506469937116/",false],"KFC Terminal 21 Asok":[50,"https://salehere.co.th/kfc/promotions/update-price-kfc",false],"Taco Bell Siam Paragon":[51,"https://travel.trueid.net/detail/9ep98WyW2ZAv",false],"One Nimman Chiang Mai":[52,"https://www.bigfang.tw/blog/post/one-nimman-chiangmai",false],"PLAYWORKS Shop Chiang Mai":[53,"https://app.fourgle.com/contents/64c7ea25ef24dfb1bc2b8e39",false],"Think Park Chiang Mai":[54,"https://www.bigfang.tw/blog/post/think-park-chiangmai",false],"Graph Contemporary Chiang Mai":[55,"https://asiancoffeemap.com/guides/best-cafes-in-chiang-mai",false],"Nimman Hill MAYA Chiang Mai":[56,"https://www.sawadiscovery.com/where-to-party-in-chiang-mai",false],"Elephant Jungle Sanctuary Chiang Mai Feed Me":[57,"https://experiences.travel.rakuten.co.jp/experiences/22367",false],"The Nimman Hotel Chiang Mai":[58,"https://www.thenimmanhotel.com/",false],"Wat Umong Suan Phutthatham Chiang Mai":[59,"https://www.gettyimages.com/",false],"Gallery Seescape Chiang Mai":[60,"https://www.tyouqu.com/ChiangMai/169/541/1.html",false],"The Mellowship Jazz Club Chiang Mai":[61,"https://www.timeout.com/chiang-mai/things-to-do/warm-up-for-new-years-eve-at-the-mellowships-jazz-party",false],"Wingman Music Bar Chiang Mai":[62,"https://www.eatingoutmap.com/prohibition",false],"Wat Phan Tao Chiang Mai":[63,"https://www.gettyimages.com/",false],"Three Kings Monument Chiang Mai":[64,"https://www.gettyimages.com/",false],"Grandma's Home Cooking School Chiang Mai":[65,"https://www.kkday.com/ko/product/20923-chiang-mai-culinary-course-at-grandmas-home-cooking-school-thailand",false],"Moment's Notice Jazz Club Chiang Mai":[66,"https://brunch.co.kr/%40writermonet/457",false],"North Gate Jazz Co-Op Chiang Mai":[67,"https://www.bucketlistly.blog/posts/chiang-mai-best-things-to-do",false],"Wat Suan Dok Chiang Mai":[68,"https://www.aleenta.com/blog/wat-suan-dok/",false],"Warorot Market Chiang Mai":[69,"https://mindtrip.ai/attraction/chiang-mai/warorot-market-kad-luang/at-Ns6Dnma8",false],"Thapae East Chiang Mai":[70,"https://www.lonelyplanet.com/articles/where-to-go-for-live-music-in-chiang-mai",false],"Kad Dhara Dhevi Chiang Mai":[71,"https://you.ctrip.com/sight/chiangmai209/110373.html",false],"Jing Jai Market Chiang Mai":[72,"https://money.udn.com/money/story/123060/9291529",false],"Good Goods Jing Jai Market Chiang Mai":[73,"https://th.trip.com/guide/attraction/chiang-mai-walking-street.html",false],"Charoen Rat Road Chiang Mai":[74,"https://www.routard.com/fr/mag/reportage/a/thailande-chiang-mai-la-rose-du-nord",false],"TCDC Chiang Mai":[75,"https://www.tcdc.or.th/en/tcdc-chiangmai/about",false],"Chang Moi Road Rattan Street Chiang Mai":[76,"https://www.taithaione.com/tw/article/1400",false],"MAIIAM Contemporary Art Museum Chiang Mai":[77,"https://divisare.com/projects/327479-all-zone-soopakorn-srisakul-maiiam-contemporary-art-museum",false],"One Bangkok":[78,"https://www.gettyimages.com/",false],"1981 Soul&Sold Ramkhamhaeng Bangkok":[79,"https://cheezelooker.com/web/article/CHZ260300001",false],"EmQuartier Bangkok":[80,"https://www.arrivalguides.com/en/Travelguide/BANGKOK/shopping/emquartier-134627",false],"EMSPHERE Bangkok":[81,"https://www.tripadvisor.it/Attraction_Review-g293916-d26830544-Reviews-Emsphere-Bangkok.html",false],"Benjakitti Forest Park Bangkok":[82,"https://www.architecturalrecord.com/articles/17039-newsmaker-kongjian-yu-says-landscape-is-a-matter-of-survival",false],"Road of Cinnamon Bangkok":[83,"https://www.tukme.co/products/the-secrets-of-china-town?srsltid=AfmBOoqFla1n1zwwqmh751Na4h9mrt0BZ_ukodkHLY93uxazHdtk5oHh",false],"FRANK. Song Wat Bangkok":[84,"https://mindtrip.ai/attraction/bangkok-thailand/frank-garcon/at-4in1Ex5i",false],"Songwat Lane Bangkok":[85,"https://www.svd.se/a/1M1LvM/song-wat-bangkoks-coolaste-kvarter",false],"Hong Sieng Kong Bangkok":[86,"https://www.tatlerasia.com/lifestyle/travel/the-cultural-wanderers-guide-to-bangkok-thailand",false],"Wat Pho Bangkok":[87,"https://experiences.myrealtrip.com/products/3886344",false],"Mother Roaster Talat Noi Bangkok":[88,"https://blogdo.tistory.com/entry/%ED%83%9C%EA%B5%AD-%EB%B0%A9%EC%BD%95-%EB%B0%A9%EC%BD%95-%EC%84%B1%EC%88%98%EB%8F%99-%EC%98%AC%EB%93%9C%ED%83%80%EC%9A%B4-%EB%94%B8%EB%9E%8F%EB%84%88%EC%9D%B4-%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0",false],"Akirart Cafe Studio Bangkok":[89,"https://www.travelerluxe.com/article/desc/190003005",false],"回程交通提醒":[90,"https://mindtrip.ai/attraction/bangkok-thailand/sukhumvit-mrt-station/at-0JYX4M5i",false],"Vanich House Bangkok":[91,"https://readthecloud.co/vanich-house/",false],"MADBACON Ari Bangkok":[92,"https://www.numeronetherlands.com/fashion/beyond-the-mall-bangkoks-6-hottest-fashion-collectives",false],"Himeko Ari Bangkok":[93,"https://www.lemon8-app.com/%40tteokbokkkiii/7543939595260707349?region=sg",false],"Wat Mahathat Ayutthaya":[94,"https://www.gettyimages.com/",false],"ICONSIAM Bangkok":[95,"https://mstiran.com/attractions/6053-%D8%A8%D8%B1%D8%AA%D8%B1%DB%8C%D9%86-%D9%85%D8%B1%D8%A7%DA%A9%D8%B2-%D8%AE%D8%B1%DB%8C%D8%AF-%D8%A8%D8%A7%D9%86%DA%A9%D9%88%DA%A9-%D8%A8%D8%AE%D8%B4-%D8%A7%D9%88%D9%84",false],"Hua Takhe Old Market Lat Krabang Bangkok":[96,"https://travel.kapook.com/view293058.html",false],"Gourmet Market Terminal 21 Bangkok":[97,"https://4travel.jp/os_shisetsu/10456712",false],"Nimman House Thai Massage Chiang Mai":[99,"https://www.tagthai.com/explore/p/4-chiang-mai-massage-and-spa-places-to-get-relaxed-during-trip",false],"Fah Lanna Spa Nimman Chiang Mai":[100,"https://fahlanna.com/",false],"Sense Garden Massage & Spa Chiang Mai":[101,"https://www.tripadvisor.com.au/Attraction_Review-g293917-d14145272-Reviews-Sense_Garden_Massage_Spa-Chiang_Mai.html",false],"BURI DHARA SPA Chiang Mai":[102,"https://www.monkeytravel.com/th/en/product/product_detail.php?product_id=1076871133",false],"Chinola Massage Chiang Mai":[103,"https://triple.guide/attractions/7c8dc4a1-e492-4c44-b987-bf2abae03490",false],"Ziri Massage and Spa Chiang Mai":[104,"https://kr.trip.com/moments/detail/chiang-mai-209-129018521/",false],"Antique Massage Chiangmai Chiang Mai":[105,"https://www.tripadvisor.com/Attraction_Review-g293917-d26839768-Reviews-Antique_Massage_And_Spa_Chiangmai-Chiang_Mai.html",false],"Nirand Naam Spa Away Chiang Mai Thapae Resort":[106,"https://www.klook.com/zh-TW/activity/80191-spa-yoga-experience-away-chiang-mai-thapae-resort/",false],"The Home Massage and Spa At Ragang Chiang Mai":[107,"https://www.tripadvisor.com.au/Attraction_Review-g293917-d12142185-Reviews-The_Home_Massage_And_Spa-Chiang_Mai.html",false],"Makkha Health & Spa Bangkok Sukhumvit 21":[108,"https://www.tripadvisor.in/Attraction_Review-g293916-d27429024-Reviews-Makkha_Health_Spa_bts_Asok-Bangkok.html",false],"Health Land Spa Asoke Bangkok":[109,"https://www.monkeytravel.com/th/en/product/product_detail.php?product_id=1076867271",false],"Let's Relax Spa Terminal 21 Asok Bangkok":[110,"https://classpass.com/studios/lets-relax-terminal-21-bangkok",false],"Baan Landai Fine Thai Cuisine Chiang Mai":[8,"https://www.lemon8-app.com/%40visitmysavedplaces/7148689283883303426?region=sg",false]};
+    function backupArtRecord(item){ return backupArt[item.q||item.name]; }
+    const BACKUP_ART_AVAILABLE=[1,2,4,5,6];
+    const BACKUP_ART_FIXES={7:0,14:1,23:3,47:4};
+    function backupSketch(item){
+      const art=backupArtRecord(item); if(!art)return '';
+      const id=art[0], tile=id%16, sheet=Math.floor(id/16)+1;
+      let file='backup-art-'+sheet+'.jpg',grid=4,n=tile;
+      if(id===19){file='backup-art-woo.jpg';grid=1;n=0;}
+      else if(Object.prototype.hasOwnProperty.call(BACKUP_ART_FIXES,id)){file='backup-art-fixes.jpg';grid=3;n=BACKUP_ART_FIXES[id];}
+      else if(!BACKUP_ART_AVAILABLE.includes(sheet))return '<small class="bk-art-pending">插圖待補</small>';
+      const x=grid===1?0:(n%grid)*100/(grid-1), y=grid===1?0:Math.floor(n/grid)*100/(grid-1);
+      return `<span class="spot-sketch bk-sketch" role="img" aria-label="${item.name} 插圖" style="background-image:url('./${file}');background-size:${grid*100}% ${grid*100}%;background-position:${x}% ${y}%"></span>`;
+    }
+    function backupPhotoLink(item){
+      const art=backupArtRecord(item); if(!art)return '';
+      const [id,src,uncertain]=art; const label=id===14?'實拍與評論（插圖依描述重繪）':uncertain?'菜色資料（插圖為風味示意）':'實照參考';
+      return src?`<a class="bk-art-source" href="${src}" target="_blank" rel="noopener">${label} ↗</a>`:'';
+    }
+    function backupMealNotes(f,d,j){
+      if(f.recommend)return `<div class="order-note"><b>推薦點法</b> ${f.recommend}</div>`;
+      const id=alternateMeals[d.day-1]?.[j];
+      return Number.isInteger(id)?mealNotes([id],true,true):'';
+    }
+
     function renderOverview() {
       document.getElementById("headerTitle").textContent = "行程總覽";
       const filtered = DAYS.filter(d => {
@@ -1786,8 +1820,10 @@ function saveDaily(box,id){
           <div class="massage-intro">${list.length ? "晚餐後視體力決定，完全不需要每天按摩；若有預約，可在下方勾選。不計入正式行程與餐廳預約進度。" : "返台日：預留退房與機場時間，不另安排按摩。"} </div>
           ${list.map(s=>`<div class="bk-item">
             <div class="bk-info">
+              ${backupSketch(s)}
               <div class="bk-top"><span class="bk-name">${s.name}</span><span class="badge b-relax">按摩備選</span></div>
               <div class="bk-note">${s.note}</div>
+              ${backupPhotoLink(s)}
               ${s.source ? `<a class="chip-btn" href="${s.source}" target="_blank" rel="noopener">店家資訊 ↗</a>` : ""}
               <label class="massage-check"><input type="checkbox" ${saved[s.id] ? "checked" : ""} onchange="saveOptionalSpa(this,'${s.id}')"> 已確認／預約（選配）</label>
             </div>
@@ -1819,7 +1855,7 @@ function saveDaily(box,id){
   "陶甕脆皮烤豬先點小份，想多試一道再加烤雞。",
   "冰美式（Iced Americano），午餐後想喝清爽一點就選它。",
   "先取德式香腸、火腿各一點，最後看看甜點台有沒有蘋果派。",
-  "先問比利時巧克力口味，當天有供應再點。",
+  "暖餅乾搭比利時巧克力冰淇淋、巧克力醬與焦糖（偏甜，兩人分食），依當日供應。",
   "泰北雞肉碎沙拉（Larb Gai）配香草炒牛肉。想吃燉菜再選杭萊豬肉。",
   "脆皮豬配青咖哩，兩人分食可再加一盤時蔬。",
   "牛肉沙嗲、醬油蛋，訂位時先問當日菜單。",
@@ -1828,7 +1864,7 @@ function saveDaily(box,id){
   "白斬雞與炸雞雙拼飯，配例湯。",
   "招牌烤雞（Gai Yang）＋炸青木瓜沙拉（Som Tam Tod），再配一份糯米飯。",
   "陶鍋先選豬肉、蔬菜，想吃海鮮再加蝦。",
-  "蝦油炒大蝦配白飯，另問當季炒菜。",
+  "香草炒牛肉（插圖款），也可點米其林推薦的蝦油與辣椒醬炒大蝦配白飯。",
   "紅酒醬豬肋排、蟹肉煎蛋，兩人分食。",
   "單品咖啡搭藍莓乳酪蛋糕。",
   "海鮮椰奶湯搭鴨肉料理。",
@@ -1883,12 +1919,12 @@ function saveDaily(box,id){
     const venueNames={"3": "ROAST8RY", "77": "OBG", "15": "Monday__attack", "48": "Tiewsri", "59": "Pier 21", "49": "GAPOW TAPAE", "50": "Have a Zeed", "51": "Rong Klan Nuea", "63": "NAAM 1608", "52": "Hong Sieng Kong", "53": "Vanich House"};
     const googleDishes=[1, 5, 6, 11, 13, 14, 15, 19, 20, 51, 56];
 
-    function mealNotes(ids,compact=false){
+    function mealNotes(ids,compact=false,noSketch=false){
       if(!ids)return '';
       return '<div class="order-note">'+ids.map(id=>{
         const name=!compact && venueNames[id]?venueNames[id]+' · ':'';
         const label=dishLinks[id]?'<a target="_blank" rel="noopener" href="'+dishLinks[id]+'">參考 ↗</a>':googleDishes.includes(id)?'<small>Google 地圖</small>':'<small>現場確認</small>';
-        return '<div>'+(scenicMeals.includes(id)||compact?dishSketch(id):'')+'<b>'+name+(id===53?'提醒':'推薦點法')+'</b> '+dishes[id]+' '+label+'</div>';
+        return '<div>'+(!noSketch&&(scenicMeals.includes(id)||compact)?dishSketch(id):'')+'<b>'+name+(id===53?'提醒':'推薦點法')+'</b> '+dishes[id]+' '+label+'</div>';
       }).join('')+'</div>';
     }
     function renderDaily() {
@@ -1971,18 +2007,20 @@ function saveDaily(box,id){
 
         <div class="sec-head">
           <div class="sec-title">本日備選餐廳</div>
-          <div class="sec-count">替代主線・留意營業時間</div>
+          <div class="sec-count">替代主線・插圖依實拍重繪</div>
         </div>
         <div class="backup-list">
           ${d.backupFood.map((f,j) => `
             <div class="bk-item">
               <div class="bk-info">
+                ${backupSketch(f)}
                 <div class="bk-top">
                   <span class="bk-name">${f.name}</span>
                   <span class="badge ${badgeClass(f.tag || "備選")}">${f.tag || "備選"}</span>
                 </div>
                 <div class="bk-note">${f.note}</div>
-                ${mealNotes([alternateMeals[d.day-1][j]],true)}
+                ${backupMealNotes(f,d,j)}
+                ${backupPhotoLink(f)}
                 ${f.source ? `<a class="chip-btn" href="${f.source}" target="_blank" rel="noopener">資訊來源 ↗</a>` : ""}
               </div>
               <a class="bk-map-icon" href="${gmap(f.q)}" target="_blank" rel="noopener" aria-label="${f.name} Google Maps">${IC.pin}</a>
@@ -1998,11 +2036,13 @@ function saveDaily(box,id){
           ${d.backupSpots.map(s => `
             <div class="bk-item">
               <div class="bk-info">
+                ${backupSketch(s)}
                 <div class="bk-top">
                   <span class="bk-name">${s.name}</span>
                 </div>
                 <div class="bk-note">${s.note}</div>
-                ${s.name==="Hong Sieng Kong"?mealNotes([52],true):""}
+                ${s.name==="Hong Sieng Kong"?mealNotes([52],true,true):""}
+                ${backupPhotoLink(s)}
                 ${s.source ? `<a class="chip-btn" href="${s.source}" target="_blank" rel="noopener">資訊來源 ↗</a>` : ""}
               </div>
               ${s.q ? `<a class="bk-map-icon" href="${gmap(s.q)}" target="_blank" rel="noopener" aria-label="${s.name} Google Maps">${IC.pin}</a>` : ""}
