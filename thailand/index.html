@@ -1642,7 +1642,7 @@ function saveDaily(box,id){
               <div class="bk-info">
                 <div class="bk-top">
                   <span class="bk-name">${f.name}</span>
-                  <span class="badge ${badgeClass(f.tag)}">${f.tag}</span>
+                  <span class="badge ${badgeClass(f.tag || "備選")}">${f.tag || "備選"}</span>
                 </div>
                 <div class="bk-note">${f.note}</div>
               </div>
