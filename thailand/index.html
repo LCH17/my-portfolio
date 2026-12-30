@@ -677,7 +677,7 @@
       { id: "b2", text: "1/6 (三) 17:30 古城晚餐訂位：Baan Landai 或 Rasik Local Kitchen" },
       { id: "b3", text: "1/6 (三) 19:30–20:00 The Home Massage and Spa（註明 BED Phrasingh 專車接送）" },
       { id: "b4", text: "1/7 (四) Klook 泰式料理教室（上午場 08:30–13:30，填 BED Phrasingh 接送）" },
-      { id: "b5", text: "1/7 (四) 18:30 Euang Kam Sai 晚餐 ＋ Moment's Notice Jazz Club 訂位" },
+      { id: "b5", text: "1/7 (四) 18:30 古城晚餐（Baan Landai / Rasik）訂位 → 晚間 Mahoree / Wingman 聽團" },
       { id: "b6", text: "1/8 (五) Auf der Au Garden 德國料理 Buffet 訂位" },
       { id: "b7", text: "1/9 (六) 17:00 Ekachan 河畔晚餐訂位（＋視需求預約 19:30 The Home Massage At Ragang 店）" },
       { id: "b8", text: "1/10 (日) 12:00 Deck One 露天木棧道河畔桌訂位" },
@@ -802,9 +802,9 @@
       },
       {
         day: 4, date: "1/7 (四)", shortDate: "1/7", city: "清邁", isBkk: false,
-        theme: "泰菜廚藝課・木造園區與古城爵士夜",
+        theme: "泰菜廚藝課・木造園區與古城聽團夜",
         hotelKey: "bed",
-        summary: ["早：Klook 泰式料理教室上午場（含午餐）", "午：帕辛寺、Akha Ama、Kalm Village", "晚：Euang Kam Sai ＋ 唯一古城 Live House 夜"],
+        summary: ["早：Klook 泰式料理教室上午場（含午餐）", "午：帕辛寺、Akha Ama、Kalm Village", "晚：古城名店晚餐 ＋ Mahoree / Wingman 聽團"],
         periods: [
           {
             label: "☀️ 上午",
@@ -822,20 +822,20 @@
           {
             label: "🌙 傍晚 ＆ 晚上",
             items: [
-              { time: "18:30", title: "晚餐：Euang Kam Sai（或另一間古城名店）", tags: ["餐飲", "2027必比登", "需先訂位"], desc: "百年風味泰北料理，最大亮點是與 Moment's Notice Jazz Club 在同一個院落地址，吃完直接進場聽歌！", maps: [{ label: "Euang Kam Sai", q: "Euang Kam Sai Chiang Mai" }] },
-              { time: "20:30", title: "唯一古城 Live House 夜！", tags: ["Live House", "需先訂位"], desc: "隔天免早起最放鬆的一晚：想坐得舒服聽好音響選 Moment's Notice；想感受經典古城門邊街頭氛圍選 North Gate Jazz Co-Op。", maps: [{ label: "Moment's Notice Jazz Club", q: "Moment's Notice Jazz Club Chiang Mai" }, { label: "North Gate Jazz Co-Op", q: "North Gate Jazz Co-Op Chiang Mai" }] }
+              { time: "18:30", title: "晚餐：Baan Landai 或 Rasik Local Kitchen", tags: ["餐飲", "需先訂位"], desc: "把 1/6 沒吃到的那一間古城名店排在這晚，不用拉車去南門外，吃完直接轉場去古城 Live House。", maps: [{ label: "Baan Landai", q: "Baan Landai Finethai Cuisine Chiang Mai" }, { label: "Rasik Local Kitchen", q: "Rasik Local Kitchen Chiang Mai" }] },
+              { time: "20:30", title: "唯一古城 Live House 夜：Mahoree / Wingman", tags: ["Live House"], desc: "隔天免早起最放鬆的一晚！到古城內的 Mahoree City of Music 或 Wingman Music Bar 點飲料聽現場樂團演出（出發前可看官方 IG 當晚演出名單）。", maps: [{ label: "Mahoree City of Music", q: "Mahoree City of Music Chiang Mai" }, { label: "Wingman Music Bar", q: "Wingman Music Bar Chiang Mai" }] }
             ]
           }
         ],
         backupFood: [
-          { name: "Baan Landai / Rasik Local Kitchen", tag: "古城名店", note: "把 1/6 沒選到的那一間排來這晚吃也很完美。", q: "Baan Landai Finethai Cuisine Chiang Mai" },
+          { name: "Euang Kam Sai", tag: "2027必比登", note: "古城南門外百年風味泰北菜，若改去 Moment's Notice 聽爵士最順路。", q: "Euang Kam Sai Chiang Mai" },
           { name: "Huen Phen", tag: "古城老牌泰北菜", note: "古董裝飾氛圍極濃的泰北老店，離 BED 走路約 6 分鐘。", q: "Huen Phen Chiang Mai" },
           { name: "Fern Forest Cafe", tag: "古城森林系", note: "綠意盎然的庭院咖啡與甜點，下午想多坐一下的好去處。", q: "Fern Forest Cafe Chiang Mai" }
         ],
         backupSpots: [
-          { name: "Mahoree City of Music", note: "若比起爵士更想聽獨立樂團或搖滾，這間古城內 Live House 走路可達。", q: "Mahoree City of Music Chiang Mai" },
-          { name: "松達寺 Wat Suan Dok", note: "古城西側整片雪白佛塔群，傍晚夕陽光線極美。", q: "Wat Suan Dok Chiang Mai" },
-          { name: "清邁女子監獄按摩中心", note: "下午若想順路按 1 小時（僅營業到 16:30，無法預約須現場登記）。", q: "Chiang Mai Women's Correctional Institution Vocational Training Center" }
+          { name: "Moment's Notice Jazz Club", note: "若當晚想改聽偏室內質感的爵士演出，可轉去南門外這間。", q: "Moment's Notice Jazz Club Chiang Mai" },
+          { name: "North Gate Jazz Co-Op", note: "古城北門護城河旁的經典街邊爵士屋。", q: "North Gate Jazz Co-Op Chiang Mai" },
+          { name: "松達寺 Wat Suan Dok", note: "古城西側整片雪白佛塔群，傍晚夕陽光線極美。", q: "Wat Suan Dok Chiang Mai" }
         ]
       },
       {
