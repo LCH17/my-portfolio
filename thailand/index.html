@@ -1054,13 +1054,14 @@
         day: 1, wk: "一", shortDate: "1/4", date: "1/4 (一)", city: "清邁", isBkk: false,
         theme: "抵達清邁・尼曼散策與晚間按摩",
         hotelKey: "nimman",
-        summary: ["16:00 抵 CNX 入住尼曼", "尼曼路散步、Huen Muan Jai 必比登晚餐、腳底按摩"],
+        summary: ["16:00 抵 CNX 入住尼曼", "尼曼路散步、Huen Muan Jai 晚餐、MAYA 屈臣氏採買、店內按摩"],
         items: [
           { time: "13:05", title: "台北桃園 T2 出發（星宇 JX1751）", desc: "飛行約 3 小時 55 分，16:00 抵達清邁機場（CNX）。", maps: [{ label: "清邁機場 CNX", q: "Chiang Mai International Airport" }], transit: "Grab 約 15–20 分鐘直達尼曼區" },
           { time: "17:15", title: "The Nimman Hotel 入住", desc: "辦理 Check-in、放行李稍微喘口氣。", maps: [{ label: "The Nimman Hotel", q: "The Nimman Hotel Chiang Mai" }], transit: "步行 5–10 分鐘" },
-          { time: "18:00", title: "尼曼路散步採點", desc: "逛 One Nimman 磚紅廣場、PLAYWORKS 文創選物，順路去 MAYA 百貨看 Kindee 嬰兒用品。", maps: [{ label: "One Nimman", q: "One Nimman Chiang Mai" }, { label: "PLAYWORKS", q: "PLAYWORKS Shop Chiang Mai" }, { label: "MAYA 百貨", q: "MAYA Lifestyle Shopping Center Chiang Mai" }], transit: "Grab 約 5–8 分鐘" },
-          { time: "19:00", title: "晚餐：Huen Muan Jai", kind: "food", tags: ["餐廳", "泰北料理"], desc: "蘭納木造庭園老屋，經典泰北拼盤與香草湯（週一有開）。", maps: [{ label: "Huen Muan Jai", q: "Huen Muan Jai Chiang Mai" }], transit: "Grab 返回尼曼約 5 分鐘" },
-          {"time": "20:30", "title": "Let's Relax Spa One Nimman", "desc": "僅安排門市室內療程，兩人同時段請先約。若客滿就回飯店休息。", "maps": [{"label": "Let's Relax Spa One Nimman", "q": "Let's Relax Spa One Nimman Chiang Mai"}], "kind": "relax", "tags": ["店內按摩", "待確認"]}
+          { time: "18:00", title: "尼曼路散步採點", desc: "逛 One Nimman 磚紅廣場、PLAYWORKS 文創選物，MAYA 留到晚餐後再去。", maps: [{ label: "One Nimman", q: "One Nimman Chiang Mai" }, { label: "PLAYWORKS", q: "PLAYWORKS Shop Chiang Mai" }], transit: "Grab 約 5–8 分鐘" },
+          { time: "19:00", title: "晚餐：Huen Muan Jai", kind: "food", tags: ["餐廳", "泰北料理"], desc: "蘭納木造庭園老屋，經典泰北拼盤與香草湯（週一有開）。", maps: [{ label: "Huen Muan Jai", q: "Huen Muan Jai Chiang Mai" }], transit: "用餐後叫 Grab 前往 MAYA 百貨" },
+          { time: "20:15", title: "MAYA 百貨｜Watsons 屈臣氏", tags: ["日用品採買"], desc: "先買洗面乳、洗髮精、沐浴乳。再看是否需要潤髮乳、牙膏、防曬乳或其他日用品。預留 30 分鐘，週一通常營業至 22:00。", maps: [{ label: "Watsons MAYA", q: "Watsons Maya Shopping Center Chiang Mai" }], transit: "20:45 離開，走斑馬線過路口到 One Nimman，預留 15 分鐘" },
+          {"time": "21:00", "title": "Let's Relax Spa One Nimman", "desc": "僅安排門市室內療程，兩人同時段請先約。若客滿就回飯店休息。", "maps": [{"label": "Let's Relax Spa One Nimman", "q": "Let's Relax Spa One Nimman Chiang Mai"}], "kind": "relax", "tags": ["店內按摩", "待確認"]}
         ],
         backupFood: [
           { name: "Ginger Farm Kitchen", tag: "One Nimman 內", note: "步行即達，農場直送質感泰菜，不想叫車時的首選。", q: "Ginger Farm Kitchen One Nimman Chiang Mai" },
@@ -1383,7 +1384,7 @@
 
     // View 1: Overview
     const tips=[
-"16:00 落地後先入住。若 18:00 才到飯店，直接去吃晚餐，One Nimman 留到明晚。",
+"16:00 落地後先入住。若 18:00 才到飯店，直接去吃晚餐，One Nimman 留到明晚。晚餐延誤就優先買齊日用品，按摩可取消。",
 "藝術村約 15:45 離開，回尼曼 17 巷逛 Copenn。若延誤，明早退房後寄行李再去。",
 "17:30 晚餐與 20:00 按摩之間要回 BED 等車。預約時先問接車時間，若早於 19:15 就延後療程。",
 "先確認料理課送回 BED 的時間。若 15:00 才回到飯店，省略咖啡，保留帕辛寺和 Kalm Village。晚餐選昨天沒吃的那家。",
