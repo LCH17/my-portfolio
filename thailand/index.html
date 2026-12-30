@@ -907,14 +907,13 @@
    .plan{margin:14px 0;padding:16px;background:var(--surface);border-radius:16px;border-left:4px solid #36806f;font-size:14px;line-height:1.65}
 .plan p{margin:6px 0 10px}.plan summary,.plan label{cursor:pointer;padding:7px 0;display:block}.plan summary{display:list-item;font-weight:600}.plan a{color:inherit}.plan input{accent-color:#287665;width:18px;height:18px;vertical-align:middle}.plan small{display:block;color:var(--ink-secondary)}
 
-    .stops{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:0 14px}
-    .stops summary{cursor:pointer;font-size:15px;font-weight:650;padding:15px 0;color:var(--sky)}
-    .stop-line{border-top:1px solid var(--line);padding:5px 0}
-    .stop-line button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;font-size:14px;line-height:1.45;min-height:44px;color:var(--ink);background:none;border:0;padding:4px 0;cursor:pointer}
-    .stop-line time{font-weight:650;color:var(--ink-secondary);flex:none}
-    .stop-line a{display:inline-flex;align-items:center;min-height:44px;color:var(--sky);font-size:13px;margin-right:12px}
-    .tl-row{scroll-margin-top:155px}
-    .tl-row:focus .tl-card{outline:2px solid var(--sky)}
+
+    .spot-sketch{float:right;width:clamp(64px,30%,104px);aspect-ratio:1;margin:-4px -5px 4px 8px;background-size:512% 512%;background-repeat:no-repeat;mix-blend-mode:multiply}
+    .tl-title{overflow-wrap:anywhere;min-width:0}
+    .tl-card{display:flow-root;min-width:0}
+    .tl-actions{clear:both}
+    .tl-desc{overflow-wrap:anywhere}
+    @media(max-width:360px){.spot-sketch{width:56px}.tl-card{padding:12px 10px}}
   </style>
 </head>
 <body>
@@ -1556,17 +1555,20 @@ function saveDaily(box,id){
       const i=thaiDay();
       return i<0?'':`<button class="chip-btn map" onclick="openDay(${i})">今天行程 · ${DAYS[i].shortDate} →</button> `;
     }
-    function jumpStop(i){
-      const el=document.getElementById('stop-'+i);
-      el.focus({preventScroll:true});
-      el.scrollIntoView({block:'start'});
-    }
-    function stopList(d){
-      return `<details class="stops"><summary>快速跳站與導航 · ${d.items.length} 站</summary>
-        ${d.items.map((it,i)=>`<div class="stop-line">
-          <button onclick="jumpStop(${i})"><time class="tabular">${it.time}</time><span>${it.title}</span></button>
-          ${(it.maps||[]).filter(m=>m.q).map(m=>`<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(m.q)}" target="_blank" rel="noopener">導航至 ${m.label} ↗</a>`).join('')}
-        </div>`).join('')}</details>`;
+
+    // One-based positions in the three 5 x 5 travel sketch sheets.
+    const sketches=[
+      [1,2,3,4,5],[6,7,8,9,10,11],[12,13,14,15,16,17],[18,19,20,21,22],
+      [23,24,25,26,27,28,29,30],[31,32,33,34,35,36,37],[31,38,39,40,41,42,43],
+      [31,44,45,46,47,48,49],[50,51,52,53,54,55,56,57,58,59,60],
+      [61,62,63,64,65,66,67,68,69],[70,71,72,73]
+    ];
+    function spotSketch(day,i){
+      const index=sketches[day-1]?.[i]-1;
+      if(!Number.isInteger(index))return '';
+      const sheet=['7695','1ec8','bac2'][Math.floor(index/25)];
+      const pos=n=>(n*102.4+1.2)/4.12;
+      return `<span aria-hidden="true" class="spot-sketch" style="background-image:url('./sketch-${sheet}.jpg');background-position:${pos(index%5)}% ${pos(Math.floor(index/5)%5)}%"></span>`;
     }
     function renderOverview() {
       document.getElementById("headerTitle").textContent = "行程總覽";
@@ -1706,7 +1708,7 @@ function saveDaily(box,id){
           </div>
         </section>
 
-        ${stopList(d)}
+        
         ${plan(d)}
         <div class="sec-head">
           <div class="sec-title">時間軸</div>
@@ -1717,13 +1719,13 @@ function saveDaily(box,id){
           ${d.items.map((it, i) => {
             const isLast = i === d.items.length - 1;
             return `
-              <div id="stop-${i}" tabindex="-1" class="tl-row ${isLast ? 'last' : ''}">
+              <div class="tl-row ${isLast ? 'last' : ''}">
                 <div class="tl-rail">
                   <div class="tl-time tabular">${it.time}</div>
                   <div class="tl-dot ${it.kind || ''}"></div>
                   <div class="tl-stem"></div>
                 </div>
-                <div class="tl-card">
+                <div class="tl-card">${spotSketch(d.day,i)}
                   <div class="tl-card-head">
                     <div class="tl-title">${it.title}</div>
                   </div>
