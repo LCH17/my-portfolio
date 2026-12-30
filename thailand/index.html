@@ -906,7 +906,16 @@
     }
    .plan{margin:14px 0;padding:16px;background:var(--surface);border-radius:16px;border-left:4px solid #36806f;font-size:14px;line-height:1.65}
 .plan p{margin:6px 0 10px}.plan summary,.plan label{cursor:pointer;padding:7px 0;display:block}.plan summary{display:list-item;font-weight:600}.plan a{color:inherit}.plan input{accent-color:#287665;width:18px;height:18px;vertical-align:middle}.plan small{display:block;color:var(--ink-secondary)}
-</style>
+
+    .stops{margin:12px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:0 14px}
+    .stops summary{cursor:pointer;font-size:15px;font-weight:650;padding:15px 0;color:var(--sky)}
+    .stop-line{border-top:1px solid var(--line);padding:5px 0}
+    .stop-line button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;font-size:14px;line-height:1.45;min-height:44px;color:var(--ink);background:none;border:0;padding:4px 0;cursor:pointer}
+    .stop-line time{font-weight:650;color:var(--ink-secondary);flex:none}
+    .stop-line a{display:inline-flex;align-items:center;min-height:44px;color:var(--sky);font-size:13px;margin-right:12px}
+    .tl-row{scroll-margin-top:155px}
+    .tl-row:focus .tl-card{outline:2px solid var(--sky)}
+  </style>
 </head>
 <body>
   <header class="app-header">
@@ -1046,8 +1055,8 @@
     const BOOKINGS = [
       {"id":"cnx2027-r4","text":"1/4 (一) Huen Muan Jai 晚餐（選配訂位）"},
       {"id":"cnx2027-s5","text":"1/5 (二) SANAE 晚餐、確認新址及營業"},
-      {"id":"cnx2027-rasik","text":"1/7 (四) 17:30 RASIK LOCAL KITCHEN 雙人晚餐（需訂位）"},
-      {"id":"cnx2027-chez-fri-dinner","text":"1/8 (五) Chez Marco 法式晚餐（選配訂位）"},
+      {"id":"cnx2027-chez-thu","text":"1/7 (四) 18:00 Chez Marco 法式晚餐（建議訂位）"},
+      {"id":"cnx2027-hide-fri","text":"1/8 (五) 17:30 HIDELAND.cnx 串燒晚餐（確認屋頂座位）"},
       {"id":"cnx2027-auf","text":"1/9 (六) 16:30 Auf der Au 德國 Buffet（選配訂位）"},
       {"id":"cnx2027-kiti-sun","text":"1/10 (日) KitiPanit 老宅泰北料理（建議訂位）"},
       {"id":"b10","text":"1/12 (二) 18:30 Burapa／Sri Trat @ Burapa Railway 雙人晚餐"},
@@ -1059,7 +1068,7 @@
       [{"id":"spa-nimman-house","name":"Nimman House Thai Massage","note":"尼曼路 59/10 號，官方每日 10:30–23:00，有雙人室。抵達日若還有精神，甜點後約 21:30 前後試約 60 分鐘；最晚收客需先確認，太累就直接回飯店。","q":"Nimman House Thai Massage Chiang Mai","source":"https://nimmanhouse.com/"}],
       [{"id":"spa-fah-lanna-nimman","name":"Fah Lanna Spa Exclusive – Nimman","note":"尼曼 15 巷 4/1 號，官網 12:00–21:00；SANAE 晚餐後回尼曼時可選 19:30 左右 60 分鐘短療程，須先確認是否能接雙人及最後開始時間。長療程須更早預約。","q":"Fah Lanna Spa Nimman Chiang Mai","source":"https://fahlanna.com/spa-nimman/"}],
       [{"id":"cnx2027-sense","name":"Sense Garden Massage & Spa","note":"古城北側 Sri Poom Rd，公開常態 11:00–22:00。晚餐後有體力才去，19:30 後可詢問 60–90 分鐘雙人療程及最後收客。","q":"Sense Garden Massage & Spa Chiang Mai","source":"https://www.sensemassagespa.com/sense-garden-massage-spa"}],
-      [{"id":"cnx2027-buri","name":"BURI DHARA SPA","note":"古城正式 SPA 門市，常態至 22:00。RASIK 晚餐後再決定，兩人時段需確認；與下列 Chinola 擇一。","q":"BURI DHARA SPA Chiang Mai","source":"https://buridhara.com/contact-us/"},{"id":"spa-chinola","name":"Chinola Massage","note":"古城室內按摩備選，公開常態至 22:00；先查當天最後收客，和 BURI DHARA 二選一即可。","q":"Chinola Massage Chiang Mai"}],
+      [{"id":"cnx2027-buri","name":"BURI DHARA SPA","note":"古城正式 SPA 門市，常態至 22:00。Chez Marco 晚餐後再決定，兩人時段需確認；與下列 Chinola 擇一。","q":"BURI DHARA SPA Chiang Mai","source":"https://buridhara.com/contact-us/"},{"id":"spa-chinola","name":"Chinola Massage","note":"古城室內按摩備選，公開常態至 22:00；先查當天最後收客，和 BURI DHARA 二選一即可。","q":"Chinola Massage Chiang Mai"}],
       [{"id":"spa-ziri","name":"Ziri Massage and Spa","note":"塔佩門附近的正式門市，公開常態 10:00–22:00；若香蕉煎餅吃完較晚，20:30 左右僅考慮 60 分鐘，先確認。與 Antique 二選一。","q":"Ziri Massage and Spa Chiang Mai"},{"id":"spa-antique","name":"Antique Massage Chiangmai","note":"塔佩門一帶按摩備選，公開常態 10:00–22:00；若選 90 分鐘需提早開始，確認當天最後收客。","q":"Antique Massage Chiangmai Chiang Mai","source":"https://www.antiquemassage.com/?lang=EN"}],
       [{"id":"cnx2027-away-spa","name":"Away 飯店內 Nirand Naam Spa & Yoga","note":"飯店 SPA 官方 11:00–20:00。想做 60 分鐘雙人療程可先詢問 18:45 或 19:00 最後場次；訂到再調整德國晚餐離店時間。不必為了按摩提前結束晚餐。","q":"Nirand Naam Spa Away Chiang Mai Thapae Resort","source":"https://www.awaychiangmai.com/wellness"}],
       [{"id":"cnx2027-home","name":"The Home Massage and Spa – Ragang","note":"官方 10:00–22:00；晚餐後可約 60 分鐘或視情況 90 分鐘，先確認兩人時段及接送服務。隔天要搭飛機，太累可省略。","q":"The Home Massage and Spa At Ragang Chiang Mai","source":"https://thehomemassageandspa.com/location"}],
@@ -1141,13 +1150,13 @@
         date: "1/6 (三)",
         city: "清邁",
         isBkk: false,
-        theme: "換宿・古城北側與羅摩利寺",
+        theme: "換宿・泰北午餐與羅摩利寺",
         hotelKey: "bed",
-        summary: ["換宿 BED Phrasingh、古城午餐","Khao Soi Khun Yai／Somyong Pochana、羅摩利寺","Blue Noodle 牛肉麵、古城晚間自由時間"],
+        summary: ["換宿 BED Phrasingh、古城午餐","Huen Phen、羅摩利寺","Blue Noodle 牛肉麵、古城晚間自由時間"],
         items: [
           {"time":"10:30","title":"The Nimman Hotel 退房 → BED Phrasingh","desc":"叫車把行李寄放 BED，正式入住時間依飯店規定。","kind":"hotel","maps":[{"label":"BED Phrasingh","q":"BED Phrasingh Adults Only Chiang Mai"}]},
-          {"time":"11:30","title":"午餐：Khao Soi Khun Yai／Somyong Pochana","desc":"Khun Yai（10:00–14:00、日休）和 Somyong（公開資訊 09:00–16:00）二選一，避免連吃太多麵。","kind":"food","maps":[{"label":"Khao Soi Khun Yai","q":"Khao Soi Khun Yai Chiang Mai"},{"label":"Somyong Pochana","q":"Somyong Pochana Chiang Mai"}],"source":"https://www.thailandtravel.or.jp/khao-soi-khun-yai/"},
-          {"time":"12:30","title":"羅摩利寺 Wat Lok Moli","kind":"spot","desc":"古城北側護城河外的蘭納古寺與磚造佛塔，靠近 Khao Soi Khun Yai。公開常態約 06:00–18:00；午餐後停留 30–45 分鐘，衣著遮肩及膝。","maps":[{"label":"羅摩利寺","q":"Wat Lok Moli Chiang Mai"}],"source":"https://viachiangmai.com/temples/wat-lok-moli/"},
+          {"time":"11:30","title":"午餐：Huen Phen 泰北家常菜","desc":"古城本店 112 Ratchamanka Rd，午間常態 08:30–16:30。從 BED 寄放行李後步行前往，兩人可分食泰北燉豬肉、香腸與糯米飯。餐後叫車往北側羅摩利寺。","kind":"food","maps":[{"label":"Huen Phen 古城本店","q":"Huen Phen 112 Ratchamanka Road Phra Sing Chiang Mai"}],"source":"https://www.thailandtravel.or.jp/huen-phen/"},
+          {"time":"12:30","title":"羅摩利寺 Wat Lok Moli","kind":"spot","desc":"古城北側護城河外的蘭納古寺與磚造佛塔。公開常態約 06:00–18:00；午餐後停留 30–45 分鐘，衣著遮肩及膝。","maps":[{"label":"羅摩利寺","q":"Wat Lok Moli Chiang Mai"}],"source":"https://viachiangmai.com/temples/wat-lok-moli/"},
           {"time":"13:30","title":"古城自由散步","desc":"從北側護城河慢慢往古城中心或回飯店；依精神挑選草本選物、老街或咖啡。","kind":"spot"},
           {"time":"15:00","title":"BED Phrasingh 入住與休息","desc":"回飯店放空，晚間保持彈性。","kind":"hotel","maps":[{"label":"BED Phrasingh","q":"BED Phrasingh Adults Only Chiang Mai"}]},
           {"time":"17:00","title":"Blue Noodle 牛肉麵","desc":"古城 Rachadamnoen Rd 71 號，牛肉麵。公開營業資訊有 18:00 與 20:00 差異，所以提早 17:00 吃，避免售完。","kind":"food","maps":[{"label":"Blue Noodle 牛肉麵","q":"Blue Noodle Shop 71 Ratchadamnoen Chiang Mai"}]}
@@ -1157,7 +1166,7 @@
           {"name":"Graph Quarter 古城咖啡","note":"古城休息時的咖啡選項。","q":"Graph Cafe Chiang Mai Old City"},
           {"name":"Magnolia Café","tag":"餐廳・僅晚餐","note":"僅 4 桌復古老宅泰菜，炸日曬魷魚佐花生醬、附免費香蘭布丁。","q":"Magnolia Cafe Chiang Mai"},
           {"name":"Euang Kam Sai","tag":"餐廳","note":"週三有開，百年風味泰北菜與米飯卷。","q":"Euang Kam Sai Chiang Mai"},
-          {"name":"SP Chicken","tag":"古城烤雞","note":"BED 附近烤雞，若不想再吃咖哩麵可替換午餐。","q":"SP Chicken Chiang Mai"}
+          {"name":"SP Chicken","tag":"古城烤雞","note":"BED 附近烤雞，若 Huen Phen 排隊太久可替換午餐。","q":"SP Chicken Chiang Mai"}
         ],
         backupSpots: [
           {"name":"柴迪隆寺 Wat Chedi Luang","note":"古城大型蘭納佛塔。","q":"Wat Chedi Luang Chiang Mai"},
@@ -1173,21 +1182,20 @@
         date: "1/7 (四)",
         city: "清邁",
         isBkk: false,
-        theme: "古城南側・藝術、茶與當代泰菜",
+        theme: "古城南側・藝術、茶與法式晚餐",
         hotelKey: "bed",
-        summary: ["Kiat O Cha 海南雞飯、Kalm Village","Monsoon Tea、MINTNIMAL","RASIK 晚餐、古城晚間自由時間"],
+        summary: ["Kiat O Cha 海南雞飯、Kalm Village","Monsoon Tea、MINTNIMAL","Chez Marco 晚餐、古城晚間自由時間"],
         items: [
           {"time":"10:30","title":"Kiat O Cha 海南雞飯","desc":"古城三王紀念碑附近 Inthawarorot Rd 41–43 號；常態 06:00–15:00，不是尼曼的高怡。","kind":"food","maps":[{"label":"Kiat O Cha 海南雞飯","q":"Kiat O Cha Restaurant Chiang Mai"}]},
           {"time":"12:00","title":"Kalm Village","desc":"官網 09:30–18:30，週三公休；安排週四剛好。","kind":"spot","maps":[{"label":"Kalm Village","q":"Kalm Village Chiang Mai"}],"source":"https://www.kalmvillage.com/visit"},
           {"time":"14:00","title":"Monsoon Tea Chiang Mai Gate","desc":"清邁門店 48/50 Prapokgrao Rd，官方每日 10:00–22:00。","kind":"food","maps":[{"label":"Monsoon Tea Chiang Mai Gate","q":"Monsoon Tea Chiang Mai Gate"}],"source":"https://www.monsoontea.co.th/en/locations"},
           {"time":"15:00","title":"MINTNIMAL 手工冰淇淋","desc":"手工冰淇淋小店，公開店家資料週一休、其餘 10:00–18:00。","kind":"food","maps":[{"label":"MINTNIMAL 手工冰淇淋","q":"MINTNIMAL Chiang Mai"}]},
-          {"time":"17:30","title":"RASIK LOCAL KITCHEN","desc":"座席少，米其林資料週二休、週四 17:00–21:00；必須先確認輪次、訂位。若客滿改 Baan Landai 等備選。","kind":"food","tags":["需先訂位"],"maps":[{"label":"RASIK LOCAL KITCHEN","q":"RASIK LOCAL KITCHEN Chiang Mai"}],"source":"https://guide.michelin.com/en/chiang-mai-region/chiang-mai/restaurant/rasik-local-kitchen"}
+          {"time":"18:00","title":"晚餐：Chez Marco 法式料理","desc":"15/7 Loi Kroh Rd。下午茶後可先回 BED 休息，約 17:30 叫車前往。可選排餐或義大利麵，週四晚餐時段及雙人座位待店家確認。","kind":"food","tags":["建議訂位"],"maps":[{"label":"Chez Marco","q":"Chez Marco 15/7 Loi Kroh Road Chiang Mai"}],"source":"https://www.tripadvisor.com/Restaurant_Review-g293917-d1214608-Reviews-Chez_Marco-Chiang_Mai.html"}
         ],
         backupFood: [
-          {"name":"Baan Landai 古城店","q":"Baan Landai Fine Thai Cuisine Chiang Mai","note":"若 RASIK 訂不到，可改這間合菜，先查可預約時段。","tag":"備選"},
+          {"name":"Baan Landai 古城店","q":"Baan Landai Fine Thai Cuisine Chiang Mai","note":"若 Chez Marco 訂不到，可改這間合菜，先查可預約時段。","tag":"備選"},
           {"name":"Akha Ama Phrasingh","note":"精品咖啡與泰北豆子。","q":"Akha Ama Phrasingh Chiang Mai"},
           {"name":"Euang Kam Sai","tag":"餐廳","note":"南門外百年風味泰北菜，若改去 Moment's Notice 聽爵士最順路。","q":"Euang Kam Sai Chiang Mai"},
-          {"name":"Huen Phen","tag":"古城老店","note":"古董裝飾氛圍極濃的泰北菜老店，距 BED 步行 6 分鐘。","q":"Huen Phen Chiang Mai"},
           {"name":"Fern Forest Cafe","tag":"古城庭院","note":"綠意盎然的庭院咖啡與甜點，下午想多坐一下的好去處。","q":"Fern Forest Cafe Chiang Mai"}
         ],
         backupSpots: [
@@ -1209,7 +1217,7 @@
         isBkk: false,
         theme: "換宿塔佩門・昌茂咖啡、屋頂夕陽與晚餐",
         hotelKey: "away",
-        summary: ["換宿 Away、Kaprao 打拋飯、泰奶","OBG／Monday__attack、Siamaya、HIDELAND 夕陽","Chez Marco（選配）、香蕉煎餅"],
+        summary: ["換宿 Away、Kaprao 打拋飯、泰奶","OBG／Monday__attack、Siamaya、屋頂夕陽","HIDELAND 串燒、香蕉煎餅"],
         items: [
           {"time":"11:00","title":"BED 退房 → Away 寄存行李","desc":"先把行李寄放到第三間飯店，輕裝出門。","kind":"hotel","maps":[{"label":"Away Chiang Mai Thapae Resort","q":"Away Chiang Mai Thapae Resort"}]},
           {"time":"12:00","title":"Kaprao Nueanuea 打拋飯","desc":"昌茂店；店家公布每日 11:00–20:00（19:30 最後點餐）。","kind":"food","maps":[{"label":"Kaprao Nueanuea 打拋飯","q":"Kaprao Nueanuea Chang Moi Chiang Mai"}],"source":"https://n.openlink.co/kapraonueanuea"},
@@ -1217,8 +1225,7 @@
           {"time":"13:30","title":"OBG CHANG MOI／Monday__attack","desc":"OBG（09:00–18:00）與 Monday__attack（公開 09:00–18:00）只選一間。保留 15:00 飯店休息。","kind":"food","maps":[{"label":"OBG CHANG MOI","q":"OBG CHANG MOI Chiang Mai"},{"label":"Monday__attack","q":"Monday__attack Chiang Mai"}]},
           {"time":"15:00","title":"Away 入住、泳池休息","desc":"保留度假村放空時間，暫不再加咖啡廳。","kind":"hotel","maps":[{"label":"Away Chiang Mai Thapae Resort","q":"Away Chiang Mai Thapae Resort"}]},
           {"time":"17:00","title":"Siamaya Chocolate","desc":"Tha Pae 旗艦店 128–130 Thapae Rd；官網 10:00–21:00。買完若怕融化，先放回飯店。","kind":"shop","maps":[{"label":"Siamaya Chocolate","q":"Siamaya Tha Pae Flagship Store Chiang Mai"}],"source":"https://siamayachocolate.com/policies/contact-information"},
-          {"time":"17:30","title":"HIDELAND.cnx 屋頂夕陽・串燒","kind":"food","desc":"昌茂路 159/199 號的屋頂餐酒館，公開常態每日 17:00–23:30。夕陽時段喝一杯或兩人分食串燒，最多約 45–60 分鐘；若在這裡吃飽就取消下一餐，不必連吃兩家。","maps":[{"label":"HIDELAND.cnx","q":"HIDELAND.cnx Chiang Mai"}],"source":"https://www.chiangmailocator.com/chiang-mai-hangouts-7520%3Ahidelandcnx"},
-          {"time":"18:30","title":"Chez Marco Restaurant and Bar（選配）","kind":"food","desc":"Loi Kroh 路 15/7 號法式餐廳，公開週日公休，排週五。HIDELAND 只小酌時再前往；若吃飽直接省略，預留甜點與休息時間。若預約本餐，提前取捨以免臨時取消。","maps":[{"label":"Chez Marco Restaurant and Bar","q":"Chez Marco Restaurant and Bar Chiang Mai"}],"source":"https://wanderlog.com/place/details/1173847","tags":["建議訂位","選配"]},
+          {"time":"17:30","title":"晚餐：HIDELAND.cnx 屋頂夕陽與串燒","kind":"food","desc":"昌茂路 159/199 號的屋頂餐酒館，公開常態每日 17:00–23:30。17:30 先問屋頂座位，邊看日落邊點串燒當晚餐。約 19:15 離開，往塔佩路吃香蕉煎餅。","maps":[{"label":"HIDELAND.cnx","q":"HIDELAND.cnx Chiang Mai"}],"source":"https://www.chiangmailocator.com/chiang-mai-hangouts-7520%3Ahidelandcnx"},
           {"time":"19:45","title":"Roti Pa Dae 香蕉煎餅","desc":"塔佩路 Wat Mahawan 前；米其林目錄 18:30 起營業，視食慾、售完及天候決定，不需趕場。","kind":"food","maps":[{"label":"Roti Pa Dae 香蕉煎餅","q":"Roti Pa Dae Tha Phae Chiang Mai"}],"source":"https://guide.michelin.com/gb/en/chiang-mai-region/chiang-mai/restaurant/rotee-pa-day"}
         ],
         backupFood: [
@@ -1422,7 +1429,7 @@
         summary: ["08:30 早餐退房、建議 09:00 出發往 BKK","14:50 星宇 JX742 返台（19:30 抵桃機 T2）"],
         items: [
           {"time":"08:30","title":"Park Inn 早餐與行李檢查","kind":"food","tags":["餐飲"],"desc":"確認護照、退稅單（VAT Refund）與易碎伴手禮皆已包妥。","transit":"09:00 搭車直達 BKK，目標 10:15 到航廈"},
-          {"time":"10:15","title":"抵達素萬那普機場（BKK）","desc":"若有退稅先至出發層 4F 10 號門旁海關蓋章，再辦理星宇航空報到與托運。","maps":[{"label":"素萬那普機場 BKK","q":"Suvarnabhumi Airport Bangkok"}],"transit":"過安檢進入管制區"},
+          {"time":"10:15","title":"抵達素萬那普機場（BKK）","desc":"退稅商品合計達 20,000 泰銖，先備妥商品、退稅單及發票正本至出發層海關查驗，再辦理星宇航空報到與托運。","maps":[{"label":"素萬那普機場 BKK","q":"Suvarnabhumi Airport Bangkok"}],"transit":"過安檢進入管制區"},
           {"time":"12:15","title":"BKK 管制區午餐與免稅店逛逛","kind":"food","tags":["餐飲"],"desc":"過安檢後輕鬆吃個午餐，順便在管制區內 King Power 最後補買零食或伴手禮。","transit":"登機準備"},
           {"time":"14:50","title":"星宇航空 JX742 返回台北","desc":"19:30 抵達桃園機場第二航廈（T2），記得提領機場預訂免稅品。","maps":[{"label":"桃園機場 T2","q":"Taiwan Taoyuan International Airport Terminal 2"}]}
         ],
@@ -1433,7 +1440,7 @@
         backupSpots: [
           {"name":"Hua Takhe Old Market","q":"Hua Takhe Old Market Lat Krabang Bangkok","note":"Lat Krabang 運河老市集，距機場區較近但需轉車，行程最末日不安排；若想去，應替換另一個半日行程。","tag":"另日備選","source":"https://www.thailandtourismdirectory.go.th/en/attraction/4151"},
           {"name":"Gourmet Market（Terminal 21 B1）","note":"若早起有空檔，步行去超市補手標泰奶與零食。","q":"Gourmet Market Terminal 21 Bangkok"},
-          {"name":"BKK 退稅海關櫃檯（4F 10 號門旁）","note":"單筆滿 2,000 泰銖有辦退稅者，務必托運前先蓋章。","q":"Suvarnabhumi Airport"}
+          {"name":"BKK 退稅海關櫃檯（4F 10 號門旁）","note":"同店同日滿 2,000 泰銖可向參與店家索取退稅單。退稅商品總額達 20,000 泰銖，報到前須先到海關查驗。","q":"Suvarnabhumi Airport"}
         ]
       }
     ];
@@ -1519,9 +1526,9 @@
     const tips=[
 "落地先吃飯、晚餐後買日用品；MAYA Watsons 至 22:00，Mee Kwam Pang 至約 23:00。晚間不趕行程，按摩只作下方備選。",
 "上午 Anchan 蝶豆花麵、試香，午餐 Khao Soi Mae Sai；不想連吃兩餐麵可改山林烤雞。14:40–14:45 從 fimue 叫車往 Baan Kang Wat 藝術村（週二 10:00–18:00），15:00–17:00 逛工作室；17:30 直接接附近 SANAE 晚餐。",
-"先寄行李、午餐北側咖哩麵，再順路參觀羅摩利寺約 30–45 分鐘。Blue Noodle 提早 17:00，吃完就自由活動。",
-"Kalm Village 週三休，安排週四；RASIK 必須先約餐次。若客滿換餐廳，不改整天的路線。",
-"昌茂咖啡只選一間，15:00 後留給度假村。HIDELAND 看夕陽、小酌或分食；Chez Marco 為選配，不連吃兩家大餐。Roti 依食慾，晚間保持彈性。",
+"先到 BED 寄放行李，步行到 Huen Phen 吃午餐。餐後叫車往羅摩利寺，下午回古城休息，17:00 吃 Blue Noodle。",
+"週四逛 Kalm Village，下午喝茶、吃冰，留一段時間回飯店休息。18:00 到 Chez Marco 吃法式晚餐。",
+"昌茂路咖啡選一間，下午回度假村休息。17:00 買巧克力，17:30 到 HIDELAND 吃串燒看夕陽，餐後有胃口再吃香蕉煎餅。",
 "真心市集不排，08:30–11:00 留在 Away 早餐和泳池。Kad Dhara Dhevi 開放未確認，沒有開就不特地前往。16:30–17:00 德國 Buffet；飯後自由返回 Away，如果有選配飯店 SPA 再依實際預約時間調整。",
 "Away 早餐 08:30，椰林市集延到 10:00。椰林與森林同一天；古樹園時間有出入，15:30 左右離開。晚餐 KitiPanit，冰淇淋選配。",
 "07:30 在 Away 吃早餐、08:45 出發往機場。DMK 到市區可能塞車，15:00 前到才考慮船麵；先逛 Emporium 的 FRIEND FRIEND，再逛 EmQuartier。晚餐 GAPOW TAPAE／Have a Zeed 二選一。",
@@ -1541,6 +1548,26 @@ function saveDaily(box,id){
  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved))}catch{box.checked=!box.checked;alert('無法儲存，請檢查瀏覽器設定');return}
  const el=box.closest('details');el.querySelector('summary').textContent='預約進度　'+el.querySelectorAll('input:checked').length+' / '+el.querySelectorAll('input').length
 }
+    function thaiDay(){
+      const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+      return DAYS.findIndex(d=>date==='2027-01-'+String(d.day+3).padStart(2,'0'));
+    }
+    function todayLink(){
+      const i=thaiDay();
+      return i<0?'':`<button class="chip-btn map" onclick="openDay(${i})">今天行程 · ${DAYS[i].shortDate} →</button> `;
+    }
+    function jumpStop(i){
+      const el=document.getElementById('stop-'+i);
+      el.focus({preventScroll:true});
+      el.scrollIntoView({block:'start'});
+    }
+    function stopList(d){
+      return `<details class="stops"><summary>快速跳站與導航 · ${d.items.length} 站</summary>
+        ${d.items.map((it,i)=>`<div class="stop-line">
+          <button onclick="jumpStop(${i})"><time class="tabular">${it.time}</time><span>${it.title}</span></button>
+          ${(it.maps||[]).filter(m=>m.q).map(m=>`<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(m.q)}" target="_blank" rel="noopener">導航至 ${m.label} ↗</a>`).join('')}
+        </div>`).join('')}</details>`;
+    }
     function renderOverview() {
       document.getElementById("headerTitle").textContent = "行程總覽";
       const filtered = DAYS.filter(d => {
@@ -1550,7 +1577,7 @@ function saveDaily(box,id){
       });
 
       return `
-        <aside class="plan"><strong>預約進度　${BOOKINGS.filter(b=>getSavedChecks()[b.id]).length} / ${BOOKINGS.length}</strong><p>店家及交通資料於 2026/12/30–31 核對常態營業時間與班次；跨年後臨時店休、最後收客及座位仍需確認。每日晚間按摩皆為選配，獨立列在每天底部，不占正式時段或預約進度。</p>${[3,5,8,9].map((i,k)=>`<button class="chip-btn" onclick="openDay(${i})">${DAYS[i].shortDate} ${['RASIK 訂位','Away／河東','鄭王廟／天空公園','帕亞泰宮／Siam'][k]}</button>`).join(' ')}</aside>
+        <aside class="plan">${todayLink()}<strong>預約進度　${BOOKINGS.filter(b=>getSavedChecks()[b.id]).length} / ${BOOKINGS.length}</strong><p>店家及交通資料於 2026/12/30–31 核對常態營業時間與班次；跨年後臨時店休、最後收客及座位仍需確認。每日晚間按摩皆為選配，獨立列在每天底部，不占正式時段或預約進度。</p>${[3,5,8,9].map((i,k)=>`<button class="chip-btn" onclick="openDay(${i})">${DAYS[i].shortDate} ${['Chez Marco 訂位','Away／河東','鄭王廟／天空公園','帕亞泰宮／Siam'][k]}</button>`).join(' ')}</aside>
         <div class="sec-head">
           <div class="sec-title">航班資訊</div>
           <div class="sec-count">3 段航程</div>
@@ -1679,6 +1706,7 @@ function saveDaily(box,id){
           </div>
         </section>
 
+        ${stopList(d)}
         ${plan(d)}
         <div class="sec-head">
           <div class="sec-title">時間軸</div>
@@ -1689,7 +1717,7 @@ function saveDaily(box,id){
           ${d.items.map((it, i) => {
             const isLast = i === d.items.length - 1;
             return `
-              <div class="tl-row ${isLast ? 'last' : ''}">
+              <div id="stop-${i}" tabindex="-1" class="tl-row ${isLast ? 'last' : ''}">
                 <div class="tl-rail">
                   <div class="tl-time tabular">${it.time}</div>
                   <div class="tl-dot ${it.kind || ''}"></div>
