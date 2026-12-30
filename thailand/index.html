@@ -1038,7 +1038,7 @@
 
     const BOOKINGS = [
       { id: "b1", text: "1/5 (二) Klook 大象餵食互動（Elephant Jungle Sanctuary Feed Me，優先找 11:00 場）" },
-          { id: "jan6rasik", text: "1/6 (三) Rasik Local Kitchen 早場（17:00–17:30），客滿改訂 Baan Landai" },
+      { id: "jan6landai", text: "1/6 (三) 17:30 Baan Landai 古城店，預約兩人座位" },
       { id: "b3", text: "1/6 (三) 20:00 The Home Massage and Spa（註明 BED 專車接送）" },
       { id: "b4", text: "1/7 (四) Klook 泰式料理教室上午場（08:30–13:30，填 BED Phrasingh 接送）" },
           { id: "jan7live", text: "1/7 (四) 確認 Mahoree / Wingman 演出時間與座位" },
@@ -1104,7 +1104,7 @@
         day: 3, wk: "三", shortDate: "1/6", date: "1/6 (三)", city: "清邁", isBkk: false,
         theme: "尼曼試香、山林烤雞與古城 SPA",
         hotelKey: "bed",
-        summary: ["ROAST8RY、Copenn 試香、山林烤雞與炸青木瓜", "柴迪隆寺、Herb Basics、古城咖啡", "Rasik 早場、The Home 專車按摩"],
+        summary: ["ROAST8RY、Copenn 試香、山林烤雞與炸青木瓜", "柴迪隆寺、Herb Basics、古城咖啡", "Baan Landai 古城店晚餐、The Home 專車按摩"],
         items: [
           {"time": "09:00", "title": "簡單早餐、退房寄放行李", "desc": "先把行李寄放在 The Nimman Hotel。", "kind": "food"},
           {"time": "09:40", "title": "ROAST8RY 旗艦店", "desc": "尼曼 17 巷一樓喝咖啡，接著上二樓。", "kind": "food", "maps": [{"label": "ROAST8RY 旗艦店", "q": "Roast8ry Flagship Store Chiang Mai"}]},
@@ -1112,12 +1112,13 @@
           {"time": "11:00", "title": "山林烤雞 Cherng Doi Roast Chicken", "desc": "點脆皮烤雞、炸青木瓜沙拉（Som Tam Tod）和糯米飯。", "kind": "food", "maps": [{"label": "山林烤雞 Cherng Doi Roast Chicken", "q": "Cherng Doi Roast Chicken Chiang Mai"}]},
           {"time": "12:00", "title": "取行李，換宿 BED Phrasingh", "desc": "回 The Nimman Hotel 取行李，再搭車到古城 BED 寄放。", "kind": "hotel", "maps": [{"label": "取行李，換宿 BED Phrasingh", "q": "BED Phrasingh Chiang Mai"}]},
           { time: "13:00", title: "柴迪隆寺 ＆ Herb Basics", desc: "參觀古城最壯觀的蘭納古佛塔，順路去 Herb Basics 採買清邁限定草本伴手禮。", maps: [{ label: "柴迪隆寺", q: "Wat Chedi Luang Chiang Mai" }, { label: "Herb Basics", q: "Herb Basics Tha Phae Chiang Mai" }], transit: "步行散步回古城西側" },
-          { time: "14:30", title: "古城老屋咖啡 → BED 入住放空", kind: "food", tags: ["咖啡"], desc: "找間老屋咖啡歇腳吹冷氣，回 BED 辦理入住午休。", maps: [{ label: "Graph Quarter", q: "Graph Cafe Chiang Mai Old City" }], transit: "從 BED 叫車前往 Rasik，依訂位時間預留交通緩衝" },
-          { time: "17:30", title: "晚餐：Rasik Local Kitchen", kind: "food", tags: ["需先訂位"], desc: "優先預約 17:00–17:30 的早場，詢問當日漁獲和季節菜。若早場客滿，改訂備選餐廳。", maps: [{ label: "Rasik Local Kitchen", q: "Rasik Local Kitchen Chiang Mai" }], transit: "預留車程返回 BED，依 SPA 確認的時間等接送" },
+          { time: "14:30", title: "古城老屋咖啡 → BED 入住放空", kind: "food", tags: ["咖啡"], desc: "找間老屋咖啡歇腳吹冷氣，回 BED 辦理入住午休。", maps: [{ label: "Graph Quarter", q: "Graph Cafe Chiang Mai Old City" }], transit: "午休後從 BED 前往 Baan Landai 古城店" },
+          { time: "17:30", title: "晚餐：Baan Landai 古城店", kind: "food", tags: ["需先訂位"], desc: "兩人分食泰式合菜，可試紅酒醬豬肋排，留點胃口給傳統泰式甜點。", maps: [{ label: "Baan Landai 古城店", q: "Baan Landai Fine Thai Cuisine 252/13 Phra Pok Klao Road Chiang Mai" }], transit: "約 18:50 離席，搭車回 BED" },
+          { time: "19:15", title: "回 BED 等候按摩專車", desc: "接送時間與上車位置以 The Home 回覆為準。", maps: [{ label: "BED Phrasingh", q: "BED Phrasingh Adults Only Chiang Mai" }] },
           { time: "20:00", title: "晚間按摩：The Home Massage and Spa", kind: "relax", tags: ["按摩", "需先訂位"], desc: "預約兩人室內 SPA，先向門市確認 BED 接送時間及費用。", maps: [{ label: "The Home Massage", q: "The Home Massage and Spa Chiang Mai" }] }
         ],
         backupFood: [
-          { name: "Baan Landai", tag: "晚餐備選", note: "Rasik 早場訂不到時，改選古城店，兩間擇一。", q: "Baan Landai Fine Thai Cuisine Phra Pok Klao Chiang Mai" },
+          { name: "Rasik Local Kitchen", tag: "晚餐備選", note: "若 Baan Landai 客滿，再詢問早場座位與當季肉類料理。", q: "Rasik Local Kitchen Chiang Mai" },
           { name: "Magnolia Café", tag: "餐廳・僅晚餐", note: "僅 4 桌復古老宅泰菜，炸日曬魷魚佐花生醬、附免費香蘭布丁。", q: "Magnolia Cafe Chiang Mai" },
           { name: "Euang Kam Sai", tag: "餐廳", note: "週三有開，百年風味泰北菜與米飯卷。", q: "Euang Kam Sai Chiang Mai" },
           { name: "SP Chicken", tag: "古城烤雞", note: "距 BED 步行 2 分鐘，午餐若改吃烤雞超順路。", q: "SP Chicken Chiang Mai" }
