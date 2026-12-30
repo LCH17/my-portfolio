@@ -1203,18 +1203,19 @@
         day: 7, wk: "日", shortDate: "1/10", date: "1/10 (日)", city: "清邁", isBkk: false,
         theme: "昌茂路散步採買與老屋頂樓日落",
         hotelKey: "away",
-        summary: ["自然醒、Away 早餐放空", "昌茂路自由午餐、藤編街與 Siamaya 採買", "17:00 HIDELAND 日落、清邁收尾按摩"],
+        summary: ["自然醒、Away 早餐放空", "Pad Thai 5 Lod 炒河粉、藤編街與 Siamaya 塔佩路旗艦店", "17:00 HIDELAND 日落、清邁收尾按摩"],
         items: [
-          { time: "09:30", title: "睡到自然醒・享用 Away 早餐", kind: "food", tags: ["餐飲"], desc: "在清邁最後一個完整早晨，徹底留白放鬆。", transit: "午前留在泳池休息，再往昌茂路吃午餐" },
-          { time: "12:30", title: "昌茂路午餐｜自由選店", kind: "food", tags: ["彈性"], desc: "看早餐後的食慾，在藤編街附近找間喜歡的小店。", transit: "餐後步行逛藤編街" },
+          { time: "09:30", title: "睡到自然醒・享用 Away 早餐", kind: "food", tags: ["餐飲"], desc: "在清邁最後一個完整早晨，徹底留白放鬆。", transit: "10:30 泳池休息，12:15 出發往昌茂路" },
+          { time: "12:30", title: "午餐：Pad Thai 5 Lod 五味炒河粉", kind: "food", tags: ["週日營業待確認"], desc: "昌茂路 3 巷，想吃鮮蝦或雞肉炒河粉。若未營業，改去塔佩門的 PAD THAI ONE。", maps: [{ label: "五味炒河粉", q: "ผัดไทย 5 รส ท่าแพ ช้างม่อย ซอย 3 เชียงใหม่" }, { label: "備選 PAD THAI ONE", q: "PAD THAI ONE @ THAPAE GATE 277 Tha Phae Road Chiang Mai" }], transit: "餐後步行逛藤編街" },
           { time: "13:15", title: "昌茂路藤編街", desc: "逛藤編包與竹編用品。", maps: [{ label: "藤編街", q: "Chang Moi Road Rattan Street Chiang Mai" }] },
-          { time: "14:00", title: "Siamaya 巧克力", desc: "補買伴手禮。", maps: [{ label: "Siamaya", q: "Siamaya Chocolate Factory Chiang Mai" }] },
-          { time: "14:30", title: "咖啡休息（選配）", desc: "就近坐坐，想看河景再選備選的 Deck One。" },
-          { time: "15:30", title: "回 Away 整理行李", desc: "先把巧克力放回房間，16:30 左右再出發看日落。" },
-          { time: "17:00", title: "日落＆晚餐：HIDELAND.cnx", kind: "food", tags: ["老屋頂樓", "居酒屋"], desc: "17:00 開門卡位！昌茂路老屋頂樓炭烤串燒配生啤看素帖山日落，完美避開週日夜市封街人潮。", maps: [{ label: "HIDELAND.cnx", q: "HIDELAND.cnx Chiang Mai" }], transit: "步行至塔佩門外圍" },
-          {"time": "20:00", "title": "The Home Massage and Spa At Ragang", "desc": "僅安排門市室內療程，兩人同時段請先約。若客滿就回飯店休息。", "maps": [{"label": "The Home Massage and Spa At Ragang", "q": "The Home Massage and Spa At Ragang Chiang Mai"}], "kind": "relax", "tags": ["店內按摩", "待確認"]}
+          { time: "14:00", title: "Siamaya 塔佩路旗艦店", desc: "128–130 Thapae Road，選購泰國巧克力伴手禮。", maps: [{ label: "Siamaya", q: "Siamaya Tha Pae Flagship Store 128-130 Thapae Road Chiang Mai" }] },
+          { time: "14:30", title: "芒果糯米飯與泰奶（選配）", kind: "food", desc: "店家待選。兩人分一份，留點胃口吃串燒。也可改喝咖啡。" },
+          { time: "15:30", title: "回 Away 整理行李", desc: "先把巧克力放回房間，16:40 左右再出發看日落。" },
+          { time: "17:00", title: "日落＆晚餐：HIDELAND.cnx", kind: "food", tags: ["老屋頂樓", "居酒屋"], desc: "建議先預約戶外頂樓座位，看日落、吃炭烤串燒。", maps: [{ label: "HIDELAND.cnx", q: "HIDELAND.cnx Chiang Mai" }], transit: "避開週日夜市，預留搭車到 Ragang 店的時間" },
+          {"time": "19:30", "title": "The Home Massage and Spa At Ragang", "desc": "僅安排門市室內療程，兩人同時段請先約。預計 21:00 回飯店。", "maps": [{"label": "The Home Massage and Spa At Ragang", "q": "The Home Massage and Spa At Ragang Chiang Mai"}], "kind": "relax", "tags": ["店內按摩", "待確認"]}
         ],
         backupFood: [
+          { name: "PAD THAI ONE @ THAPAE GATE", tag: "午餐備選", note: "塔佩路 277 號，五味炒河粉沒開時改來這裡。", q: "PAD THAI ONE @ THAPAE GATE 277 Tha Phae Road Chiang Mai" },
           { name: "Deck One", tag: "咖啡備選", note: "想看平河再過去喝咖啡，不另排正餐。", q: "Deck One Chiang Mai" },
 
           { name: "Baristro Asian Style", tag: "設計感咖啡", note: "適合午後避暑歇腳的清水模與木質空間。", q: "The Baristro Asian Style Chiang Mai" },
@@ -1402,7 +1403,7 @@
 "先確認料理課送回 BED 的時間。若 15:00 才回到飯店，省略咖啡，保留帕辛寺和 Kalm Village。17:30 吃藍麵，回飯店休息後再去聽團。",
 "上午先把行李寄在 Away。若下午想多休息，咖啡提早結束，16:40 再叫車去吃晚餐。",
 "市集逛到 11:30 左右。午餐若排太久就少點一些，保留下午泳池和 17:00 河畔晚餐。",
-"買完巧克力先送回飯店。16:30 再出發看日落，晚上不排固定按摩，留時間整理行李。",
+"五味炒河粉週日營業待確認。15:30 回飯店放巧克力，16:40 出發看日落。雙人餐飲估計 1,450 泰銖。",
 "08:45 從 Away 出發，目標 09:20 到 CNX。曼谷降落在 DMK。若 16:00 後才入住，跳過 Terminal 21，直接去 One Bangkok。",
 "寺廟和渡船安排在上午。下午只在 Mega Plaza 找車，17:15 離開，留時間回 Sukhumvit 吃晚餐。",
 "優先挑有清楚標示解散站的團。若 18:30 後才回市區，只逛一間百貨，先找 PlanToys，再吃飯。按摩可省略。",
