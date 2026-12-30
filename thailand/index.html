@@ -914,7 +914,12 @@
     .tl-actions{clear:both}
     .tl-desc{overflow-wrap:anywhere}
     @media(max-width:360px){.spot-sketch{width:56px}.tl-card{padding:12px 10px}}
-  </style>
+  .order-note{clear:both;font-size:13px;line-height:1.65;margin:9px 0;padding:8px 10px;background:#f4f7f1;border-radius:9px;color:#344638;overflow-wrap:anywhere}
+    .order-note b{color:#305b40}
+    .order-note a,.order-note small{color:#536754;font-size:11px;white-space:nowrap}
+    .order-note a{text-decoration:underline}
+    .order-note div+div{margin-top:7px;padding-top:7px;border-top:1px solid #d8e2d4}
+    </style>
 </head>
 <body>
   <header class="app-header">
@@ -1125,7 +1130,7 @@
           {"time":"12:00","title":"Khao Soi Mae Sai 咖哩麵","desc":"米其林資料週一至六 08:00–16:00、日休。早餐已安排 Anchan，午餐兩人可分食；若不想連吃兩餐麵，可改山林烤雞等備選。","kind":"food","maps":[{"label":"Khao Soi Mae Sai 咖哩麵","q":"Khao Soi Mae Sai Chiang Mai"}],"source":"https://guide.michelin.com/en/chiang-mai-region/chiang-mai/restaurant/khao-soi-mae-sai"},
           {"time":"14:00","title":"fimue 咖啡與提拉米蘇","desc":"Siri Mangkalajarn Rd 64 號；公開資訊多為每日 08:00–20:00，提拉米蘇及實際供應待確認。","kind":"food","maps":[{"label":"fimue 咖啡與提拉米蘇","q":"fimue Chiang Mai"}]},
           {"time":"15:00–17:00","title":"Baan Kang Wat 藝術村","desc":"陶藝、手工藝工作室、獨立選物和木屋庭院聚落。泰國觀光局列週二至日 10:00–18:00、週一休。fimue 喝完咖啡約 14:40–14:45 叫車，15:00 左右抵達；各工作室時間不一。17:00 離開，接附近的 SANAE 晚餐，不用先返回尼曼。","kind":"spot","maps":[{"label":"Baan Kang Wat 藝術村","q":"Baan Kang Wat Chiang Mai"}],"source":"https://www.thailandtravel.or.jp/baan-khang-wat/"},
-          {"time":"17:30","title":"晚餐：SANAE • Sanae Thai Cuisine","desc":"牛油拌飯、酸辣牛骨湯；米其林核對新址 68 Soi Ban Khang Wat、週一休；週二常態 11:30–21:00。藝術村逛完直接前往餐廳新址，若距離或天候不適合步行就搭短程車。","kind":"food","tags":["泰式牛肉料理","待確認"],"maps":[{"label":"晚餐：SANAE • Sanae Thai Cuisine","q":"SANAE Sanae Thai Cuisine 68 Soi Baan Khang Wat Chiang Mai"}],"source":"https://guide.michelin.com/en/chiang-mai-region/chiang-mai/restaurant/sanae-thai-cuisine"}
+          {"time":"17:30","title":"晚餐：SANAE • Sanae Thai Cuisine","desc":"米其林核對新址 68 Soi Ban Khang Wat、週一休；週二常態 11:30–21:00。藝術村逛完直接前往餐廳新址，若距離或天候不適合步行就搭短程車。","kind":"food","tags":["泰式牛肉料理","待確認"],"maps":[{"label":"晚餐：SANAE • Sanae Thai Cuisine","q":"SANAE Sanae Thai Cuisine 68 Soi Baan Khang Wat Chiang Mai"}],"source":"https://guide.michelin.com/en/chiang-mai-region/chiang-mai/restaurant/sanae-thai-cuisine"}
         ],
         backupFood: [
           {"name":"高怡海南雞飯（已去過）","note":"去年已吃過，這次不列主線；位於 Siri Mangkhalajarn Rd 69/3 號，觀光局 08:00–14:30，僅留資訊備查。","q":"Chicken Rice Koyi Chiang Mai","source":"https://www.thailandtravel.or.jp/koyichickenrice/","tag":"已去過"},
@@ -1154,7 +1159,7 @@
         summary: ["換宿 BED Phrasingh、古城午餐","Huen Phen、羅摩利寺","Blue Noodle 牛肉麵、古城晚間自由時間"],
         items: [
           {"time":"10:30","title":"The Nimman Hotel 退房 → BED Phrasingh","desc":"叫車把行李寄放 BED，正式入住時間依飯店規定。","kind":"hotel","maps":[{"label":"BED Phrasingh","q":"BED Phrasingh Adults Only Chiang Mai"}]},
-          {"time":"11:30","title":"午餐：Huen Phen 泰北家常菜","desc":"古城本店 112 Ratchamanka Rd，午間常態 08:30–16:30。從 BED 寄放行李後步行前往，兩人可分食泰北燉豬肉、香腸與糯米飯。餐後叫車往北側羅摩利寺。","kind":"food","maps":[{"label":"Huen Phen 古城本店","q":"Huen Phen 112 Ratchamanka Road Phra Sing Chiang Mai"}],"source":"https://www.thailandtravel.or.jp/huen-phen/"},
+          {"time":"11:30","title":"午餐：Huen Phen 泰北家常菜","desc":"古城本店 112 Ratchamanka Rd，午間常態 08:30–16:30。從 BED 寄放行李後步行前往，餐後叫車往北側羅摩利寺。","kind":"food","maps":[{"label":"Huen Phen 古城本店","q":"Huen Phen 112 Ratchamanka Road Phra Sing Chiang Mai"}],"source":"https://www.thailandtravel.or.jp/huen-phen/"},
           {"time":"12:30","title":"羅摩利寺 Wat Lok Moli","kind":"spot","desc":"古城北側護城河外的蘭納古寺與磚造佛塔。公開常態約 06:00–18:00；午餐後停留 30–45 分鐘，衣著遮肩及膝。","maps":[{"label":"羅摩利寺","q":"Wat Lok Moli Chiang Mai"}],"source":"https://viachiangmai.com/temples/wat-lok-moli/"},
           {"time":"13:30","title":"古城自由散步","desc":"從北側護城河慢慢往古城中心或回飯店；依精神挑選草本選物、老街或咖啡。","kind":"spot"},
           {"time":"15:00","title":"BED Phrasingh 入住與休息","desc":"回飯店放空，晚間保持彈性。","kind":"hotel","maps":[{"label":"BED Phrasingh","q":"BED Phrasingh Adults Only Chiang Mai"}]},
@@ -1632,10 +1637,17 @@ function saveDaily(box,id){
       "https://aviationweek.com/air-transport/airlines-lessors/starlux-records-first-profit-back-network-expansion",
       "https://shop.myjournify.com/products/chao-phraya-tourist-boat-bangkok-hop-on-hop-off-sightseeing-boat-all-day-river-pass-globaltix97853-150061"
 ];
+    const foodPics = [21,22,25,26,35,37,55,46,20,43,7,64,28];
+    const dishPhotoSources = ["https://tw.news.yahoo.com/5%E9%96%93%E4%BA%BA%E6%B0%A3%E6%B8%85%E9%82%81%E5%86%B0%E5%BA%97%E6%8E%A8%E8%96%A6-%E6%97%A5%E7%B3%BB%E9%9C%9C%E6%B7%87%E6%B7%8B-%E5%B1%B1%E7%AB%B9%E5%86%B0%E6%B2%99-%E5%AE%A2%E8%A3%BD%E9%9B%AA%E7%B3%95-%E6%AC%A1%E6%BB%BF%E8%B6%B3-020028649.html", "https://www.tripadvisor.com/Restaurant_Review-g293917-d1214608-Reviews-Chez_Marco-Chiang_Mai.html", "https://www.lemon8-app.com/%40plutoxleo/7299595423876973057?region=th", "https://www.lemon8-app.com/%40toon.knww/7443639437281804816?region=us", "https://www.byklo.rent/en/blog/best-coffee-shops-in-chiang-mai/", "https://www.lemon8-app.com/%40nichanany/7198931714155053570?region=th", "https://th.trip.com/moments/detail/bangkok-191-119674264/", "https://tabelog.com/thailand/A5601/A560114/56003975/", "https://www.chrischun.com/blogs/chris-chun-news-events/chris-chun-x-monsoon-tea", "https://www.dooddot.com/kiti-panit-chiangmai-restaurant/", "https://sg.trip.com/moments/poi-roast8ry-coffee-flagship-store-137222187/", "https://www.walkerland.com.tw/article/view/354291", "https://siamayachocolate.com/products/milk-chocolate-with-thai-tea"];
     function spotSketch(day,i){
       const index=sketches[day-1]?.[i]-1;
       if(!Number.isInteger(index))return '';
       const item=index+1;
+      const food=foodPics.indexOf(item);
+      if(food>=0){
+        const p=n=>(n*101+0.5)/3.04;
+        return `<span aria-hidden="true" class="spot-sketch" style="background-image:url('./study-5.jpg');background-size:404% 404%;background-position:${p(food%4)}% ${p(Math.floor(food/4))}%"></span>`;
+      }
       const tile=photoTiles.indexOf(({12:16,23:27,32:27,73:1})[item]||item);
       if(tile>=0){
         const pos=n=>(n*101+0.5)/3.04;
@@ -1655,7 +1667,7 @@ function saveDaily(box,id){
       });
 
       return `
-        <aside class="plan">${todayLink()}<strong>預約進度　${BOOKINGS.filter(b=>getSavedChecks()[b.id]).length} / ${BOOKINGS.length}</strong><p>店家及交通資料於 2026/12/30–31 核對常態營業時間與班次；跨年後臨時店休、最後收客及座位仍需確認。按摩可到每天底部選看。插圖參考網路照片繪製，部分為情境示意。</p>${[3,5,8,9].map((i,k)=>`<button class="chip-btn" onclick="openDay(${i})">${DAYS[i].shortDate} ${['Chez Marco 訂位','Away／河東','鄭王廟／天空公園','帕亞泰宮／Siam'][k]}</button>`).join(' ')}</aside>
+        <aside class="plan">${todayLink()}<strong>預約進度　${BOOKINGS.filter(b=>getSavedChecks()[b.id]).length} / ${BOOKINGS.length}</strong><p>店家及交通資料於 2026/12/30–31 核對常態營業時間與班次；跨年後臨時店休、最後收客及座位仍需確認。按摩可到每天底部選看。插圖參考照片繪製，部分為情境示意。推薦點法綜合 Google 地圖食客留言、Wanderlog 收錄評論與餐廳資料，品項依現場供應。</p>${[3,5,8,9].map((i,k)=>`<button class="chip-btn" onclick="openDay(${i})">${DAYS[i].shortDate} ${['Chez Marco 訂位','Away／河東','鄭王廟／天空公園','帕亞泰宮／Siam'][k]}</button>`).join(' ')}</aside>
         <div class="sec-head">
           <div class="sec-title">航班資訊</div>
           <div class="sec-count">3 段航程</div>
@@ -1752,6 +1764,101 @@ function saveDaily(box,id){
         </section>`;
     }
     // View 2: Daily Detail
+    const dishes=[
+  "泰北開胃拼盤先分一份，看看有沒有附香腸（Sai Ua），再加點杭萊燉豬肉。",
+  "炭烤吐司淋斑蘭卡士達，配椰子冰淇淋。晚餐後兩人分一份。",
+  "蝶豆花乾麵配脆皮豬，醬汁先少量拌入。喜歡酸辣可問冬蔭版本。",
+  "想看拉花就點熱拿鐵，留點胃口給午餐。",
+  "雞腿咖哩麵（Khao Soi Gai），先吃酥麵再拌湯。另一碗可換燉牛肉湯麵。",
+  "提拉米蘇配 Dirty Coffee。蛋糕偏甜，兩人分一份剛好。",
+  "先點牛油炒飯（Beef Fat Fried Rice），酸辣牛骨湯份量較大，兩人合喝。",
+  "杭萊燉豬肉（Gaeng Hang Lay）配糯米飯，再加青辣椒醬（Nam Prik Noom）蘸蔬菜。",
+  "鮮牛肉＋燉牛肉雙拼，兩人可分別點乾拌和湯麵。",
+  "白斬雞與炸雞雙拼，共用一盤雞肉，另點雞油飯。",
+  "先試香蘭風味茶（Pandan），喜歡再買茶葉。",
+  "薄荷巧克力碎片（Chocolate Chip Mint）。想換口味再問芒果糯米飯冰淇淋。",
+  "牛排或紅酒燉雞（Coq au vin），前菜分酪梨鮮蝦，餐後留一份巧克力慕斯。",
+  "打拋牛肉飯加煎鴨蛋，想吃脆口的可問烤豬肉版本。",
+  "冰泰奶或冰咖啡。下一站也喝咖啡的話，這裡分一杯泰奶。",
+  "冰咖啡或抹茶牛奶。",
+  "先試泰奶牛奶巧克力，再試香蕉脆片口味。",
+  "烤豬頸肉、豬肉串，愛蒜味再加 Garlic Bomb。先少量點，留肚子吃香蕉煎餅。",
+  "香蕉加蛋煎餅，巧克力醬可另加。想換鹹甜口味可試起司。",
+  "陶甕脆皮烤豬先點小份，想多試一道再加烤雞。",
+  "冰美式（Iced Americano），午餐後想喝清爽一點就選它。",
+  "先取德式香腸、火腿各一點，最後看看甜點台有沒有蘋果派。",
+  "先問比利時巧克力口味，當天有供應再點。",
+  "泰北雞肉碎沙拉（Larb Gai）配香草炒牛肉。想吃燉菜再選杭萊豬肉。",
+  "脆皮豬配青咖哩，兩人分食可再加一盤時蔬。",
+  "牛肉沙嗲、醬油蛋，訂位時先問當日菜單。",
+  "手工宮廷前菜拼盤，甜點問椰奶芒果。",
+  "雞肉或牛肉咖哩麵，若已吃 Mae Sai 就跳過。",
+  "白斬雞與炸雞雙拼飯，配例湯。",
+  "招牌烤雞（Gai Yang）＋炸青木瓜沙拉（Som Tam Tod），再配一份糯米飯。",
+  "陶鍋先選豬肉、蔬菜，想吃海鮮再加蝦。",
+  "蝦油炒大蝦配白飯，另問當季炒菜。",
+  "紅酒醬豬肋排、蟹肉煎蛋，兩人分食。",
+  "單品咖啡搭藍莓乳酪蛋糕。",
+  "海鮮椰奶湯搭鴨肉料理。",
+  "椰香咖哩麵或招牌豬肉料理，先問當日供應。",
+  "炭烤雞配糯米飯，可加一份青木瓜沙拉。",
+  "Dirty Coffee 或蜂蜜檸檬咖啡，想買豆可先試冰滴。",
+  "咖啡配胡蘿蔔蛋糕，或挑當日水果塔分食。",
+  "泰式檸檬茶或義式咖啡。",
+  "甜蝦蝦醬炒飯，喜歡吃辣可選薑黃牛肉咖哩。",
+  "木薯粉豬肉丸（Sakhu Sai Mu）和蒸米皮肉餃（Khao Kriap Pak Mo）各試一點。",
+  "炸芋頭餅與炸豆腐拼一小份，蘸醬另放。",
+  "泰式拌飯沙拉（Khao Yam），甜點選椰子冰淇淋。",
+  "蛋包泰式炒河粉（Pad Thai in Omelette）。",
+  "泰式炒河粉，現場看有沒有鮮蝦版本。",
+  "卡布奇諾配迷你巧克力蛋糕，河邊歇腳即可。",
+  "抹茶乳酪蛋糕或黑啤酒蛋糕，配不加糖的茶。",
+  "先試一碗船麵，點餐時確認肉類與配料，可請店家不加內臟。",
+  "打拋絞豬肉混脆皮豬，加一顆煎鴨蛋。",
+  "蟹肉煎蛋配蝦米花生青木瓜沙拉。",
+  "燉牛肉湯麵加牛肉丸，喜歡有嚼勁再加牛筋。",
+  "火腿起司可頌分一份，飲品看當日菜單。",
+  "這站以老屋選物為主，飲品依進駐攤位決定。",
+  "鳳梨紅咖哩豬肉配白飯，再加蟹肉炒蔬菜。想換主菜可問咖哩鴨胸。",
+  "烤吐司配咖啡。若午餐沒吃飽，可試瑪莎曼咖哩配吐司。",
+  "烤豬頸肉（คอหมูย่าง）配糯米飯，酸辣蘸醬另放。",
+  "魚露炭烤牛肉、蝦醬粉絲，先問辣度。",
+  "蒜炒蝦配白飯。",
+  "先找現炒飯或河粉攤，甜點可試冰淇淋。",
+  "冬蔭湯、脆皮豬和雞翅，兩人選兩道。",
+  "海南雞飯選雙拼，試試雞油飯與蘸醬。",
+  "紅燒叉燒飯拼脆皮豬，甜醬可請另放。",
+  "NAAM 1608 招牌炒飯，搭一碗冬蔭湯。",
+  "河邊喝一杯店家調酒，想吃正餐再看當日菜單。",
+  "山竹或紅毛丹冰沙，配泰式手工甜點。",
+  "問香蕉雪酪配椰漿與脆綠豆，口味依當天輪替。",
+  "泰式椰漿小煎餅（Khanom Krok），小份趁熱吃。",
+  "脆皮蚵仔煎，點餐時說要酥脆版。",
+  "蟹肉煎蛋與瑪莎曼咖哩。",
+  "蟹肉炒飯或蟹肉煎蛋擇一，搭蒜炒蝦蛄。",
+  "牛肉船麵，想吃軟嫩口感可先問燉牛肉。",
+  "冬蔭炒飯、青木瓜沙拉，餐後分芒果糯米飯。",
+  "鹹蛋青木瓜沙拉配炸玉米。",
+  "泰奶刨冰，先點一份兩人分。",
+  "美食街找雞飯或湯麵攤。這裡在安檢前。",
+  "Mango Tree 可問綠咖哩或打拋豬，若改吃 Nara 先看有沒有冬蔭炒飯。",
+  "Dirty Coffee，想喝冰的可先問店員今天用哪款豆子。",
+  "陶鍋滷鴨配手工寬蛋麵，點純鴨肉即可。"
+];
+    const dishLinks={"0": "https://wanderlog.com/place/details/26648/huen-muan-jai", "2": "https://wanderlog.com/place/details/759475/anchan-noodle", "3": "https://wanderlog.com/place/details/2331328/roast8ry-coffee-flagship-store", "4": "https://wanderlog.com/place/details/547265/khao-soi-maesai", "8": "https://wanderlog.com/place/details/3632656/blue-noodle-shop", "9": "https://wanderlog.com/place/details/374658/kiat-o-cha-restaurant", "10": "https://wanderlog.com/place/details/9020412/monsoon-tea-chiang-mai-gate", "12": "https://wanderlog.com/place/details/1173847", "16": "https://wanderlog.com/place/details/3895596/siamaya-chocolate", "17": "https://wanderlog.com/place/details/4808436/hideland", "18": "https://wanderlog.com/place/details/877857/roti-pa-dae", "21": "https://wanderlog.com/place/details/3046897/auf-der-au-garden-germany-buffet", "23": "https://wanderlog.com/place/details/1978388/%ED%82%A4%ED%8B%B0-%ED%8C%8C%EB%8B%9B", "26": "https://wanderlog.com/place/details/730871/ajarn-saiyuds-kitchen", "27": "https://wanderlog.com/place/details/374660/kao-soy-nimman", "28": "https://wanderlog.com/place/details/1978418", "33": "https://wanderlog.com/place/details/1414092/graph-quarter", "34": "https://wanderlog.com/place/details/1440037/magnolia-caf%C3%A9", "35": "https://wanderlog.com/place/details/9020657/euang-kam-sai-northern-thai-cuisine", "36": "https://wanderlog.com/place/details/374664/sp-chicken", "37": "https://wanderlog.com/place/details/806121/akha-ama-phrasingh", "38": "https://wanderlog.com/place/details/768154/fern-forest-cafe", "39": "https://wanderlog.com/place/details/1414109/brewginning-coffee", "41": "https://wanderlog.com/place/details/2486318/lung-khajohn-wat-ket", "42": "https://wanderlog.com/place/details/5831341/tue-ka-kho-na-prince", "43": "https://wanderlog.com/place/details/26647/woo-cafe-art-gallery-lifestyle-shop", "44": "https://wanderlog.com/place/details/3697289", "46": "https://wanderlog.com/place/details/1479526/deck-1", "47": "https://wanderlog.com/place/details/2011115/the-baristro-asian-style", "49": "https://wanderlog.com/place/details/3806706/gapow-tapae", "50": "https://wanderlog.com/place/details/3684116/have-a-zeed-terminal-21-asoke", "52": "https://wanderlog.com/place/details/1252989", "54": "https://wanderlog.com/place/details/2034724/burapa", "55": "https://wanderlog.com/place/details/5839507", "57": "https://wanderlog.com/place/details/16423410/sri-trat-at-sris-room", "58": "https://wanderlog.com/place/details/3856762/baan-ying-terminal21-5th-fl", "59": "https://wanderlog.com/place/details/1760018/pier-21", "60": "https://wanderlog.com/place/details/5566985/kub-kao-kub-pla", "61": "https://wanderlog.com/place/details/12903915/tanbo-chicken-rice", "63": "https://wanderlog.com/place/details/2741138/naam-1608", "64": "https://wanderlog.com/place/details/12769813/baan-rim-naam-songwat", "65": "https://wanderlog.com/place/details/4380841/fv", "67": "https://wanderlog.com/place/details/4624123/tumlubthai-khanom-krok", "69": "https://wanderlog.com/place/details/13925794/krua-apsorn", "70": "https://wanderlog.com/place/details/459343/here-hai", "72": "https://wanderlog.com/place/details/4128088/nara-thai-cuisine-siam-paragon", "73": "https://wanderlog.com/place/details/369853/somtum-der", "77": "https://wanderlog.com/place/details/17930217/obg-chang-moi", "78": "https://wanderlog.com/place/details/1253095/tang-sui-heng-restaurant", "7": "https://aroymakmak.com/en/places/huen-phen", "22": "https://wheretoeat.com.sg/review/reginas-ice-cream-chiang-mai/", "29": "https://aroymakmak.com/en/places/cherng-doi-roast-chicken", "40": "https://guide.michelin.com/au/en/chiang-mai-region/chiang-mai/restaurant/ekachan", "66": "https://www.timeout.com/bangkok/restaurants/groob-glace"};
+    const mealIds={"3": [0], "5": [1], "6": [2], "7": [3], "8": [4], "9": [5], "11": [6], "13": [7], "17": [8], "18": [9], "20": [10], "21": [11], "22": [12], "24": [13], "25": [14], "26": [77, 15], "28": [16], "29": [17], "30": [18], "33": [19], "35": [20], "37": [21], "41": [22], "43": [23], "46": [48, 59], "49": [49, 50], "55": [51, 63], "57": [52, 53], "60": [54], "64": [55], "68": [56], "72": [76]};
+    const alternateMeals=[[24, 25, 26, 27], [28, 27, 29, 30, 31], [32, 33, 34, 35, 36], [32, 37, 35, 38], [22, 39], [40, 41, 42, 43], [44, 17, 45, 46, 47], [50, 57, 58, 59, 48, 49, 60], [61, 62, 63, 64, 65, 66, 67, 68, 69, 70], [78, 71, 72, 73, 74], [75, 76]];
+    const venueNames={"3": "ROAST8RY", "77": "OBG", "15": "Monday__attack", "48": "Tiewsri", "59": "Pier 21", "49": "GAPOW TAPAE", "50": "Have a Zeed", "51": "Rong Klan Nuea", "63": "NAAM 1608", "52": "Hong Sieng Kong", "53": "Vanich House"};
+    const googleDishes=[1, 5, 6, 11, 13, 14, 15, 19, 20, 51, 56];
+
+    function mealNotes(ids,compact=false){
+      if(!ids)return '';
+      return '<div class="order-note">'+ids.map(id=>{
+        const name=!compact && venueNames[id]?venueNames[id]+' · ':'';
+        const label=dishLinks[id]?'<a target="_blank" rel="noopener" href="'+dishLinks[id]+'">參考 ↗</a>':googleDishes.includes(id)?'<small>Google 地圖</small>':'<small>現場確認</small>';
+        return '<div><b>'+name+(id===53?'提醒':'推薦點法')+'</b> '+dishes[id]+' '+label+'</div>';
+      }).join('')+'</div>';
+    }
     function renderDaily() {
       const d = DAYS[currentDayIdx];
       const h = HOTELS[d.hotelKey];
@@ -1811,6 +1918,7 @@ function saveDaily(box,id){
                     </div>
                   ` : ""}
                   <p class="tl-desc">${it.desc}</p>
+                  ${mealNotes(mealIds[sketches[d.day-1][i]])}
                   ${it.source ? `<a class="chip-btn" href="${it.source}" target="_blank" rel="noopener">營業資訊來源 ↗</a>` : ""}
                   ${it.maps && it.maps.length ? `
                     <div class="tl-actions">
@@ -1834,7 +1942,7 @@ function saveDaily(box,id){
           <div class="sec-count">替代主線・留意營業時間</div>
         </div>
         <div class="backup-list">
-          ${d.backupFood.map(f => `
+          ${d.backupFood.map((f,j) => `
             <div class="bk-item">
               <div class="bk-info">
                 <div class="bk-top">
@@ -1842,6 +1950,7 @@ function saveDaily(box,id){
                   <span class="badge ${badgeClass(f.tag || "備選")}">${f.tag || "備選"}</span>
                 </div>
                 <div class="bk-note">${f.note}</div>
+                ${mealNotes([alternateMeals[d.day-1][j]],true)}
                 ${f.source ? `<a class="chip-btn" href="${f.source}" target="_blank" rel="noopener">資訊來源 ↗</a>` : ""}
               </div>
               <a class="bk-map-icon" href="${gmap(f.q)}" target="_blank" rel="noopener" aria-label="${f.name} Google Maps">${IC.pin}</a>
