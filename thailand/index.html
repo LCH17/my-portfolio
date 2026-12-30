@@ -919,6 +919,9 @@
     .order-note a,.order-note small{color:#536754;font-size:11px;white-space:nowrap}
     .order-note a{text-decoration:underline}
     .order-note div+div{margin-top:7px;padding-top:7px;border-top:1px solid #d8e2d4}
+    .order-note>div{display:flow-root}
+    .order-note .plate{width:clamp(50px,26%,78px);margin:0 0 0 8px}
+    .bk-note + .order-note .plate{width:54px}
     </style>
 </head>
 <body>
@@ -1639,10 +1642,23 @@ function saveDaily(box,id){
 ];
     const foodPics = [21,22,25,26,35,37,55,46,20,43,7,64,28];
     const dishPhotoSources = ["https://tw.news.yahoo.com/5%E9%96%93%E4%BA%BA%E6%B0%A3%E6%B8%85%E9%82%81%E5%86%B0%E5%BA%97%E6%8E%A8%E8%96%A6-%E6%97%A5%E7%B3%BB%E9%9C%9C%E6%B7%87%E6%B7%8B-%E5%B1%B1%E7%AB%B9%E5%86%B0%E6%B2%99-%E5%AE%A2%E8%A3%BD%E9%9B%AA%E7%B3%95-%E6%AC%A1%E6%BB%BF%E8%B6%B3-020028649.html", "https://www.tripadvisor.com/Restaurant_Review-g293917-d1214608-Reviews-Chez_Marco-Chiang_Mai.html", "https://www.lemon8-app.com/%40plutoxleo/7299595423876973057?region=th", "https://www.lemon8-app.com/%40toon.knww/7443639437281804816?region=us", "https://www.byklo.rent/en/blog/best-coffee-shops-in-chiang-mai/", "https://www.lemon8-app.com/%40nichanany/7198931714155053570?region=th", "https://th.trip.com/moments/detail/bangkok-191-119674264/", "https://tabelog.com/thailand/A5601/A560114/56003975/", "https://www.chrischun.com/blogs/chris-chun-news-events/chris-chun-x-monsoon-tea", "https://www.dooddot.com/kiti-panit-chiangmai-restaurant/", "https://sg.trip.com/moments/poi-roast8ry-coffee-flagship-store-137222187/", "https://www.walkerland.com.tw/article/view/354291", "https://siamayachocolate.com/products/milk-chocolate-with-thai-tea"];
+    const plateReferences=["https://www.wongnai.com/restaurants/2714242pq-%E0%B8%A1%E0%B8%B5%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%9B%E0%B8%B1%E0%B8%87-%E0%B8%9B%E0%B8%B1%E0%B8%87%E0%B8%9B%E0%B8%B4%E0%B9%89%E0%B8%87-%E0%B8%99%E0%B8%A1%E0%B8%AA%E0%B8%94-%E0%B8%A1%E0%B8%B5%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%9B%E0%B8%B1%E0%B8%87-%E0%B8%9B%E0%B8%B1%E0%B8%87%E0%B8%9B%E0%B8%B4%E0%B9%89%E0%B8%87-%E0%B8%99%E0%B8%A1%E0%B8%AA%E0%B8%94","https://www.wongnai.com/restaurants/817YE-%E0%B9%80%E0%B8%AE%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B9%87%E0%B8%8D/photos/dc7bd24492bf4b5a9f5a19d861c36a02","https://www.taithaione.com/en/article/851","https://th.readme.me/p/42610","https://www.gettyimages.com/","https://muk-diary.tistory.com/entry/%ED%83%9C%EA%B5%AD-%EC%B9%98%EC%95%99%EB%A7%88%EC%9D%B4-%EB%A1%9C%EB%9D%A0-%EB%AF%B8%EC%8A%90%EB%9E%AD-%EB%A7%9B%EC%A7%91-%EB%A1%9C%EB%9D%A0%EB%B9%A0%EB%8D%B0-RoteePaDay","https://thetravellist.net/food/thailand/chiang-mai/labkai/","https://greendale.com/products/greendale-belgian-chocolate-ice-cream","https://mgronline.com/travel/detail/9670000045237","https://www.bangkokbiznews.com/lifestyle/976672","https://www.gettyimages.com/","https://laboucheedor.com/menu.php","https://slowtrip.pixnet.net/blog/posts/16165577705","https://tabelog.com/thailand/A5601/A560114/56003975/","https://www.bigc.co.th/product/siamaya-thai-tea-milk-chocolate-75-g.3185673","https://th.trip.com/moments/detail/chiang-mai-209-15425198?locale=th-TH"];
+    // Keys are meal IDs, independent of time or placement in the day.
+    const plates={1:'斑蘭醬烤吐司',7:'杭萊燉豬肉',9:'白斬雞與炸雞雙拼',77:'Dirty Coffee',20:'冰美式',18:'香蕉加蛋煎餅',23:'泰北雞肉碎沙拉',22:'巧克力冰淇淋',51:'燉牛肉丸湯麵',56:'烤豬頸肉',54:'鳳梨紅咖哩豬肉',52:'火腿起司可頌',49:'打拋豬肉飯加煎蛋',48:'船麵',16:'泰奶牛奶巧克力',17:'烤豬肉串'};
+    const plateOrder=[1,7,9,77,20,18,23,22,51,56,54,52,49,48,16,17];
+    const scenicMeals=[17,54,52];
+    function dishSketch(id){
+      const i=plateOrder.indexOf(id);
+      if(i<0)return '';
+      const pos=n=>(n*101+0.5)/3.04;
+      return `<span class="spot-sketch plate" role="img" aria-label="${plates[id]}示意圖" title="${plates[id]}示意圖" style="background-image:url('./study-6.jpg');background-size:404% 404%;background-position:${pos(i%4)}% ${pos(Math.floor(i/4))}%"></span>`;
+    }
     function spotSketch(day,i){
       const index=sketches[day-1]?.[i]-1;
       if(!Number.isInteger(index))return '';
       const item=index+1;
+      const first=mealIds[item]?.[0];
+      if(plates[first]&&!scenicMeals.includes(first))return dishSketch(first);
       const food=foodPics.indexOf(item);
       if(food>=0){
         const p=n=>(n*101+0.5)/3.04;
@@ -1667,7 +1683,7 @@ function saveDaily(box,id){
       });
 
       return `
-        <aside class="plan">${todayLink()}<strong>預約進度　${BOOKINGS.filter(b=>getSavedChecks()[b.id]).length} / ${BOOKINGS.length}</strong><p>店家及交通資料於 2026/12/30–31 核對常態營業時間與班次；跨年後臨時店休、最後收客及座位仍需確認。按摩可到每天底部選看。插圖參考照片繪製，部分為情境示意。推薦點法綜合 Google 地圖食客留言、Wanderlog 收錄評論與餐廳資料，品項依現場供應。</p>${[3,5,8,9].map((i,k)=>`<button class="chip-btn" onclick="openDay(${i})">${DAYS[i].shortDate} ${['Chez Marco 訂位','Away／河東','鄭王廟／天空公園','帕亞泰宮／Siam'][k]}</button>`).join(' ')}</aside>
+        <aside class="plan">${todayLink()}<strong>預約進度　${BOOKINGS.filter(b=>getSavedChecks()[b.id]).length} / ${BOOKINGS.length}</strong><p>店家及交通資料於 2026/12/30–31 核對常態營業時間與班次；跨年後臨時店休、最後收客及座位仍需確認。按摩可到每天底部選看。餐點插圖依推薦菜色繪製，部分參考同款料理，擺盤以店家為準。推薦點法綜合 Google 地圖食客留言、Wanderlog 收錄評論與餐廳資料，品項依現場供應。</p>${[3,5,8,9].map((i,k)=>`<button class="chip-btn" onclick="openDay(${i})">${DAYS[i].shortDate} ${['Chez Marco 訂位','Away／河東','鄭王廟／天空公園','帕亞泰宮／Siam'][k]}</button>`).join(' ')}</aside>
         <div class="sec-head">
           <div class="sec-title">航班資訊</div>
           <div class="sec-count">3 段航程</div>
@@ -1856,7 +1872,7 @@ function saveDaily(box,id){
       return '<div class="order-note">'+ids.map(id=>{
         const name=!compact && venueNames[id]?venueNames[id]+' · ':'';
         const label=dishLinks[id]?'<a target="_blank" rel="noopener" href="'+dishLinks[id]+'">參考 ↗</a>':googleDishes.includes(id)?'<small>Google 地圖</small>':'<small>現場確認</small>';
-        return '<div><b>'+name+(id===53?'提醒':'推薦點法')+'</b> '+dishes[id]+' '+label+'</div>';
+        return '<div>'+(scenicMeals.includes(id)||compact?dishSketch(id):'')+'<b>'+name+(id===53?'提醒':'推薦點法')+'</b> '+dishes[id]+' '+label+'</div>';
       }).join('')+'</div>';
     }
     function renderDaily() {
