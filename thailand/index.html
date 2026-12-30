@@ -2,1104 +2,1316 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="2027泰國慢旅" />
-  <meta name="theme-color" content="#3D5A45" />
-  <title>2027 泰國慢旅｜清邁・曼谷 11天10夜</title>
+  <meta name="apple-mobile-web-app-title" content="Thailand 2027" />
+  <meta name="theme-color" content="#F5F5F7" />
+  <title>Thailand 2027｜清邁・曼谷行程</title>
   <style>
     :root {
-      --bg: #FAF7F2;
-      --card: #FFFFFF;
-      --primary: #3D5A45;
-      --primary-soft: #EBF1EC;
-      --accent: #C86D51;
-      --accent-soft: #FDF0EC;
-      --gold: #A67B3E;
-      --gold-soft: #FBF5E8;
-      --bkk: #5B4B7A;
-      --bkk-soft: #F1EEF7;
-      --text: #2C2925;
-      --muted: #756F66;
-      --border: #EAE2D6;
-      --radius: 16px;
-      --shadow: 0 4px 16px rgba(44, 41, 37, 0.05);
+      --bg: #F5F5F7;
+      --surface: #FFFFFF;
+      --surface-subtle: #F2F2F5;
+      --ink: #111113;
+      --ink-secondary: #52525B;
+      --ink-muted: #8E8E93;
+      --line: #E5E5EA;
+      --line-subtle: #F0F0F4;
+      --cnx: #0F766E;
+      --cnx-bg: #F0FDFA;
+      --bkk: #3730A3;
+      --bkk-bg: #EEF2FF;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --rose: #BE123C;
+      --rose-bg: #FFF1F2;
+      --sky: #0369A1;
+      --sky-bg: #F0F9FF;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.025);
+      --tab-h: 64px;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
+
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      padding: 0;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
+      font-size: 15px;
       line-height: 1.55;
-      padding-bottom: 48px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Header & Nav */
-    .topbar {
+    body {
+      padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px) + 28px);
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Sticky Minimal Top Header */
+    .app-header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(250, 247, 242, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      z-index: 90;
+      background: rgba(245, 245, 247, 0.86);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     }
-    .topbar-inner {
-      max-width: 860px;
+    .app-header-inner {
+      max-width: 720px;
       margin: 0 auto;
-      padding: 12px 16px 10px;
+      padding: 14px 18px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
     }
-    .brand-row {
+    .header-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .header-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Main Content Column */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Section Header */
+    .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin: 22px 2px 10px;
     }
-    .brand-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: 0.02em;
-    }
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .main-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: #EFE9DF;
-      padding: 4px;
-      border-radius: 12px;
-    }
-    .main-tab {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 8px 6px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .main-tab.active {
-      background: var(--card);
-      color: var(--primary);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    /* Filter Pills */
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .pill-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
+    .sec-head:first-child { margin-top: 2px; }
+    .sec-title {
       font-size: 0.82rem;
       font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 999px;
+      color: var(--ink-secondary);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .sec-count {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Segmented Control (iOS Style) */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #E9E9EE;
+      padding: 3px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 8px;
       cursor: pointer;
+      transition: all 0.16s ease;
     }
-    .pill-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    /* Overview Cards */
-    .overview-hero {
-      background: linear-gradient(135deg, #3D5A45 0%, #52735B 100%);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-    .overview-hero h1 {
-      margin: 0 0 6px;
-      font-size: 1.35rem;
-    }
-    .overview-hero p {
-      margin: 0;
-      font-size: 0.88rem;
-      opacity: 0.92;
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
-    .overview-list {
+    /* Boarding Pass Flight Cards */
+    .flight-scroll {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .boarding-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .bp-top {
+      padding: 12px 16px 10px;
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed var(--line);
+      background: #FAFAFC;
+    }
+    .bp-airline {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bp-date {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .bp-body {
+      padding: 14px 16px 12px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
       gap: 12px;
     }
+    .bp-port.right { text-align: right; }
+    .bp-code {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .bp-time {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 3px;
+    }
+    .bp-name {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+    .bp-mid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--ink-muted);
+      min-width: 72px;
+    }
+    .bp-line {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--ink-muted);
+    }
+    .bp-line::before, .bp-line::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+    .bp-dur {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .bp-foot {
+      padding: 8px 16px 11px;
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+      border-top: 1px solid var(--line-subtle);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Overview Day Cards */
+    .ov-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .ov-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
       padding: 14px 16px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-card);
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: border-color 0.15s ease, transform 0.12s ease;
     }
-    .ov-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-1px);
-    }
+    .ov-card:active { transform: scale(0.99); }
+    .ov-card:hover { border-color: #C7C7CC; }
     .ov-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
       margin-bottom: 6px;
     }
-    .ov-date-wrap {
+    .ov-left {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
-    .day-badge {
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
+    .day-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
     }
-    .day-badge.bkk { background: var(--bkk); }
+    .day-pill.cnx { background: var(--cnx-bg); color: var(--cnx); }
+    .day-pill.bkk { background: var(--bkk-bg); color: var(--bkk); }
     .ov-date {
-      font-weight: 800;
-      font-size: 0.98rem;
+      font-size: 0.92rem;
+      font-weight: 700;
     }
     .ov-city {
       font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .ov-city.bkk {
-      color: var(--bkk);
-      background: var(--bkk-soft);
+      font-weight: 600;
+      color: var(--ink-muted);
     }
     .ov-theme {
+      font-size: 0.98rem;
       font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--text);
-      margin-bottom: 6px;
+      color: var(--ink);
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
     }
-    .ov-meta {
-      font-size: 0.82rem;
-      color: var(--muted);
+    .ov-hotel {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
       margin-bottom: 8px;
     }
-    .ov-summary {
-      font-size: 0.84rem;
-      color: #4A453E;
+    .ov-bullets {
       display: grid;
-      gap: 4px;
+      gap: 3px;
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
     }
-    .ov-footer {
+    .ov-foot {
       margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
+      padding-top: 9px;
+      border-top: 1px solid var(--line-subtle);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--accent);
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .ov-go {
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
     }
 
-    /* Day Strip (Daily View) */
+    /* Sticky Date Selector Strip (Daily View) */
+    .day-strip-wrap {
+      position: sticky;
+      top: 49px;
+      z-index: 80;
+      margin: -16px -16px 14px;
+      padding: 10px 16px;
+      background: rgba(245, 245, 247, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
     .day-strip {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding: 2px 0 12px;
-      margin-bottom: 8px;
       scrollbar-width: none;
     }
     .day-strip::-webkit-scrollbar { display: none; }
     .day-chip {
       flex: 0 0 auto;
-      border: 1px solid var(--border);
-      background: var(--card);
-      border-radius: 12px;
-      padding: 7px 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 11px;
+      padding: 6px 11px;
+      min-width: 58px;
       text-align: center;
       cursor: pointer;
-      min-width: 68px;
       transition: all 0.15s ease;
     }
-    .day-chip .c-num {
+    .day-chip .wk {
       display: block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ink-muted);
     }
-    .day-chip .c-date {
+    .day-chip .dt {
       display: block;
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 1px;
     }
     .day-chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
+      background: var(--ink);
+      border-color: var(--ink);
     }
-    .day-chip.active.bkk {
-      background: var(--bkk);
-      border-color: var(--bkk);
-    }
-    .day-chip.active .c-num,
-    .day-chip.active .c-date { color: #fff; }
+    .day-chip.active .wk,
+    .day-chip.active .dt { color: #FFFFFF; }
 
-    /* Daily Header Card */
-    .day-hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--primary);
-      border-radius: var(--radius);
+    /* Daily Summary Header */
+    .day-header-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
       padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
     }
-    .day-hero.bkk { border-left-color: var(--bkk); }
-    .day-hero-top {
+    .dh-meta {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .dh-title {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .dh-hotel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-subtle);
+      font-size: 0.82rem;
+    }
+    .dh-hotel-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+    .btn-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Timeline Architecture */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+    }
+    .tl-row {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .tl-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 14px;
+    }
+    .tl-time {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .tl-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      flex-shrink: 0;
+    }
+    .tl-dot.food { border-color: var(--amber); }
+    .tl-dot.relax { border-color: var(--sky); }
+    .tl-dot.music { border-color: var(--bkk); }
+    .tl-stem {
+      width: 1.5px;
+      flex: 1;
+      background: var(--line);
+      margin-top: 4px;
+      min-height: 14px;
+    }
+    .tl-row.last .tl-stem { display: none; }
+
+    .tl-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .tl-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .tl-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .badge-row {
+      display: flex;
+      gap: 5px;
       flex-wrap: wrap;
       margin-bottom: 6px;
     }
-    .day-hero h2 {
-      margin: 4px 0 8px;
-      font-size: 1.2rem;
-    }
-    .hotel-row {
-      display: flex;
+    .badge {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: var(--bg);
-      padding: 10px 12px;
-      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .b-bib { background: var(--amber-bg); color: var(--amber); }
+    .b-book { background: var(--rose-bg); color: var(--rose); }
+    .b-food { background: #F4F4F5; color: #3F3F46; }
+    .b-relax { background: var(--sky-bg); color: var(--sky); }
+    .b-music { background: var(--bkk-bg); color: var(--bkk); }
+
+    .tl-desc {
+      margin: 0;
       font-size: 0.84rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
     }
-    .hotel-actions {
+    .tl-actions {
+      margin-top: 10px;
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
     }
 
-    /* Sections */
-    .section-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin: 20px 0 10px;
+    /* Transit Connector Row */
+    .transit-row {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    .transit-rail {
       display: flex;
+      justify-content: center;
+      height: 100%;
+    }
+    .transit-rail span {
+      width: 1.5px;
+      border-left: 1.5px dashed #D1D1D6;
+      min-height: 30px;
+    }
+    .transit-pill {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 6px 2px;
     }
-    .section-title.backup-food { color: var(--accent); }
-    .section-title.backup-spot { color: var(--gold); }
 
-    /* Timeline Period Block */
-    .period-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 12px;
+    /* Buttons */
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .chip-btn:hover { background: var(--surface-subtle); }
+    .chip-btn.map {
+      background: #F4F4F6;
+      border-color: #E4E4E7;
+      color: var(--ink);
+    }
+    .chip-btn.map:hover { background: #EAEAEF; }
+
+    /* Backup Lists */
+    .backup-list {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
       overflow: hidden;
-      box-shadow: var(--shadow);
     }
-    .period-head {
-      background: #F4EFE7;
-      padding: 8px 14px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: 0.04em;
-    }
-    .slot-item {
-      padding: 13px 14px;
-      border-top: 1px solid #F2ECE3;
-    }
-    .slot-item:first-of-type { border-top: none; }
-    .slot-top {
+    .bk-item {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--line-subtle);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 4px;
+      gap: 12px;
     }
-    .slot-title-wrap {
+    .bk-item:last-child { border-bottom: none; }
+    .bk-info { flex: 1; min-width: 0; }
+    .bk-top {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      margin-bottom: 3px;
     }
-    .slot-time {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-    .slot-title {
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-    .tag-food { background: var(--accent-soft); color: var(--accent); }
-    .tag-book { background: #FDE8E8; color: #B91C1C; }
-    .tag-bib { background: var(--gold-soft); color: var(--gold); }
-    .tag-relax { background: #EBF5FB; color: #2471A3; }
-    .tag-music { background: var(--bkk-soft); color: var(--bkk); }
-    .slot-desc {
-      font-size: 0.85rem;
-      color: #544F47;
-      margin: 4px 0 8px;
-    }
-    .map-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .map-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(61, 90, 69, 0.15);
-    }
-    .map-btn:hover { background: #DCE7DF; }
-    .sub-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    /* Backup Grid */
-    .backup-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 10px;
-    }
-    .backup-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .backup-card.food { border-top: 3px solid var(--accent); }
-    .backup-card.spot { border-top: 3px solid var(--gold); }
     .bk-name {
-      font-weight: 800;
-      font-size: 0.92rem;
-      margin-bottom: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
     }
     .bk-note {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 4px;
+      font-size: 0.81rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
     }
+    .bk-map-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .bk-map-icon:hover { background: #E6E6EC; }
 
-    /* Prev / Next Day */
+    /* Day Pager */
     .pager {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-top: 22px;
     }
     .pager-btn {
-      flex: 1;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 0.86rem;
-      padding: 12px;
-      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
       cursor: pointer;
-      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-card);
     }
     .pager-btn:disabled {
-      opacity: 0.4;
+      opacity: 0.35;
       cursor: not-allowed;
     }
 
-    /* Tools View */
-    .tool-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+    /* Hotel Cards (Hotels View) */
+    .hotel-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
       padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
     }
-    .flight-item {
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
+    .hc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
     }
-    .flight-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .flight-route {
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: var(--primary);
+    .hc-name {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
-    .flight-meta { font-size: 0.84rem; color: var(--muted); }
+    .hc-thai {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+    .hc-addr {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
 
+    /* Tools View */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+    }
     .thai-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
     }
-    .thai-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
+    .thai-tile {
+      border: 1px solid var(--line);
+      background: #FAFAFC;
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: left;
       cursor: pointer;
+      transition: background 0.15s ease;
     }
-    .thai-zh { font-weight: 800; font-size: 0.9rem; color: var(--accent); margin-bottom: 4px; }
-    .thai-th { font-weight: 800; font-size: 1.05rem; color: var(--text); }
-    .thai-rom { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .thai-tile:hover { background: var(--surface-subtle); }
+    .tt-zh {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .tt-th {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--cnx);
+      line-height: 1.3;
+    }
+    .tt-rom {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
 
-    .check-item {
+    /* Checklist */
+    .progress-bar {
+      height: 5px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--ink);
+      transition: width 0.25s ease;
+    }
+    .check-row {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px solid #F3EEE6;
-      font-size: 0.88rem;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line-subtle);
+      font-size: 0.85rem;
       cursor: pointer;
     }
-    .check-item:last-child { border-bottom: none; }
-    .check-item input {
-      margin-top: 4px;
+    .check-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .check-row input {
+      margin-top: 3px;
       width: 17px;
       height: 17px;
-      accent-color: var(--primary);
+      accent-color: var(--ink);
+      flex-shrink: 0;
     }
-    .check-item.done span {
+    .check-row.done span {
       text-decoration: line-through;
-      color: var(--muted);
+      color: var(--ink-muted);
     }
 
-    .calc-grid {
+    /* Converter */
+    .rate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+    .rate-input {
+      width: 68px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: right;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .conv-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 8px;
     }
-    .calc-box label {
+    .conv-field label {
       display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
       margin-bottom: 4px;
     }
-    .calc-box input {
+    .conv-field input {
       width: 100%;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 700;
+      border: 1px solid var(--line);
       background: var(--bg);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .conv-field input:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: var(--surface);
     }
 
-    /* Fullscreen Modal for Driver / Thai Cards */
-    .modal-backdrop {
+    /* Fixed Bottom Native-style Tab Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .bottom-nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      height: var(--tab-h);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 0;
+      transition: color 0.15s ease;
+    }
+    .tab-btn.active { color: var(--ink); }
+    .tab-btn svg { width: 21px; height: 21px; }
+
+    /* Fullscreen Sheet Modal (Driver / Thai Card) */
+    .modal-mask {
       position: fixed;
       inset: 0;
-      background: rgba(20, 18, 16, 0.78);
+      background: rgba(17, 17, 19, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       z-index: 999;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: #fff;
+    .modal-mask.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
       width: 100%;
-      max-width: 520px;
-      border-radius: 20px;
-      padding: 26px 22px;
+      max-width: 480px;
+      border-radius: 22px;
+      padding: 28px 22px 22px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
     }
-    .modal-label { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
-    .modal-big { font-size: 1.85rem; font-weight: 800; color: var(--text); line-height: 1.35; margin-bottom: 10px; }
-    .modal-sub { font-size: 0.96rem; color: #4A453E; margin-bottom: 18px; word-break: break-word; }
-    .modal-close {
-      background: var(--primary);
-      color: #fff;
+    .modal-kicker {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .modal-thai {
+      font-size: clamp(1.65rem, 6vw, 2.2rem);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+    .modal-sub {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+    .modal-btn {
+      width: 100%;
       border: none;
-      border-radius: 10px;
-      padding: 10px 24px;
-      font-weight: 700;
+      background: var(--ink);
+      color: #FFFFFF;
       font-size: 0.92rem;
+      font-weight: 600;
+      padding: 13px;
+      border-radius: 12px;
       cursor: pointer;
+    }
+
+    svg.ic {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-row">
-        <div class="brand-title">🇹🇭 2027 泰國慢旅計畫</div>
-        <div class="brand-sub">1/4 – 1/14 清邁・曼谷</div>
-      </div>
-      <nav class="main-tabs">
-        <button class="main-tab active" data-view="overview" onclick="switchView('overview')">📋 行程總覽</button>
-        <button class="main-tab" data-view="daily" onclick="switchView('daily')">📅 每日詳情</button>
-        <button class="main-tab" data-view="tools" onclick="switchView('tools')">🧳 行前＆工具</button>
-      </nav>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="header-title" id="headerTitle">Thailand 2027</div>
+      <div class="header-sub tabular">2027.01.04 – 01.14</div>
     </div>
   </header>
 
   <main class="container" id="app"></main>
 
-  <!-- Fullscreen Show-to-Thai Modal -->
-  <div class="modal-backdrop" id="modal" onclick="closeModal(event)">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <div class="modal-label" id="modalLabel"></div>
-      <div class="modal-big" id="modalBig"></div>
+  <nav class="bottom-nav" aria-label="主導覽">
+    <div class="bottom-nav-inner">
+      <button class="tab-btn active" data-view="overview" onclick="switchView('overview')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>總覽</span>
+      </button>
+      <button class="tab-btn" data-view="daily" onclick="switchView('daily')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>每日行程</span>
+      </button>
+      <button class="tab-btn" data-view="hotels" onclick="switchView('hotels')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h.01"/><path d="M9 13h.01"/><path d="M9 17h.01"/></svg>
+        <span>住宿</span>
+      </button>
+      <button class="tab-btn" data-view="tools" onclick="switchView('tools')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>工具</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Fullscreen Modal -->
+  <div class="modal-mask" id="modal" onclick="closeModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-kicker" id="modalKicker"></div>
+      <div class="modal-thai" id="modalThai"></div>
       <div class="modal-sub" id="modalSub"></div>
-      <button class="modal-close" onclick="closeModal()">關閉</button>
+      <button class="modal-btn" onclick="closeModal()">完成</button>
     </div>
   </div>
 
   <script>
-    // Google Maps 通用搜尋連結產生器
     const gmap = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
-    // 4 間飯店資料（含泰文司機卡）
+    // Minimal inline icons
+    const IC = {
+      pin: `<svg class="ic" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      plane: `<svg class="ic" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`,
+      bed: `<svg class="ic" viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>`,
+      car: `<svg class="ic" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>`,
+      arrowR: `<svg class="ic" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>`,
+      arrowL: `<svg class="ic" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>`,
+      card: `<svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`,
+      move: `<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`
+    };
+
+    const FLIGHTS = [
+      {
+        date: "2027/01/04 (一)",
+        airline: "星宇航空 STARLUX",
+        code: "JX1751",
+        fromCode: "TPE", fromName: "台北桃園 T2", dep: "13:05",
+        toCode: "CNX", toName: "清邁機場", arr: "16:00",
+        dur: "3h 55m",
+        note: "泰國時間慢台灣 1 小時"
+      },
+      {
+        date: "2027/01/11 (一)",
+        airline: "泰國亞航 Thai AirAsia",
+        code: "FD 3444",
+        fromCode: "CNX", fromName: "清邁國內線", dep: "11:35",
+        toCode: "DMK", toName: "曼谷廊曼 T2", arr: "12:50",
+        dur: "1h 15m",
+        note: "最晚 09:30 從 Away 渡假村出發"
+      },
+      {
+        date: "2027/01/14 (四)",
+        airline: "星宇航空 STARLUX",
+        code: "JX742",
+        fromCode: "BKK", fromName: "曼谷素萬那普", dep: "13:45",
+        toCode: "TPE", toName: "台北桃園 T2", arr: "18:25",
+        dur: "3h 40m",
+        note: "最晚 10:30 出發（預留塞車與退稅）"
+      }
+    ];
+
     const HOTELS = {
       nimman: {
         name: "The Nimman Hotel",
+        city: "清邁・尼曼區",
+        isBkk: false,
+        dates: "1/4 – 1/6（2 晚）",
         thaiName: "โรงแรม เดอะ นิมมาน (นิมมาน ซอย 17)",
         address: "29/1 Nimmanhaemin Rd. Soi 17, Suthep, Mueang Chiang Mai 50200",
-        dates: "1/4 – 1/6（2晚・尼曼區）",
+        note: "鄰近 One Nimman、PLAYWORKS、MAYA 百貨",
         mapQuery: "The Nimman Hotel Chiang Mai"
       },
       bed: {
         name: "BED Phrasingh-Adults Only",
+        city: "清邁・古城西側",
+        isBkk: false,
+        dates: "1/6 – 1/8（2 晚）",
         thaiName: "โรงแรม เบด พระสิงห์ (ถนนราชมรรคา ซอย 8)",
         address: "1/1 Rachamankha Soi 8 (Samlan Rd Soi 1), Phra Singh, Mueang Chiang Mai 50200",
-        dates: "1/6 – 1/8（2晚・古城西側）",
+        note: "步行可達帕辛寺、柴迪隆寺與藍麵；館內無限提供冰水與點心",
         mapQuery: "BED Phrasingh Adults Only Chiang Mai"
       },
       away: {
         name: "Away Chiang Mai Thapae Resort",
+        city: "清邁・塔佩門",
+        isBkk: false,
+        dates: "1/8 – 1/11（3 晚）",
         thaiName: "อเวย์ เชียงใหม่ ท่าแพ รีสอร์ท (คชสาร ซอย 1 / ท่าแพ ซอย 5)",
         address: "9 Kotchasarn Rd Soi 1 (Thapae Soi 5), Chang Klan, Mueang Chiang Mai 50100",
-        dates: "1/8 – 1/11（3晚・塔佩門）",
+        note: "靜謐泳池渡假村，步行至昌茂路、塔佩門與平河橋都很順路",
         mapQuery: "Away Chiang Mai Thapae Resort"
       },
       parkinn: {
         name: "Park Inn by Radisson Bangkok Sukhumvit 13",
+        city: "曼谷・Asok / Nana",
+        isBkk: true,
+        dates: "1/11 – 1/14（3 晚）",
         thaiName: "พาร์ค อินน์ บาย เรดิสสัน กรุงเทพฯ สุขุมวิท 13",
         address: "22 Sukhumvit Soi 13, Khlong Toei Nuea, Watthana, Bangkok 10110",
-        dates: "1/11 – 1/14（3晚・Asok / Nana）",
+        note: "步行至 Terminal 21 / BTS Asok / MRT Sukhumvit 約 8 分鐘，隔壁巷即達 Burapa",
         mapQuery: "Park Inn by Radisson Bangkok Sukhumvit 13"
       }
     };
 
-    // 航班資訊
-    const FLIGHTS = [
-      { date: "1/4 (一)", code: "星宇航空 JX1751", route: "台北桃園 T2 → 清邁 CNX", time: "13:05 – 16:00（約 3h 55m）" },
-      { date: "1/11 (一)", code: "泰國亞航 FD 3444", route: "清邁 CNX → 曼谷廊曼 DMK T2", time: "11:35 – 12:50（最晚 09:30 離開飯店）" },
-      { date: "1/14 (四)", code: "星宇航空 JX742", route: "曼谷素萬那普 BKK → 台北桃園 T2", time: "13:45 – 18:25（最晚 10:30 離開飯店）" }
-    ];
-
-    // 泰文忌口點餐卡
     const THAI_CARDS = [
       { zh: "不要蔥、不要洋蔥", th: "ไม่ใส่ต้นหอมและหัวหอม", rom: "Mai sai ton hom lae hua hom" },
       { zh: "不要加蔥", th: "ไม่ใส่ต้นหอม", rom: "Mai sai ton hom" },
       { zh: "不要加洋蔥", th: "ไม่ใส่หัวหอม", rom: "Mai sai hua hom" },
       { zh: "微辣就好", th: "เผ็ดน้อย", rom: "Phet noi" },
       { zh: "完全不要辣", th: "ไม่เผ็ดเลย", rom: "Mai phet loei" },
-      { zh: "少冰 / 去冰", th: "ไม่ใส่น้ำแข็ง", rom: "Mai sai nam khaeng" }
+      { zh: "去冰 / 不加冰", th: "ไม่ใส่น้ำแข็ง", rom: "Mai sai nam khaeng" }
     ];
 
-    // 預約清單檢核表
     const BOOKINGS = [
-      { id: "b1", text: "1/5 (二) Klook 大象餵食互動（Elephant Jungle Sanctuary Feed Me，純餵食不洗澡，約 10:00 場）" },
+      { id: "b1", text: "1/5 (二) Klook 大象餵食互動（Elephant Jungle Sanctuary Feed Me，約 10:00 場）" },
       { id: "b2", text: "1/6 (三) 17:30 古城晚餐訂位：Baan Landai 或 Rasik Local Kitchen" },
-      { id: "b3", text: "1/6 (三) 19:30–20:00 The Home Massage and Spa（註明 BED Phrasingh 專車接送）" },
-      { id: "b4", text: "1/7 (四) Klook 泰式料理教室（上午場 08:30–13:30，填 BED Phrasingh 接送）" },
-      { id: "b5", text: "1/7 (四) 18:30 古城晚餐（Baan Landai / Rasik）訂位 → 晚間 Mahoree / Wingman 聽團" },
+      { id: "b3", text: "1/6 (三) 19:30–20:00 The Home Massage and Spa（註明 BED 專車接送）" },
+      { id: "b4", text: "1/7 (四) Klook 泰式料理教室上午場（08:30–13:30，填 BED Phrasingh 接送）" },
+      { id: "b5", text: "1/7 (四) 18:30 古城晚餐訂位（Baan Landai / Rasik）＋ 確認 Mahoree / Wingman 演出表" },
       { id: "b6", text: "1/8 (五) Auf der Au Garden 德國料理 Buffet 訂位" },
-      { id: "b7", text: "1/9 (六) 17:00 Ekachan 河畔晚餐訂位（＋視需求預約 19:30 The Home Massage At Ragang 店）" },
+      { id: "b7", text: "1/9 (六) 17:00 Ekachan 河畔晚餐訂位（＋視需求約 19:30 The Home Massage At Ragang）" },
       { id: "b8", text: "1/10 (日) 12:00 Deck One 露天木棧道河畔桌訂位" },
       { id: "b9", text: "1/12 (二) Klook 丹嫩莎朵水上市場＋美功鐵道市場（上午半日團，約 06:50–14:30）" },
-      { id: "b10", text: "1/12 (二) 18:30 Burapa Eastern Thai Cuisine（曼谷 2027 必比登）訂位" },
+      { id: "b10", text: "1/12 (二) 18:30 Burapa Eastern Thai Cuisine（2027 必比登）訂位" },
       { id: "b11", text: "1/13 (三) Klook 大城古蹟＋邦芭茵夏宮一日遊（08:00–17:00）" }
     ];
 
-    // 11 天完整行程資料（修改這裡即可更新整個網站）
     const DAYS = [
       {
-        day: 1, date: "1/4 (一)", shortDate: "1/4", city: "清邁", isBkk: false,
-        theme: "抵達清邁・尼曼初見與晚間按摩",
+        day: 1, wk: "一", shortDate: "1/4", date: "1/4 (一)", city: "清邁", isBkk: false,
+        theme: "抵達清邁・尼曼散策與晚間按摩",
         hotelKey: "nimman",
-        summary: ["午：星宇 JX1751 16:00 抵 CNX 入住尼曼", "晚：尼曼路散步、Huen Muan Jai 必比登晚餐、腳底按摩"],
-        periods: [
-          {
-            label: "☀️ 上午 ＆ 下午",
-            items: [
-              { time: "13:05", title: "台北桃園 T2 出發（星宇 JX1751）", desc: "飛行約 3 小時 55 分，16:00 抵達清邁國際機場（CNX）。", maps: [{ label: "清邁機場 CNX", q: "Chiang Mai International Airport" }] },
-              { time: "16:45", title: "The Nimman Hotel Check-in", desc: "機場叫 Grab 約 15–20 分鐘直達尼曼 17 巷，放行李稍微喘口氣。", maps: [{ label: "The Nimman Hotel", q: "The Nimman Hotel Chiang Mai" }] }
-            ]
-          },
-          {
-            label: "🌙 傍晚 ＆ 晚上",
-            items: [
-              { time: "17:30", title: "尼曼路散步採點", desc: "輕鬆逛 One Nimman 磚紅廣場、PLAYWORKS 文創選物，順路去 MAYA 百貨看 Kindee 嬰兒用品。", maps: [{ label: "One Nimman", q: "One Nimman Chiang Mai" }, { label: "PLAYWORKS", q: "PLAYWORKS Shop Chiang Mai" }, { label: "MAYA 百貨", q: "MAYA Lifestyle Shopping Center Chiang Mai" }] },
-              { time: "19:00", title: "晚餐：Huen Muan Jai", tags: ["餐飲", "2027必比登"], desc: "蘭納木造庭園老屋，最穩的經典泰北拼盤與香草湯（週一有開，距尼曼車程約 5 分鐘）。", maps: [{ label: "Huen Muan Jai", q: "Huen Muan Jai Chiang Mai" }] },
-              { time: "20:30", title: "晚間按摩：尼曼路腳底按摩", tags: ["按摩"], desc: "消除搭機疲勞，就近選尼曼巷弄按摩店按 1 小時腳底肩頸後回飯店睡覺。", maps: [{ label: "Let's Relax Nimman", q: "Let's Relax Spa One Nimman Chiang Mai" }, { label: "Makkha Health Nimman", q: "Makkha Health & Spa Nimman Chiang Mai" }] }
-            ]
-          }
+        summary: ["16:00 抵 CNX 入住尼曼", "尼曼路散步、Huen Muan Jai 必比登晚餐、腳底按摩"],
+        items: [
+          { time: "13:05", title: "台北桃園 T2 出發（星宇 JX1751）", desc: "飛行約 3 小時 55 分，16:00 抵達清邁機場（CNX）。", maps: [{ label: "清邁機場 CNX", q: "Chiang Mai International Airport" }], transit: "Grab 約 15–20 分鐘直達尼曼區" },
+          { time: "16:45", title: "The Nimman Hotel 入住", desc: "辦理 Check-in、放行李稍微喘口氣。", maps: [{ label: "The Nimman Hotel", q: "The Nimman Hotel Chiang Mai" }], transit: "步行 5–10 分鐘" },
+          { time: "17:30", title: "尼曼路散步採點", desc: "逛 One Nimman 磚紅廣場、PLAYWORKS 文創選物，順路去 MAYA 百貨看 Kindee 嬰兒用品。", maps: [{ label: "One Nimman", q: "One Nimman Chiang Mai" }, { label: "PLAYWORKS", q: "PLAYWORKS Shop Chiang Mai" }, { label: "MAYA 百貨", q: "MAYA Lifestyle Shopping Center Chiang Mai" }], transit: "Grab 約 5–8 分鐘" },
+          { time: "19:00", title: "晚餐：Huen Muan Jai", kind: "food", tags: ["2027必比登", "泰北料理"], desc: "蘭納木造庭園老屋，經典泰北拼盤與香草湯（週一有開）。", maps: [{ label: "Huen Muan Jai", q: "Huen Muan Jai Chiang Mai" }], transit: "Grab 返回尼曼約 5 分鐘" },
+          { time: "20:30", title: "晚間按摩：尼曼路腳底按摩", kind: "relax", tags: ["按摩"], desc: "消除搭機疲勞，就近選尼曼巷弄店按 1 小時腳底肩頸後回飯店休息。", maps: [{ label: "Let's Relax Nimman", q: "Let's Relax Spa One Nimman Chiang Mai" }, { label: "Makkha Health", q: "Makkha Health & Spa Nimman Chiang Mai" }] }
         ],
         backupFood: [
-          { name: "Ginger Farm Kitchen", tag: "One Nimman 內", note: "步行即達，農場直送質感泰菜，不想叫車的首選。", q: "Ginger Farm Kitchen One Nimman Chiang Mai" },
-          { name: "Chawee", tag: "2027必比登・需預約", note: "城北僅 4–5 桌主廚私房泰菜（週一有開、週二公休）。", q: "Chawee Chiang Mai" },
+          { name: "Ginger Farm Kitchen", tag: "One Nimman 內", note: "步行即達，農場直送質感泰菜，不想叫車時的首選。", q: "Ginger Farm Kitchen One Nimman Chiang Mai" },
+          { name: "Chawee", tag: "2027必比登・需預約", note: "城北僅 4–5 桌的主廚私房泰菜（週一有開、週二公休）。", q: "Chawee Chiang Mai" },
           { name: "Saiyut & Doctor Sai Kitchen", tag: "2027必比登", note: "精緻傳統泰國宮廷菜與手工前菜拼盤（週一有開）。", q: "Saiyut and Doctor Sai Kitchen Chiang Mai" },
-          { name: "Kao Soy Nimman", tag: "尼曼 7 巷", note: "走路就能到的熱門泰北咖哩麵，晚餐想簡單吃很方便。", q: "Kao Soy Nimman Chiang Mai" }
+          { name: "Kao Soy Nimman", tag: "尼曼 7 巷", note: "步行可達的熱門泰北咖哩麵，想簡單吃很方便。", q: "Kao Soy Nimman Chiang Mai" }
         ],
         backupSpots: [
           { name: "Think Park 文創廣場", note: "One Nimman 對面，日系街頭小店與咖啡攤，適合飯後散步。", q: "Think Park Chiang Mai" },
-          { name: "Graph Contemporary", note: "尼曼附近很有味道的老宅咖啡品牌，傍晚前想喝手沖可順去。", q: "Graph Contemporary Chiang Mai" },
-          { name: "MAYA 頂樓 Nimman Hill", note: "免費看清邁夜景與素帖山輪廓，不想逛街可上樓吹風。", q: "Nimman Hill MAYA Chiang Mai" }
+          { name: "Graph Contemporary", note: "尼曼附近的老宅精品咖啡品牌，傍晚前想喝手沖可順去。", q: "Graph Contemporary Chiang Mai" },
+          { name: "MAYA 頂樓 Nimman Hill", note: "免費看清邁夜景與素帖山輪廓，適合上樓吹風。", q: "Nimman Hill MAYA Chiang Mai" }
         ]
       },
       {
-        day: 2, date: "1/5 (二)", shortDate: "1/5", city: "清邁", isBkk: false,
-        theme: "餵大象互動・藝術村與尼曼慢活",
+        day: 2, wk: "二", shortDate: "1/5", date: "1/5 (二)", city: "清邁", isBkk: false,
+        theme: "大象餵食互動・藝術村與尼曼慢活",
         hotelKey: "nimman",
-        summary: ["早：大象餵食互動（純餵食、不洗澡）", "午：Sanae Thai 必比登、Baan Kang Wat 藝術村", "晚：尼曼放空、選配按摩"],
-        periods: [
-          {
-            label: "☀️ 上午",
-            items: [
-              { time: "08:30", title: "飯店內輕鬆吃早餐", tags: ["餐飲"], desc: "睡飽再出發，不用清晨趕山路。" },
-              { time: "10:00", title: "大象餵食互動（Feed Me Program）", tags: ["需預訂"], desc: "純摸摸大象、餵食互動的輕鬆方案（約 1 小時，不用換衣下水洗澡）。建議 09:15 直接從尼曼叫 Grab 往返最省時順路。", maps: [{ label: "EJS Grand Canyon", q: "Elephant Jungle Sanctuary Chiang Mai Feed Me" }] }
-            ]
-          },
-          {
-            label: "🌤️ 下午",
-            items: [
-              { time: "12:15", title: "午餐：Sanae Thai Cuisine", tags: ["餐飲", "2027必比登"], desc: "就在藝術村旁邊！清真創意牛肉名店，招牌牛油生蛋黃拌飯、酸辣牛骨湯，週二下午不午休不怕吃不到。", maps: [{ label: "Sanae Thai Cuisine", q: "Sanae Thai Cuisine Chiang Mai" }] },
-              { time: "13:30", title: "Baan Kang Wat 藝術村", desc: "綠意木造手作聚落，慢慢逛陶器、明信片、雜貨小店並喝杯咖啡（營業至 18:00）。", maps: [{ label: "Baan Kang Wat", q: "Baan Kang Wat Chiang Mai" }] }
-            ]
-          },
-          {
-            label: "🌙 傍晚 ＆ 晚上",
-            items: [
-              { time: "17:30", title: "回尼曼區巷弄散步・輕鬆晚餐", tags: ["餐飲"], desc: "依午間飽度在尼曼區找間舒服的泰菜或小酒館吃飯，不趕行程。", maps: [{ label: "尼曼路商圈", q: "Nimmanhaemin Road Chiang Mai" }] },
-              { time: "20:00", title: "選配：尼曼巷弄晚間按摩", tags: ["按摩"], desc: "想天天按的話，就近選泰式古法或香氛精油舒壓。", maps: [{ label: "Oasis Spa Nimman", q: "The Oasis Spa Nimman Chiang Mai" }] }
-            ]
-          }
+        summary: ["大象餵食互動（純餵食不洗澡）", "Sanae Thai 必比登、Baan Kang Wat 藝術村", "尼曼放空與選配按摩"],
+        items: [
+          { time: "08:30", title: "飯店輕鬆早餐", kind: "food", tags: ["餐飲"], desc: "睡飽再出門，不用清晨趕車。", transit: "建議 09:15 叫 Grab 往西南方營區，約 35–40 分鐘" },
+          { time: "10:00", title: "大象餵食互動（Feed Me Program）", tags: ["需預訂"], desc: "純摸摸大象、餵食香蕉甘蔗的輕鬆方案（約 1 小時，不用換衣下水洗澡）。自行叫車省去先繞去塔佩門集合的時間。", maps: [{ label: "EJS Grand Canyon", q: "Elephant Jungle Sanctuary Chiang Mai Feed Me" }], transit: "順路往北回城西，車程約 25–30 分鐘" },
+          { time: "12:15", title: "午餐：Sanae Thai Cuisine", kind: "food", tags: ["2027必比登", "牛肉名店"], desc: "就在藝術村旁邊！招牌牛油生蛋黃拌飯、酸辣牛骨湯，週二下午不午休，不怕大象結束晚到吃不到。", maps: [{ label: "Sanae Thai Cuisine", q: "Sanae Thai Cuisine Chiang Mai" }], transit: "步行約 2 分鐘" },
+          { time: "13:30", title: "Baan Kang Wat 藝術村", desc: "綠意木造手作聚落，慢慢逛陶器、雜貨、明信片並喝杯咖啡（營業至 18:00）。", maps: [{ label: "Baan Kang Wat", q: "Baan Kang Wat Chiang Mai" }], transit: "Grab 回尼曼區約 10–15 分鐘" },
+          { time: "17:30", title: "尼曼巷弄散步與輕鬆晚餐", kind: "food", tags: ["餐飲"], desc: "回飯店梳洗休息後，依胃口在尼曼找間舒服小館吃晚餐。", maps: [{ label: "尼曼路商圈", q: "Nimmanhaemin Road Chiang Mai" }], transit: "步行" },
+          { time: "20:00", title: "選配：尼曼晚間按摩", kind: "relax", tags: ["按摩", "選配"], desc: "想天天按的話，就近選泰式古法或精油舒壓。", maps: [{ label: "Oasis Spa Nimman", q: "The Oasis Spa Nimman Chiang Mai" }] }
         ],
         backupFood: [
-          { name: "Khao Soi Mae Sai", tag: "2027必比登", note: "超人氣咖哩麵，但 16:00 打烊常提早售完，若大象提早結束可衝。", q: "Khao Soi Mae Sai Chiang Mai" },
-          { name: "Jaan Joor", tag: "2027新必比登", note: "週二有開！道地泰式合菜、辣椒醬蝦油炒大蝦（10:30–21:00）。", q: "Jaan Joor Chiang Mai" },
-          { name: "Roast8ry Flagship Store", tag: "世界拉花冠軍", note: "尼曼 17 巷就在飯店附近，回飯店前可順路喝一杯。", q: "Roast8ry Flagship Store Chiang Mai" }
+          { name: "Khao Soi Mae Sai", tag: "2027必比登", note: "人氣咖哩麵，但 16:00 打烊常提早售完，若大象早結束可考慮。", q: "Khao Soi Mae Sai Chiang Mai" },
+          { name: "Jaan Joor", tag: "2027新必比登", note: "週二營業（10:30–21:00），道地泰式合菜與蝦油炒大蝦。", q: "Jaan Joor Chiang Mai" },
+          { name: "Roast8ry Flagship Store", tag: "尼曼 17 巷", note: "就在飯店旁邊的世界拉花名店。", q: "Roast8ry Flagship Store Chiang Mai" }
         ],
         backupSpots: [
-          { name: "悟孟寺 Wat Umong", note: "就在藝術村旁車程 3 分鐘！700 年歷史的森林隧道古寺，涼爽又很有靈氣。", q: "Wat Umong Suan Phutthatham Chiang Mai" },
-          { name: "Gallery Seescape", note: "就在尼曼 17 巷同條巷子裡的獨立當代藝術空間（週二有開）。", q: "Gallery Seescape Chiang Mai" },
-          { name: "The Mellowship / North Gate 週二 Jam", note: "若這晚突然很有精神想加碼聽爵士，週二剛好是 North Gate 招牌 Jam 夜。", q: "The Mellowship Jazz Club Chiang Mai" }
+          { name: "悟孟寺 Wat Umong", note: "距藝術村車程 3 分鐘，700 年森林隧道古寺，涼爽清幽。", q: "Wat Umong Suan Phutthatham Chiang Mai" },
+          { name: "Gallery Seescape", note: "就在尼曼 17 巷同條巷內的獨立當代藝術空間（週二開放）。", q: "Gallery Seescape Chiang Mai" },
+          { name: "The Mellowship / North Gate", note: "若當晚有精神想提前聽爵士，週二剛好是 North Gate Jam 夜。", q: "The Mellowship Jazz Club Chiang Mai" }
         ]
       },
       {
-        day: 3, date: "1/6 (三)", shortDate: "1/6", city: "清邁", isBkk: false,
-        theme: "換宿古城・藍麵與專車 SPA",
+        day: 3, wk: "三", shortDate: "1/6", date: "1/6 (三)", city: "清邁", isBkk: false,
+        theme: "換宿古城・藍麵與專車晚間 SPA",
         hotelKey: "bed",
-        summary: ["早：換宿 BED Phrasingh、11:00 吃藍麵", "午：柴迪隆寺、Herb Basics", "晚：Baan Landai / Rasik、The Home 專車按摩"],
-        periods: [
-          {
-            label: "☀️ 上午",
-            items: [
-              { time: "10:00", title: "退房換宿至古城 BED Phrasingh", desc: "享用完早餐退房叫車至古城西側，先寄放行李（14:00 後入住）。", maps: [{ label: "BED Phrasingh", q: "BED Phrasingh Adults Only Chiang Mai" }] },
-              { time: "11:00", title: "午餐：Blue Noodle 藍麵", tags: ["餐飲"], desc: "古城超人氣紅燒燉牛肉麵，11 點開吃剛好避開正午排隊人潮。", maps: [{ label: "Blue Noodle 藍麵", q: "Blue Noodle Chiang Mai" }] }
-            ]
-          },
-          {
-            label: "🌤️ 下午",
-            items: [
-              { time: "12:30", title: "柴迪隆寺（大佛塔）＆ Herb Basics", desc: "散步參觀古城最震撼的蘭納古佛塔，順路去 Herb Basics 採買清邁限定草本伴手禮。", maps: [{ label: "柴迪隆寺", q: "Wat Chedi Luang Chiang Mai" }, { label: "Herb Basics 古城店", q: "Herb Basics Tha Phae Chiang Mai" }] },
-              { time: "14:00", title: "古城老屋咖啡歇腳 → BED 入住放空", tags: ["餐飲"], desc: "找間古城老屋咖啡喝杯冰美式，再回 BED 辦理入住小歇（館內提供免費冰水、咖啡與小點）。", maps: [{ label: "Graph Quarter", q: "Graph Cafe Chiang Mai Old City" }] }
-            ]
-          },
-          {
-            label: "🌙 傍晚 ＆ 晚上",
-            items: [
-              { time: "17:30", title: "晚餐：Baan Landai 或 Rasik Local Kitchen", tags: ["餐飲", "需先訂位"], desc: "兩間古城神店二選一：Baan Landai（米其林入選質感創意泰菜）或 Rasik（2027 必比登小館，需 IG 預約）。吃早場方便接按摩。", maps: [{ label: "Baan Landai", q: "Baan Landai Finethai Cuisine Chiang Mai" }, { label: "Rasik Local Kitchen", q: "Rasik Local Kitchen Chiang Mai" }] },
-              { time: "19:30", title: "晚間按摩（必排）：The Home Massage and Spa", tags: ["按摩", "需先訂位"], desc: "預約 19:30–20:00 場次，享半徑 5 公里免費專車接送，按完直接送回 BED 早點睡，備戰明天料理課！", maps: [{ label: "The Home Massage", q: "The Home Massage and Spa Chiang Mai" }] }
-            ]
-          }
+        summary: ["換宿 BED Phrasingh、11:00 吃藍麵", "柴迪隆寺、Herb Basics、古城咖啡", "Baan Landai / Rasik、The Home 專車按摩"],
+        items: [
+          { time: "10:00", title: "退房換宿至古城 BED Phrasingh", desc: "尼曼退房搭車至古城西側先寄放行李（14:00 後辦理入住）。", maps: [{ label: "BED Phrasingh", q: "BED Phrasingh Adults Only Chiang Mai" }], transit: "步行約 8 分鐘" },
+          { time: "11:00", title: "午餐：Blue Noodle 藍麵", kind: "food", tags: ["餐飲"], desc: "古城紅燒燉牛肉麵名店，11 點開吃避開正午排隊潮。", maps: [{ label: "Blue Noodle 藍麵", q: "Blue Noodle Chiang Mai" }], transit: "步行約 6 分鐘" },
+          { time: "12:30", title: "柴迪隆寺 ＆ Herb Basics", desc: "參觀古城最壯觀的蘭納古佛塔，順路去 Herb Basics 採買清邁限定草本伴手禮。", maps: [{ label: "柴迪隆寺", q: "Wat Chedi Luang Chiang Mai" }, { label: "Herb Basics", q: "Herb Basics Tha Phae Chiang Mai" }], transit: "步行散步回古城西側" },
+          { time: "14:00", title: "古城老屋咖啡 → BED 入住放空", kind: "food", tags: ["咖啡"], desc: "找間老屋咖啡歇腳吹冷氣，回 BED 辦理入住午休。", maps: [{ label: "Graph Quarter", q: "Graph Cafe Chiang Mai Old City" }], transit: "步行或短程 Grab（5–10 分鐘）" },
+          { time: "17:30", title: "晚餐：Baan Landai 或 Rasik Local Kitchen", kind: "food", tags: ["需先訂位", "2027必比登"], desc: "古城兩間神店二選一：Baan Landai（米其林入選創意泰菜）或 Rasik（2027 必比登小館，需 IG 預約）。吃早場方便銜接按摩。", maps: [{ label: "Baan Landai", q: "Baan Landai Finethai Cuisine Chiang Mai" }, { label: "Rasik Local Kitchen", q: "Rasik Local Kitchen Chiang Mai" }], transit: "店家免費專車接送（需提前預約）" },
+          { time: "19:30", title: "晚間按摩：The Home Massage and Spa", kind: "relax", tags: ["按摩", "需先訂位"], desc: "預約 19:30–20:00 場次，半徑 5 公里免費接送；按完專車送回 BED 早睡，備戰明天料理教室。", maps: [{ label: "The Home Massage", q: "The Home Massage and Spa Chiang Mai" }] }
         ],
         backupFood: [
-          { name: "Magnolia Café", tag: "2027必比登・僅晚餐", note: "僅 4 桌復古老宅泰菜，炸日曬魷魚佐花生醬、贈免費香蘭布丁。", q: "Magnolia Cafe Chiang Mai" },
+          { name: "Magnolia Café", tag: "2027必比登・僅晚餐", note: "僅 4 桌復古老宅泰菜，炸日曬魷魚佐花生醬、附免費香蘭布丁。", q: "Magnolia Cafe Chiang Mai" },
           { name: "Euang Kam Sai", tag: "2027必比登", note: "週三有開，百年風味泰北菜與米飯卷。", q: "Euang Kam Sai Chiang Mai" },
-          { name: "SP Chicken", tag: "古城烤雞名店", note: "就在 BED 飯店走路 2 分鐘，若午餐不想吃牛肉麵超順路。", q: "SP Chicken Chiang Mai" }
+          { name: "SP Chicken", tag: "古城烤雞", note: "距 BED 步行 2 分鐘，午餐若改吃烤雞超順路。", q: "SP Chicken Chiang Mai" }
         ],
         backupSpots: [
-          { name: "盼道寺 Wat Phan Tao", note: "就在柴迪隆寺正隔壁，清邁罕見保存完整的全柚木蘭納僧院。", q: "Wat Phan Tao Chiang Mai" },
-          { name: "蘭納攝影之家", note: "Chiang Mai House of Photography，三王紀念碑旁，平日 08:30–16:30 開放。", q: "Chiang Mai House of Photography" },
-          { name: "三王紀念碑廣場", note: "古城正中心，周邊有清邁市立藝術文化中心與老街咖啡。", q: "Three Kings Monument Chiang Mai" }
+          { name: "盼道寺 Wat Phan Tao", note: "柴迪隆寺正隔壁，清邁保存完整的全柚木蘭納僧院。", q: "Wat Phan Tao Chiang Mai" },
+          { name: "蘭納攝影之家", note: "Chiang Mai House of Photography，三王紀念碑旁（平日 08:30–16:30）。", q: "Chiang Mai House of Photography" },
+          { name: "三王紀念碑廣場", note: "古城中心老街與市立藝術文化中心聚落。", q: "Three Kings Monument Chiang Mai" }
         ]
       },
       {
-        day: 4, date: "1/7 (四)", shortDate: "1/7", city: "清邁", isBkk: false,
+        day: 4, wk: "四", shortDate: "1/7", date: "1/7 (四)", city: "清邁", isBkk: false,
         theme: "泰菜廚藝課・木造園區與古城聽團夜",
         hotelKey: "bed",
-        summary: ["早：Klook 泰式料理教室上午場（含午餐）", "午：帕辛寺、Akha Ama、Kalm Village", "晚：古城名店晚餐 ＋ Mahoree / Wingman 聽團"],
-        periods: [
-          {
-            label: "☀️ 上午",
-            items: [
-              { time: "08:30", title: "Klook 泰式料理教室（上午場 08:30–13:30）", tags: ["餐飲", "需預訂"], desc: "早餐在 BED 輕食墊胃即可；跟老師逛傳統早市認香料，親手現煮 4–5 道泰菜直接當午餐吃飽！", maps: [{ label: "Grandma's Home Cooking（參考）", q: "Grandma's Home Cooking School Chiang Mai" }] }
-            ]
-          },
-          {
-            label: "🌤️ 下午",
-            items: [
-              { time: "14:00", title: "回飯店梳洗 → 帕辛寺 ＆ Akha Ama 買豆", tags: ["餐飲"], desc: "洗掉油煙吹冷氣休息一下，散步到帕辛寺與旁邊的 Akha Ama Phrasingh 喝咖啡順買泰北精品咖啡豆。", maps: [{ label: "帕辛寺", q: "Wat Phra Singh Woramahawihan Chiang Mai" }, { label: "Akha Ama Phrasingh", q: "Akha Ama Phrasingh Chiang Mai" }] },
-              { time: "15:30", title: "Kalm Village 蘭納木造園區", desc: "免費進出的再生柚木慢活空間！在中庭喝茶發呆看光影，或預約頂樓露天木涼亭的黃昏屋頂瑜伽（週四有開）。", maps: [{ label: "Kalm Village", q: "Kalm Village Chiang Mai" }] }
-            ]
-          },
-          {
-            label: "🌙 傍晚 ＆ 晚上",
-            items: [
-              { time: "18:30", title: "晚餐：Baan Landai 或 Rasik Local Kitchen", tags: ["餐飲", "需先訂位"], desc: "把 1/6 沒吃到的那一間古城名店排在這晚，不用拉車去南門外，吃完直接轉場去古城 Live House。", maps: [{ label: "Baan Landai", q: "Baan Landai Finethai Cuisine Chiang Mai" }, { label: "Rasik Local Kitchen", q: "Rasik Local Kitchen Chiang Mai" }] },
-              { time: "20:30", title: "唯一古城 Live House 夜：Mahoree / Wingman", tags: ["Live House"], desc: "隔天免早起最放鬆的一晚！到古城內的 Mahoree City of Music 或 Wingman Music Bar 點飲料聽現場樂團演出（出發前可看官方 IG 當晚演出名單）。", maps: [{ label: "Mahoree City of Music", q: "Mahoree City of Music Chiang Mai" }, { label: "Wingman Music Bar", q: "Wingman Music Bar Chiang Mai" }] }
-            ]
-          }
+        summary: ["Klook 泰式料理教室上午場（含午餐）", "帕辛寺、Akha Ama、Kalm Village", "古城名店晚餐 ＋ Mahoree / Wingman 聽團"],
+        items: [
+          { time: "08:30", title: "Klook 泰式料理教室（上午場 08:30–13:30）", kind: "food", tags: ["需預訂", "含午餐"], desc: "早餐在 BED 輕食墊胃即可；逛在地早市認香料，現煮 4–5 道泰菜直接當午餐吃飽。", maps: [{ label: "Grandma's Home Cooking（參考）", q: "Grandma's Home Cooking School Chiang Mai" }], transit: "專車送回 BED 梳洗休息" },
+          { time: "14:00", title: "帕辛寺 ＆ Akha Ama Phrasingh", kind: "food", tags: ["咖啡買豆"], desc: "洗掉油煙小歇後，步行至帕辛寺與旁邊的 Akha Ama 喝咖啡順買泰北精品豆。", maps: [{ label: "帕辛寺", q: "Wat Phra Singh Woramahawihan Chiang Mai" }, { label: "Akha Ama Phrasingh", q: "Akha Ama Phrasingh Chiang Mai" }], transit: "步行約 4 分鐘" },
+          { time: "15:30", title: "Kalm Village 蘭納木造園區", desc: "再生柚木打造的慢活藝文空間（免費進出）。在中庭喝茶放空，或預約頂樓露天木涼亭黃昏瑜伽。", maps: [{ label: "Kalm Village", q: "Kalm Village Chiang Mai" }], transit: "步行或短程 Grab（5–10 分鐘）" },
+          { time: "18:30", title: "晚餐：Baan Landai 或 Rasik Local Kitchen", kind: "food", tags: ["需先訂位"], desc: "把 1/6 沒吃到的那一間古城名店排在這晚，不用拉車出城，吃完直接進場聽團。", maps: [{ label: "Baan Landai", q: "Baan Landai Finethai Cuisine Chiang Mai" }, { label: "Rasik Local Kitchen", q: "Rasik Local Kitchen Chiang Mai" }], transit: "古城內步行或 Grab 5 分鐘" },
+          { time: "20:30", title: "唯一古城 Live House 夜：Mahoree / Wingman", kind: "music", tags: ["Live House"], desc: "隔天免早起最放鬆的一晚。到 Mahoree City of Music 或 Wingman Music Bar 聽現場樂團演出（出發前可看官方 IG 當晚團表）。", maps: [{ label: "Mahoree City of Music", q: "Mahoree City of Music Chiang Mai" }, { label: "Wingman Music Bar", q: "Wingman Music Bar Chiang Mai" }] }
         ],
         backupFood: [
-          { name: "Euang Kam Sai", tag: "2027必比登", note: "古城南門外百年風味泰北菜，若改去 Moment's Notice 聽爵士最順路。", q: "Euang Kam Sai Chiang Mai" },
-          { name: "Huen Phen", tag: "古城老牌泰北菜", note: "古董裝飾氛圍極濃的泰北老店，離 BED 走路約 6 分鐘。", q: "Huen Phen Chiang Mai" },
-          { name: "Fern Forest Cafe", tag: "古城森林系", note: "綠意盎然的庭院咖啡與甜點，下午想多坐一下的好去處。", q: "Fern Forest Cafe Chiang Mai" }
+          { name: "Euang Kam Sai", tag: "2027必比登", note: "南門外百年風味泰北菜，若改去 Moment's Notice 聽爵士最順路。", q: "Euang Kam Sai Chiang Mai" },
+          { name: "Huen Phen", tag: "古城老店", note: "古董裝飾氛圍極濃的泰北菜老店，距 BED 步行 6 分鐘。", q: "Huen Phen Chiang Mai" },
+          { name: "Fern Forest Cafe", tag: "古城庭院", note: "綠意盎然的庭院咖啡與甜點，下午想多坐一下的好去處。", q: "Fern Forest Cafe Chiang Mai" }
         ],
         backupSpots: [
-          { name: "Moment's Notice Jazz Club", note: "若當晚想改聽偏室內質感的爵士演出，可轉去南門外這間。", q: "Moment's Notice Jazz Club Chiang Mai" },
-          { name: "North Gate Jazz Co-Op", note: "古城北門護城河旁的經典街邊爵士屋。", q: "North Gate Jazz Co-Op Chiang Mai" },
-          { name: "松達寺 Wat Suan Dok", note: "古城西側整片雪白佛塔群，傍晚夕陽光線極美。", q: "Wat Suan Dok Chiang Mai" }
+          { name: "Moment's Notice Jazz Club", note: "若想改聽偏室內質感的爵士樂，可轉往南門外這間。", q: "Moment's Notice Jazz Club Chiang Mai" },
+          { name: "North Gate Jazz Co-Op", note: "古城北門護城河旁的經典街頭爵士屋。", q: "North Gate Jazz Co-Op Chiang Mai" },
+          { name: "松達寺 Wat Suan Dok", note: "古城西側整片雪白佛塔群，傍晚夕陽光線極佳。", q: "Wat Suan Dok Chiang Mai" }
         ]
       },
       {
-        day: 5, date: "1/8 (五)", shortDate: "1/8", city: "清邁", isBkk: false,
+        day: 5, wk: "五", shortDate: "1/8", date: "1/8 (五)", city: "清邁", isBkk: false,
         theme: "換宿塔佩門・昌茂路與德國 Buffet",
         hotelKey: "away",
-        summary: ["早：睡飽退房換宿 Away", "午：Kaprao 打拋飯、Monday__attack", "晚：Auf der Au 德國 Buffet、塔佩門按摩"],
-        periods: [
-          {
-            label: "☀️ 上午",
-            items: [
-              { time: "10:30", title: "睡飽吃 BED 早餐 → 換宿 Away Thapae", desc: "搭車前往塔佩門全素渡假村 Away Chiang Mai Thapae Resort 先寄放行李（15:00 入住）。", maps: [{ label: "Away Thapae Resort", q: "Away Chiang Mai Thapae Resort" }] }
-            ]
-          },
-          {
-            label: "🌤️ 下午",
-            items: [
-              { time: "12:00", title: "午餐：Kaprao Nueanuea 打拋專門店", tags: ["餐飲"], desc: "昌茂路高人氣乾炒打拋飯，建議兩人點一份加配菜分食，留胃口給晚上的德國 Buffet。", maps: [{ label: "Kaprao Nueanuea", q: "Kaprao Nueanuea Chiang Mai" }] },
-              { time: "13:30", title: "咖啡：Monday__attack", tags: ["餐飲"], desc: "美式復古潮流風格咖啡廳，吹冷氣喝咖啡悠哉坐到 15:00 回 Away 辦理入住午休。", maps: [{ label: "Monday__attack", q: "Monday__attack Chiang Mai" }] }
-            ]
-          },
-          {
-            label: "🌙 傍晚 ＆ 晚上",
-            items: [
-              { time: "17:00", title: "晚餐：Auf der Au Garden 德國料理 Buffet", tags: ["餐飲", "需先訂位"], desc: "過平河吃超值不限時德式自助餐（16:30–21:00），德國豬腳、香腸、馬鈴薯沙拉吃個過癮。", maps: [{ label: "Auf der Au Garden", q: "Auf der Au Garden Chiang Mai" }] },
-              { time: "19:30", title: "飯後散步消化 → 晚間按摩", tags: ["按摩"], desc: "吃飽在塔佩門周邊或湄卡運河慢步消化，接著找間按摩店按腳底與肩頸（剛吃飽避開折疊式泰式按摩）。", maps: [{ label: "湄卡運河 Mae Kha", q: "Mae Kha Canal Chiang Mai" }, { label: "塔佩門周邊", q: "Tha Phae Gate Chiang Mai" }] }
-            ]
-          }
+        summary: ["睡飽換宿 Away 渡假村", "Kaprao 打拋飯、Monday__attack 咖啡", "Auf der Au 德國 Buffet、塔佩門晚間按摩"],
+        items: [
+          { time: "10:30", title: "睡飽吃 BED 早餐 → 換宿 Away Thapae", desc: "退房搭車前往塔佩門全素渡假村寄放行李（15:00 入住）。", maps: [{ label: "Away Thapae Resort", q: "Away Chiang Mai Thapae Resort" }], transit: "步行或 Grab 約 5–8 分鐘至昌茂路" },
+          { time: "12:00", title: "午餐：Kaprao Nueanuea 打拋專門店", kind: "food", tags: ["餐飲"], desc: "昌茂路人氣乾炒打拋飯，建議兩人分食留胃口給晚上 Buffet。", maps: [{ label: "Kaprao Nueanuea", q: "Kaprao Nueanuea Chiang Mai" }], transit: "步行約 5 分鐘" },
+          { time: "13:30", title: "咖啡：Monday__attack → 15:00 回 Away 入住", kind: "food", tags: ["咖啡"], desc: "美式復古風格咖啡廳吹冷氣坐到 15:00，回渡假村辦理入住午休。", maps: [{ label: "Monday__attack", q: "Monday__attack Chiang Mai" }], transit: "16:40 叫 Grab 過平河，車程約 10 分鐘" },
+          { time: "17:00", title: "晚餐：Auf der Au Garden 德國料理 Buffet", kind: "food", tags: ["需先訂位", "自助餐"], desc: "平河東岸超值不限時德式自助餐（16:30–21:00），豬腳、德腸與馬鈴薯沙拉吃到飽。", maps: [{ label: "Auf der Au Garden", q: "Auf der Au Garden Chiang Mai" }], transit: "Grab 回塔佩門約 10 分鐘" },
+          { time: "19:30", title: "飯後散步消化 → 晚間腳底按摩", kind: "relax", tags: ["按摩"], desc: "在塔佩門或湄卡運河慢走消化，接著按腳底＋肩頸（剛吃飽避開折疊式泰式按摩）。", maps: [{ label: "湄卡運河 Mae Kha", q: "Mae Kha Canal Chiang Mai" }, { label: "塔佩門", q: "Tha Phae Gate Chiang Mai" }] }
         ],
         backupFood: [
-          { name: "Guay Jub Chang Moi Tat Mai", tag: "2027必比登", note: "半世紀老店脆皮燒肉飯與豬雜粿汁（10:00–15:00），就在昌茂路藤編街旁。", q: "Guay Jub Chang Moi Tat Mai Chiang Mai" },
-          { name: "Roti Pa Day", tag: "2027必比登", note: "塔佩路人氣香蕉煎餅攤（18:30–00:00），晚間散步嘴饞可買一份。", q: "Roti Pa Day Tha Phae Chiang Mai" },
-          { name: "Brewginning Coffee", tag: "昌茂路", note: "就在藤編街轉角的老屋咖啡名店，門口是超紅打卡點。", q: "Brewginning Coffee Chiang Mai" }
+          { name: "Guay Jub Chang Moi Tat Mai", tag: "2027必比登", note: "半世紀老店脆皮燒肉飯與豬雜粿汁（10:00–15:00），就在藤編街旁。", q: "Guay Jub Chang Moi Tat Mai Chiang Mai" },
+          { name: "Roti Pa Day", tag: "2027必比登", note: "塔佩路人氣香蕉煎餅攤（18:30–00:00）。", q: "Roti Pa Day Tha Phae Chiang Mai" },
+          { name: "Brewginning Coffee", tag: "昌茂路", note: "藤編街轉角老屋咖啡店。", q: "Brewginning Coffee Chiang Mai" }
         ],
         backupSpots: [
-          { name: "藤編街＆Siamaya 巧克力（提前逛）", note: "若下午精神好，可先把昌茂路藤編一條街與泰味巧克力買起來。", q: "Siamaya Chocolate Chiang Mai" },
-          { name: "瓦洛洛市場 Warorot Market", note: "清邁最大在地市場，可挖龍眼乾、茶葉與復古小紀念品。", q: "Warorot Market Chiang Mai" },
-          { name: "Thapae East", note: "過橋即達的紅磚老屋獨立展演空間，若突然想加碼聽現場演出可順去。", q: "Thapae East Chiang Mai" }
+          { name: "藤編街 ＆ Siamaya（提前逛）", note: "下午有體力可先把昌茂路藤編與巧克力買齊。", q: "Siamaya Chocolate Chiang Mai" },
+          { name: "瓦洛洛市場 Warorot Market", note: "清邁最大在地市場，可逛果乾、茶葉與雜貨。", q: "Warorot Market Chiang Mai" },
+          { name: "Thapae East", note: "過橋即達的紅磚老屋獨立展演空間。", q: "Thapae East Chiang Mai" }
         ]
       },
       {
-        day: 6, date: "1/9 (六)", shortDate: "1/9", city: "清邁", isBkk: false,
+        day: 6, wk: "六", shortDate: "1/9", date: "1/9 (六)", city: "清邁", isBkk: false,
         theme: "真心市集・陶甕烤豬與平河畔 Ekachan",
         hotelKey: "away",
-        summary: ["早：真心市集 Jing Jai Market", "午：Neng's 陶甕脆皮烤豬、渡假村泳池午睡", "晚：17:00 Ekachan 河畔晚餐、選配 SPA"],
-        periods: [
-          {
-            label: "☀️ 上午",
-            items: [
-              { time: "08:30", title: "Away 輕食早餐 → 真心市集（Jing Jai Market）", tags: ["餐飲"], desc: "週六限定必逛！約 09:00–11:30 逛手作服飾、在地設計師小物、小農市集，必逛 Good Goods 質感選物店。", maps: [{ label: "真心市集 Jing Jai", q: "Jing Jai Market Chiang Mai" }, { label: "Good Goods", q: "Good Goods Jing Jai Market Chiang Mai" }] }
-            ]
-          },
-          {
-            label: "🌤️ 下午",
-            items: [
-              { time: "12:00", title: "午餐：Neng's Clay Oven 陶甕脆皮烤豬", tags: ["餐飲"], desc: "逛完市集順路來吃招牌陶甕烤脆皮豬肉，外皮酥脆多汁配糯米飯超銷魂。", maps: [{ label: "Neng's Clay Oven", q: "Neng's Clay Oven Roasted Pork Chiang Mai" }] },
-              { time: "13:30", title: "回 Away 渡假村泳池放空午睡", desc: "避開正午烈日，好好享受渡假村泳池與靜謐庭院，充飽電迎接河畔晚餐。", maps: [{ label: "Away Thapae Resort", q: "Away Chiang Mai Thapae Resort" }] }
-            ]
-          },
-          {
-            label: "🌙 傍晚 ＆ 晚上",
-            items: [
-              { time: "17:00", title: "晚餐：Ekachan The Wisdom of Ethnic Cuisine", tags: ["餐飲", "米其林入選", "需先訂位"], desc: "訂 17:00 第一輪！坐平河畔露天木 Deck 吹晚風看河景，品嚐主廚以自然食材演繹的泰國在地風土料理。", maps: [{ label: "Ekachan", q: "Ekachan Chiang Mai" }] },
-              { time: "19:30", title: "選配按摩：The Home Massage（At Ragang 店）", tags: ["按摩"], desc: "距 Ekachan 車程只要 5 分鐘且避開週六夜市塞車，可提前預約 19:30–20:00 精油芳療並專車送回渡假村。", maps: [{ label: "The Home Massage At Ragang", q: "The Home Massage and Spa At Ragang Chiang Mai" }] }
-            ]
-          }
+        summary: ["真心市集 Jing Jai Market & Good Goods", "Neng's 陶甕脆皮烤豬、渡假村泳池午睡", "17:00 Ekachan 河畔晚餐、選配 SPA"],
+        items: [
+          { time: "09:00", title: "真心市集（Jing Jai Market）＆ Good Goods", desc: "Away 吃完輕食早餐出發！週六限定逛手作服飾、設計師小物與小農市集（建議逛到 11:30）。", maps: [{ label: "真心市集 Jing Jai", q: "Jing Jai Market Chiang Mai" }, { label: "Good Goods", q: "Good Goods Jing Jai Market Chiang Mai" }], transit: "Grab 約 8–10 分鐘" },
+          { time: "12:00", title: "午餐：Neng's Clay Oven 陶甕脆皮烤豬", kind: "food", tags: ["餐飲"], desc: "招牌陶甕烤脆皮豬肉，外皮酥脆多汁配糯米飯。", maps: [{ label: "Neng's Clay Oven", q: "Neng's Clay Oven Roasted Pork Chiang Mai" }], transit: "Grab 回 Away 渡假村約 10 分鐘" },
+          { time: "13:30", title: "Away 渡假村泳池放空午睡", desc: "避開正午烈日，好好享用泳池與庭院午休充飽電。", maps: [{ label: "Away Thapae Resort", q: "Away Chiang Mai Thapae Resort" }], transit: "Grab 至平河畔約 8 分鐘" },
+          { time: "17:00", title: "晚餐：Ekachan The Wisdom of Ethnic Cuisine", kind: "food", tags: ["米其林入選", "需先訂位"], desc: "訂 17:00 第一輪！坐平河畔露天木 Deck 吹晚風看黃昏，品嚐主廚演繹的泰國在地風土料理。", maps: [{ label: "Ekachan", q: "Ekachan Chiang Mai" }], transit: "若加碼按摩，At Ragang 分店車程僅 5 分鐘" },
+          { time: "19:30", title: "選配按摩：The Home Massage（At Ragang 店）", kind: "relax", tags: ["按摩", "選配"], desc: "避開週六瓦萊路夜市車潮；建議選精油芳療，按完專車送回 Away 渡假村。", maps: [{ label: "The Home Massage At Ragang", q: "The Home Massage and Spa At Ragang Chiang Mai" }] }
         ],
         backupFood: [
-          { name: "Lung Khajohn Wat Ket", tag: "2027必比登", note: "平河東岸瓦凱區古早味椰奶蒸米皮餃子（06:00–14:30，週六有開）。", q: "Lung Khajohn Wat Ket Chiang Mai" },
-          { name: "Tue Ka Ko Na Prince", tag: "2027必比登", note: "瓦凱區在地小點「炸芋頭豆腐餅／豬腳圈」（09:00–16:00）。", q: "Tue Ka Ko Na Prince Chiang Mai" },
-          { name: "Woo Cafe", tag: "瓦凱區花藝咖啡", note: "滿屋鮮花與植栽的歐風老宅，適合下午吃蛋糕喝茶。", q: "Woo Cafe Art Gallery Lifestyle Shop Chiang Mai" }
+          { name: "Lung Khajohn Wat Ket", tag: "2027必比登", note: "瓦凱區古早味椰奶蒸米皮餃子（06:00–14:30，週六營業）。", q: "Lung Khajohn Wat Ket Chiang Mai" },
+          { name: "Tue Ka Ko Na Prince", tag: "2027必比登", note: "瓦凱區炸芋頭豆腐餅「豬腳圈」（09:00–16:00）。", q: "Tue Ka Ko Na Prince Chiang Mai" },
+          { name: "Woo Cafe", tag: "瓦凱區", note: "滿屋植栽花藝的歐風老宅咖啡與甜點。", q: "Woo Cafe Art Gallery Lifestyle Shop Chiang Mai" }
         ],
         backupSpots: [
-          { name: "椰林市集 Coconut Market", note: "若真心市集逛很快且不怕曬，可順路搭車 10 分鐘去椰子樹林拍照。", q: "Baan Phor Liang Meun Coconut Market Chiang Mai" },
-          { name: "Charoen Rat Rd 老屋選物街", note: "平河東岸質感藍染、陶器與古董家具街，散步非常安靜舒服。", q: "Charoen Rat Road Chiang Mai" },
-          { name: "TCDC Chiang Mai", note: "清邁創意設計中心（週六 10:30–18:00），免費吹冷氣看當代工藝設計展。", q: "TCDC Chiang Mai" }
+          { name: "椰林市集 Coconut Market", note: "若真心市集逛很快且不怕曬，車程約 10 分鐘可順拍椰林。", q: "Baan Phor Liang Meun Coconut Market Chiang Mai" },
+          { name: "Charoen Rat Rd 老屋選物街", note: "平河東岸藍染、陶器與古董家具街，步調極悠閒。", q: "Charoen Rat Road Chiang Mai" },
+          { name: "TCDC Chiang Mai", note: "清邁創意設計中心（週六 10:30–18:00），免費吹冷氣看設計展。", q: "TCDC Chiang Mai" }
         ]
       },
       {
-        day: 7, date: "1/10 (日)", shortDate: "1/10", city: "清邁", isBkk: false,
-        theme: "河畔 Deck One・補貨與老屋頂樓日落",
+        day: 7, wk: "日", shortDate: "1/10", date: "1/10 (日)", city: "清邁", isBkk: false,
+        theme: "河畔 Deck One・採買與老屋頂樓日落",
         hotelKey: "away",
-        summary: ["早：自然醒、Away 早餐放空", "午：Deck One 河畔午餐、藤編街＆Siamaya 採買", "晚：17:00 HIDELAND 看日落、清邁收尾按摩"],
-        periods: [
-          {
-            label: "☀️ 上午",
-            items: [
-              { time: "09:30", title: "睡到自然醒・享用 Away 早餐與泳池放空", tags: ["餐飲"], desc: "在清邁的最後一個完整早晨，徹底放慢步調。" }
-            ]
-          },
-          {
-            label: "🌤️ 下午",
-            items: [
-              { time: "12:00", title: "午餐：Deck One All Day Eatery", tags: ["餐飲", "需先訂位"], desc: "過平河坐露天木棧道河景位，悠閒吃早午餐或泰西料理配冰飲。", maps: [{ label: "Deck One", q: "Deck One All Day Eatery Chiang Mai" }] },
-              { time: "14:00", title: "昌茂路最後採買 → 回飯店整理行李", desc: "補逛藤編一條街（Wicker Street）、買 Siamaya 泰式風味巧克力（榴槤／泰奶／打拋口味等）與瓦洛洛市場伴手禮，回渡假村收行李。", maps: [{ label: "藤編一條街", q: "Chang Moi Road Rattan Street Chiang Mai" }, { label: "Siamaya Chocolate", q: "Siamaya Chocolate Factory Chiang Mai" }] }
-            ]
-          },
-          {
-            label: "🌙 傍晚 ＆ 晚上",
-            items: [
-              { time: "17:00", title: "日落＆晚餐：HIDELAND.cnx", tags: ["餐飲"], desc: "17:00 開門卡位！昌茂路老屋頂樓日式串燒居酒屋，邊喝生啤配炭烤串燒邊看素帖山日落，完美避開週日夜市封街人潮。", maps: [{ label: "HIDELAND.cnx", q: "HIDELAND.cnx Chiang Mai" }] },
-              { time: "20:00", title: "清邁收尾晚間按摩", tags: ["按摩"], desc: "飯後在塔佩門外圍就近按 1–1.5 小時全身或腳底按摩，為清邁 7 晚畫下完美句點。", maps: [{ label: "Lila Thai Massage Tha Phae", q: "Lila Thai Massage Tha Phae Chiang Mai" }] }
-            ]
-          }
+        summary: ["自然醒、Away 早餐放空", "Deck One 河畔午餐、藤編街與 Siamaya 採買", "17:00 HIDELAND 日落、清邁收尾按摩"],
+        items: [
+          { time: "09:30", title: "睡到自然醒・享用 Away 早餐", kind: "food", tags: ["餐飲"], desc: "在清邁最後一個完整早晨，徹底留白放鬆。", transit: "Grab 過平河約 8 分鐘" },
+          { time: "12:00", title: "午餐：Deck One All Day Eatery", kind: "food", tags: ["需先訂位", "河畔景觀"], desc: "露天木棧道河畔席位，悠閒吃早午餐或泰西料理配冰飲。", maps: [{ label: "Deck One", q: "Deck One All Day Eatery Chiang Mai" }], transit: "過橋回昌茂路，步行或 Grab 5 分鐘" },
+          { time: "14:00", title: "藤編街 ＆ Siamaya 巧克力採買 → 回飯店整理行李", desc: "補逛昌茂路藤編一條街（Wicker Street）、買 Siamaya 泰味巧克力與伴手禮，回渡假村收行李。", maps: [{ label: "藤編一條街", q: "Chang Moi Road Rattan Street Chiang Mai" }, { label: "Siamaya Chocolate", q: "Siamaya Chocolate Factory Chiang Mai" }], transit: "步行或 Grab 5 分鐘" },
+          { time: "17:00", title: "日落＆晚餐：HIDELAND.cnx", kind: "food", tags: ["老屋頂樓", "居酒屋"], desc: "17:00 開門卡位！昌茂路老屋頂樓炭烤串燒配生啤看素帖山日落，完美避開週日夜市封街人潮。", maps: [{ label: "HIDELAND.cnx", q: "HIDELAND.cnx Chiang Mai" }], transit: "步行至塔佩門外圍" },
+          { time: "20:00", title: "清邁收尾晚間按摩", kind: "relax", tags: ["按摩"], desc: "飯後就近按 1–1.5 小時全身或腳底按摩，為清邁 7 晚畫下句點。", maps: [{ label: "Lila Thai Massage Tha Phae", q: "Lila Thai Massage Tha Phae Chiang Mai" }] }
         ],
         backupFood: [
-          { name: "Guay Jub Chang Moi Tat Mai", tag: "2027必比登", note: "週日也有開（10:00–15:00），逛藤編街嘴饞可分食一碗燒肉粿汁。", q: "Guay Jub Chang Moi Tat Mai Chiang Mai" },
-          { name: "Baristro Asian Style", tag: "質感咖啡", note: "若想找間設計感強的咖啡廳避暑歇腳很適合。", q: "The Baristro Asian Style Chiang Mai" },
-          { name: "Roti Pa Day", tag: "2027必比登", note: "離開清邁前最後機會買一份現煎煉奶香蕉煎餅。", q: "Roti Pa Day Tha Phae Chiang Mai" }
+          { name: "Guay Jub Chang Moi Tat Mai", tag: "2027必比登", note: "週日也有開（10:00–15:00），逛藤編街可順吃燒肉粿汁。", q: "Guay Jub Chang Moi Tat Mai Chiang Mai" },
+          { name: "Baristro Asian Style", tag: "設計感咖啡", note: "適合午後避暑歇腳的清水模與木質空間。", q: "The Baristro Asian Style Chiang Mai" },
+          { name: "Roti Pa Day", tag: "2027必比登", note: "離清邁前最後機會買份現煎香蕉煎餅。", q: "Roti Pa Day Tha Phae Chiang Mai" }
         ],
         backupSpots: [
-          { name: "TCDC Chiang Mai（週日有開）", note: "10:30–18:00 開放，就在孟買市場後方，逛完散步 5 分鐘直接接 17:00 HIDELAND。", q: "TCDC Chiang Mai" },
-          { name: "Charoen Rat Rd 瓦凱區散步", note: "Deck One 吃完往北散步，逛老木屋藝廊與選物小店。", q: "Charoen Rat Road Chiang Mai" },
-          { name: "MAIIAM 當代美術館（機動備案）", note: "若突然想看森山大道與阿比查邦原作（《BLACK》館藏展），從 Deck One 叫車過去約 15–20 分鐘。", q: "MAIIAM Contemporary Art Museum Chiang Mai" }
+          { name: "TCDC Chiang Mai", note: "週日 10:30–18:00 開放，逛完步行 5 分鐘無縫接 17:00 HIDELAND。", q: "TCDC Chiang Mai" },
+          { name: "Charoen Rat Rd 瓦凱區散步", note: "Deck One 吃完往北散步逛老木屋藝廊。", q: "Charoen Rat Road Chiang Mai" },
+          { name: "MAIIAM 當代美術館（機動備案）", note: "從 Deck One 叫車約 15–20 分鐘，視當天心情決定。", q: "MAIIAM Contemporary Art Museum Chiang Mai" }
         ]
       },
       {
-        day: 8, date: "1/11 (一)", shortDate: "1/11", city: "清邁→曼谷", isBkk: true,
+        day: 8, wk: "一", shortDate: "1/11", date: "1/11 (一)", city: "清邁→曼谷", isBkk: true,
         theme: "飛抵曼谷・Asok 與 One Bangkok",
         hotelKey: "parkinn",
-        summary: ["早：11:35 FD3444 飛曼谷 DMK", "午：入住 Park Inn、逛 Terminal 21", "晚：One Bangkok 選物＆泰菜、Asok 按摩早睡"],
-        periods: [
-          {
-            label: "☀️ 上午",
-            items: [
-              { time: "08:00", title: "Away 早餐 → 最晚 09:30 出發往 CNX 機場", tags: ["餐飲"], desc: "辦理國內線報到，預留托運行李與安檢時間。", maps: [{ label: "清邁機場 CNX", q: "Chiang Mai International Airport" }] },
-              { time: "11:35", title: "泰國亞航 FD 3444 飛往曼谷", desc: "12:50 抵達曼谷廊曼機場第二航廈（DMK T2）。", maps: [{ label: "廊曼機場 DMK", q: "Don Mueang International Airport" }] }
-            ]
-          },
-          {
-            label: "🌤️ 下午",
-            items: [
-              { time: "14:30", title: "入住 Park Inn（Sukhumvit 13）", desc: "從 DMK 叫計程車／Grab 進市區（走高速公路），先寄放行李或 15:00 辦理入住。", maps: [{ label: "Park Inn Sukhumvit 13", q: "Park Inn by Radisson Bangkok Sukhumvit 13" }] },
-              { time: "15:30", title: "步行逛 Terminal 21 Asok", tags: ["餐飲"], desc: "飯店走路約 8 分鐘！先在 5 樓 Pier 21 美食街墊個肚子，順便在泰國在地小店瞄一下金屬嘟嘟車模型與日用品。", maps: [{ label: "Terminal 21 Asok", q: "Terminal 21 Asok Bangkok" }] }
-            ]
-          },
-          {
-            label: "🌙 傍晚 ＆ 晚上",
-            items: [
-              { time: "17:30", title: "One Bangkok（Parade 3F Sarapad Thai）", desc: "搭 MRT 從 Sukhumvit 兩站直達 Lumphini！逛最新地標大型泰國選物區「Sarapad Thai」，找質感伴手禮與泰國限定車款。", maps: [{ label: "One Bangkok", q: "One Bangkok" }] },
-              { time: "19:00", title: "晚餐：One Bangkok 質感泰菜", tags: ["餐飲"], desc: "商場內直接吃 Kub Kao' Kub Pla（吃飯配魚）或 Savoey 上味泰餐館，環境舒適不用排隊吹風。", maps: [{ label: "Kub Kao Kub Pla One Bangkok", q: "Kub Kao Kub Pla One Bangkok" }, { label: "Savoey Terminal 21", q: "Savoey Terminal 21 Asok" }] },
-              { time: "20:30", title: "晚間按摩：Asok 周邊放鬆（早點睡）", tags: ["按摩"], desc: "明天一早要跑水上市場，按完腳早點回飯店睡飽最關鍵！", maps: [{ label: "Health Land Asoke", q: "Health Land Asoke Bangkok" }, { label: "Let's Relax Terminal 21", q: "Let's Relax Spa Terminal 21 Bangkok" }] }
-            ]
-          }
+        summary: ["11:35 FD 3444 飛曼谷 DMK", "入住 Park Inn、逛 Terminal 21", "One Bangkok 選物與晚餐、Asok 按摩早睡"],
+        items: [
+          { time: "08:00", title: "Away 早餐 → 最晚 09:30 出發往 CNX 機場", kind: "food", tags: ["餐飲"], desc: "預留國內線托運與安檢時間。", maps: [{ label: "清邁機場 CNX", q: "Chiang Mai International Airport" }], transit: "11:35 泰亞航 FD 3444 → 12:50 抵曼谷 DMK T2" },
+          { time: "12:50", title: "抵達廊曼機場（DMK T2）→ 前往 Park Inn", desc: "領行李後叫 Grab／計程車走高速公路進市區，約 14:30 抵 Sukhumvit 13 寄放行李或辦理入住。", maps: [{ label: "廊曼機場 DMK", q: "Don Mueang International Airport" }, { label: "Park Inn Sukhumvit 13", q: "Park Inn by Radisson Bangkok Sukhumvit 13" }], transit: "步行約 8 分鐘" },
+          { time: "15:30", title: "Terminal 21 Asok 輕食與巡店", kind: "food", tags: ["餐飲"], desc: "在 5 樓 Pier 21 美食街墊肚子，順逛在地小店瞄一下金屬嘟嘟車與日用品。", maps: [{ label: "Terminal 21 Asok", q: "Terminal 21 Asok Bangkok" }], transit: "MRT Sukhumvit → Lumphini（2 站直達）" },
+          { time: "17:30", title: "One Bangkok（Parade 3F Sarapad Thai）", desc: "逛曼谷最新地標的大型泰國選物區「Sarapad Thai」，尋找質感伴手禮與泰國限定車款。", maps: [{ label: "One Bangkok", q: "One Bangkok" }], transit: "商場內步行" },
+          { time: "19:00", title: "晚餐：One Bangkok 質感泰菜", kind: "food", tags: ["餐飲"], desc: "商場內直接吃 Kub Kao' Kub Pla（吃飯配魚）或 Savoey 上味泰餐館，舒適免排隊吹風。", maps: [{ label: "Kub Kao Kub Pla", q: "Kub Kao Kub Pla One Bangkok" }, { label: "Savoey Terminal 21", q: "Savoey Terminal 21 Asok" }], transit: "MRT 返回 Sukhumvit" },
+          { time: "20:30", title: "晚間按摩：Asok 周邊放鬆（早睡）", kind: "relax", tags: ["按摩"], desc: "明天一早有水上市場團，按完腳早點回飯店睡飽最關鍵。", maps: [{ label: "Health Land Asoke", q: "Health Land Asoke Bangkok" }, { label: "Let's Relax Terminal 21", q: "Let's Relax Spa Terminal 21 Bangkok" }] }
         ],
         backupFood: [
-          { name: "Sri Trat Restaurant & Bar", tag: "泰東名店", note: "Sukhumvit 33 巷（BTS 一站），復古摩登空間主打達叻府泰東菜。", q: "Sri Trat Restaurant & Bar Bangkok" },
-          { name: "Baan Ying", tag: "Terminal 21 內", note: "招牌泰式滑蛋蓋飯與家常泰菜，懶得搭車時最方便。", q: "Baan Ying Terminal 21 Bangkok" },
-          { name: "Inter Restaurant", tag: "平價人氣泰菜", note: "Terminal 21 樓下或周邊老牌平價泰菜。", q: "Pier 21 Terminal 21 Bangkok" }
+          { name: "Sri Trat Restaurant & Bar", tag: "泰東名店", note: "Sukhumvit 33 巷（BTS 一站），復古空間主打達叻府料理。", q: "Sri Trat Restaurant & Bar Bangkok" },
+          { name: "Baan Ying", tag: "Terminal 21 內", note: "招牌泰式滑蛋蓋飯與家常菜，懶得搭車最省事。", q: "Baan Ying Terminal 21 Bangkok" },
+          { name: "Pier 21 美食街", tag: "Terminal 21 5F", note: "高 CP 值冷氣美食街，想一次點多樣泰國小吃很方便。", q: "Pier 21 Terminal 21 Bangkok" }
         ],
         backupSpots: [
-          { name: "EmSphere / EmQuartier", note: "從 Asok 搭 BTS 一站到 Phrom Phong，曼谷最新潮百貨與超好逛美食樓層。", q: "EMSPHERE Bangkok" },
-          { name: "班嘉琦蒂公園 Benjakitti Park", note: "Asok 步行可達的巨型生態濕地與天空步道，傍晚散步看摩天樓夕陽很美。", q: "Benjakitti Forest Park Bangkok" }
+          { name: "EmSphere / EmQuartier", note: "BTS 一站到 Phrom Phong，潮流百貨與設計美食樓層。", q: "EMSPHERE Bangkok" },
+          { name: "班嘉琦蒂公園 Benjakitti Park", note: "Asok 步行可達的生態濕地與天空步道，傍晚散步看摩天樓。", q: "Benjakitti Forest Park Bangkok" }
         ]
       },
       {
-        day: 9, date: "1/12 (二)", shortDate: "1/12", city: "曼谷", isBkk: true,
+        day: 9, wk: "二", shortDate: "1/12", date: "1/12 (二)", city: "曼谷", isBkk: true,
         theme: "水上市場鐵道團・Mega Plaza 找大比例嘟嘟車",
         hotelKey: "parkinn",
-        summary: ["早：Klook 丹嫩莎朵水上市場＋美功鐵道（上午團）", "午：Mega Plaza 專攻大比例合金嘟嘟車", "晚：Burapa 2027 必比登、Asok 按摩"],
-        periods: [
-          {
-            label: "☀️ 上午",
-            items: [
-              { time: "06:50", title: "Klook 丹嫩莎朵水上市場＋美功鐵道市場（上午半日團）", tags: ["餐飲", "需預訂"], desc: "平日安帕瓦沒開，選每天都開的丹嫩莎朵＋看火車收攤秀！早餐帶超商／飯店簡餐車上吃，午間市集邊逛邊吃，約 14:30 返抵市區。", maps: [{ label: "丹嫩莎朵水上市場", q: "Damnoen Saduak Floating Market" }, { label: "美功鐵道市場", q: "Maeklong Railway Market" }] }
-            ]
-          },
-          {
-            label: "🌤️ 下午",
-            items: [
-              { time: "15:00", title: "Mega Plaza Saphan Lek 挖寶！", desc: "搭 MRT 至 Sam Yot 站！曼谷最大模型與合金車集中商場（注意 19:30 打烊），專攻 1/14–1/24 大比例壓鑄合金嘟嘟車模型（現場記得放平面試推檢查三輪是否平衡）。", maps: [{ label: "Mega Plaza Saphan Lek", q: "Mega Plaza Saphan Lek Bangkok" }] }
-            ]
-          },
-          {
-            label: "🌙 傍晚 ＆ 晚上",
-            items: [
-              { time: "18:30", title: "晚餐：Burapa Eastern Thai Cuisine", tags: ["餐飲", "2027必比登", "需先訂位"], desc: "就在飯店隔壁 Sukhumvit 11 巷（步行 5 分鐘）！超美復古東方快車車廂裝潢，主打泰國東部料理（週二有開）。", maps: [{ label: "Burapa Eastern Thai", q: "Burapa Eastern Thai Cuisine Bangkok" }] },
-              { time: "20:30", title: "選配按摩：Sukhumvit 11 / Asok 腳底按摩", tags: ["按摩"], desc: "今天早起拉車辛苦了，就近按腳舒緩腿部疲勞回飯店休息。", maps: [{ label: "Health Land Asoke", q: "Health Land Asoke Bangkok" }] }
-            ]
-          }
+        summary: ["Klook 丹嫩莎朵水上市場＋美功鐵道（上午團）", "Mega Plaza 專攻大比例合金嘟嘟車", "Burapa 2027 必比登、選配按摩"],
+        items: [
+          { time: "06:50", title: "Klook 丹嫩莎朵水上市場＋美功鐵道市場（上午半日團）", kind: "food", tags: ["需預訂", "約 06:50–14:30"], desc: "平日安帕瓦休市，選每天營業的丹嫩莎朵＋看火車穿過攤販。早餐帶超商／飯店簡餐車上吃，午間市集邊逛邊吃。", maps: [{ label: "丹嫩莎朵水上市場", q: "Damnoen Saduak Floating Market" }, { label: "美功鐵道市場", q: "Maeklong Railway Market" }], transit: "約 14:30 返抵市區，轉 MRT 至 Sam Yot 站" },
+          { time: "15:00", title: "Mega Plaza Saphan Lek 挖寶", desc: "曼谷最大模型與合金車商場（注意 19:30 打烊），專攻 1/14–1/24 大比例壓鑄合金嘟嘟車模型（現場放平面試推檢查三輪平衡）。", maps: [{ label: "Mega Plaza Saphan Lek", q: "Mega Plaza Saphan Lek Bangkok" }], transit: "MRT Sam Yot → Sukhumvit 返飯店附近" },
+          { time: "18:30", title: "晚餐：Burapa Eastern Thai Cuisine", kind: "food", tags: ["2027必比登", "需先訂位"], desc: "就在飯店隔壁 Sukhumvit 11 巷（步行 5 分鐘）！復古東方快車車廂裝潢，主打泰東料理（週二營業）。", maps: [{ label: "Burapa Eastern Thai", q: "Burapa Eastern Thai Cuisine Bangkok" }], transit: "步行" },
+          { time: "20:30", title: "選配按摩：Sukhumvit 11 / Asok 按腳", kind: "relax", tags: ["按摩", "選配"], desc: "早起拉車辛苦了，就近按腳舒緩雙腿後回飯店休息。", maps: [{ label: "Health Land Asoke", q: "Health Land Asoke Bangkok" }] }
         ],
         backupFood: [
-          { name: "耀華力路中國城小吃", tag: "近 Mega Plaza", note: "逛完模型走路 10 分鐘就到，可吃 Nay Mong 必比登蚵仔煎或 T&K 海鮮。", q: "Nay Mong Hoi Thod Bangkok" },
-          { name: "Krua Apsorn", tag: "必比登老城名店", note: "經典蟹肉歐姆蛋與泰式炒河粉，距 Mega Plaza 車程約 10 分鐘。", q: "Krua Apsorn Dinso Bangkok" },
-          { name: "Here Hai", tag: "必比登蟹肉炒飯", note: "Ekkamai 超浮誇蟹肉炒飯（留意下午與週一公休時段）。", q: "Here Hai Restaurant Bangkok" }
+          { name: "Nay Mong Hoi Thod（耀華力路）", tag: "中國城必比登", note: "距 Mega Plaza 步行約 10 分鐘，脆皮蚵仔煎名店。", q: "Nay Mong Hoi Thod Bangkok" },
+          { name: "Krua Apsorn", tag: "老城必比登", note: "經典蟹肉歐姆蛋與泰菜，距 Mega Plaza 車程約 10 分鐘。", q: "Krua Apsorn Dinso Bangkok" },
+          { name: "Here Hai", tag: "必比登蟹肉炒飯", note: "Ekkamai 超人氣蟹肉炒飯（留意下午休息時段）。", q: "Here Hai Restaurant Bangkok" }
         ],
         backupSpots: [
-          { name: "MBK Center（模型第二備案）", note: "若 Mega Plaza 沒看到合眼緣的，MBK 紀念品樓層有大量手工焊接大尺寸金屬嘟嘟車。", q: "MBK Center Bangkok" },
-          { name: "Talat Noi 復古街區 / Mother Roaster", note: "舊城區廢棄零件堆裡的二樓老屋手沖咖啡，離中國城很近。", q: "Mother Roaster Talat Noi Bangkok" },
-          { name: "直接回 Park Inn 午睡吹冷氣", note: "如果早上水上市場太早起累了，逛完模型立刻回飯店躺平最舒服。" }
+          { name: "MBK Center（模型第二備案）", note: "若 Mega Plaza 沒看到合眼緣的，MBK 紀念品層有大量手工焊接大尺寸金屬嘟嘟車。", q: "MBK Center Bangkok" },
+          { name: "Talat Noi / Mother Roaster", note: "舊城區二樓老屋手沖咖啡，離中國城很近。", q: "Mother Roaster Talat Noi Bangkok" },
+          { name: "逛完模型直接回飯店午睡", note: "若早上水上市場起太早累了，回房躺平到晚餐最舒服。" }
         ]
       },
       {
-        day: 10, date: "1/13 (三)", shortDate: "1/13", city: "曼谷", isBkk: true,
+        day: 10, wk: "三", shortDate: "1/13", date: "1/13 (三)", city: "曼谷", isBkk: true,
         theme: "大城古蹟一日遊・Siam 採買 PlanToys ＆ Kindee",
         hotelKey: "parkinn",
-        summary: ["早午：Klook 大城古蹟＋邦芭茵夏宮一日遊", "傍晚：Siam Paragon / CentralWorld 買嬰兒禮物", "晚：Siam 泰菜、泰國收尾按摩"],
-        periods: [
-          {
-            label: "☀️ 上午 ＆ 下午",
-            items: [
-              { time: "08:00", title: "Klook 大城古蹟＋邦芭茵夏宮一日遊（08:00–17:00）", tags: ["餐飲", "需預訂"], desc: "在 Park Inn 吃完早餐集合出發！走訪邦芭茵夏宮、瑪哈泰寺（樹中佛頭）、帕席桑碧寺、柴瓦塔那蘭寺，午餐隨團，約 17:00 返抵曼谷市區（多於 CentralWorld / Siam 解散）。", maps: [{ label: "瑪哈泰寺（樹中佛頭）", q: "Wat Mahathat Ayutthaya" }, { label: "柴瓦塔那蘭寺", q: "Wat Chaiwatthanaram Ayutthaya" }] }
-            ]
-          },
-          {
-            label: "🌙 傍晚 ＆ 晚上",
-            items: [
-              { time: "17:30", title: "Siam Paragon / CentralWorld 最後大採買", desc: "解散後無縫逛百貨！專攻 0–1 歲 PlanToys 泰國原木玩具（玩具樓層）、Kindee 嬰兒防蚊／舒緩用品，並順逛 Exotique Thai 看盒裝質感工藝嘟嘟車。", maps: [{ label: "Siam Paragon", q: "Siam Paragon Bangkok" }, { label: "CentralWorld", q: "CentralWorld Bangkok" }] },
-              { time: "19:30", title: "晚餐：Siam / CentralWorld 餐廳或必比登", tags: ["餐飲"], desc: "直接在百貨吹冷氣吃質感泰菜，或搭車去吃 Prik-Yuak / Lay Lao（必比登泰菜）。", maps: [{ label: "Lay Lao Ari", q: "Lay Lao Bangkok" }, { label: "Prik-Yuak", q: "Prik-Yuak Bangkok" }] },
-              { time: "21:00", title: "晚間收尾按摩 → 回飯店打包行李", tags: ["按摩"], desc: "旅程最後一晚按好按滿，回飯店把嘟嘟車模型與原木玩具妥善包進硬殼行李箱中間防壓。", maps: [{ label: "Let's Relax Siam Square", q: "Let's Relax Spa Siam Square One Bangkok" }] }
-            ]
-          }
+        summary: ["Klook 大城古蹟＋邦芭茵夏宮一日遊", "Siam Paragon / CentralWorld 買嬰兒禮物", "Siam 泰菜、泰國收尾按摩"],
+        items: [
+          { time: "08:00", title: "Klook 大城古蹟＋邦芭茵夏宮一日遊（08:00–17:00）", kind: "food", tags: ["需預訂", "含午餐或隨團"], desc: "Park Inn 吃早餐後集合出發，走訪邦芭茵夏宮、瑪哈泰寺（樹中佛頭）、帕席桑碧寺與柴瓦塔那蘭寺。", maps: [{ label: "瑪哈泰寺", q: "Wat Mahathat Ayutthaya" }, { label: "柴瓦塔那蘭寺", q: "Wat Chaiwatthanaram Ayutthaya" }], transit: "約 17:00 返抵曼谷（多於 CentralWorld / Siam 解散）" },
+          { time: "17:30", title: "Siam Paragon / CentralWorld 最後採買", desc: "專攻 0–1 歲 PlanToys 原木玩具、Kindee 嬰兒防蚊舒緩用品，並順逛 Exotique Thai 看盒裝工藝嘟嘟車。", maps: [{ label: "Siam Paragon", q: "Siam Paragon Bangkok" }, { label: "CentralWorld", q: "CentralWorld Bangkok" }], transit: "百貨內步行或 BTS" },
+          { time: "19:30", title: "晚餐：Siam / CentralWorld 或必比登泰菜", kind: "food", tags: ["餐飲"], desc: "直接在百貨吹冷氣吃質感泰菜，或搭車吃 Prik-Yuak / Lay Lao。", maps: [{ label: "Lay Lao", q: "Lay Lao Bangkok" }, { label: "Prik-Yuak", q: "Prik-Yuak Bangkok" }], transit: "步行或 BTS 回 Asok" },
+          { time: "21:00", title: "泰國收尾晚間按摩 → 回飯店打包", kind: "relax", tags: ["按摩"], desc: "旅程最後一晚按好按滿，回飯店把嘟嘟車模型與木頭玩具妥善包進硬殼箱中央防壓。", maps: [{ label: "Let's Relax Siam Square", q: "Let's Relax Spa Siam Square One Bangkok" }] }
         ],
         backupFood: [
-          { name: "Thong Smith 船麵", tag: "Siam Paragon / EmQuartier", note: "精品和牛船麵，逛完百貨直接吃最省力。", q: "Thong Smith Siam Paragon Bangkok" },
-          { name: "Nara Thai Cuisine", tag: "CentralWorld", note: "穩健不踩雷的質感經典泰菜。", q: "Nara Thai Cuisine CentralWorld Bangkok" },
+          { name: "Thong Smith 船麵", tag: "Siam Paragon", note: "精品和牛船麵，逛完百貨直接吃最省力。", q: "Thong Smith Siam Paragon Bangkok" },
+          { name: "Nara Thai Cuisine", tag: "CentralWorld", note: "穩健不踩雷的經典質感泰菜。", q: "Nara Thai Cuisine CentralWorld Bangkok" },
           { name: "Somtum Der", tag: "必比登東北菜", note: "Sala Daeng 知名伊善東北料理與炸雞。", q: "Somtum Der Bangkok" },
-          { name: "Pang Cha", tag: "米其林推薦冰品", note: "超浮誇泰式奶茶剉冰，Siam Paragon / CentralWorld 都有分店。", q: "Pang Cha Siam Paragon Bangkok" }
+          { name: "Pang Cha", tag: "米其林推薦冰品", note: "招牌泰奶剉冰，Siam Paragon / CentralWorld 皆有分店。", q: "Pang Cha Siam Paragon Bangkok" }
         ],
         backupSpots: [
-          { name: "備案節奏：大城改「午後日落遊船團」", note: "如果不想連兩天早起，可改訂中午出發的大城日落團，1/13 上午先睡飽逛 Siam 採買再出發！", q: "Wat Chaiwatthanaram Ayutthaya" },
-          { name: "ICONSIAM（ICONCRAFT）", note: "若想找更高階的泰國職人手作工藝品與室內水上市場 SookSiam，搭 BTS 到 Charoen Nakhon 可逛。", q: "ICONSIAM Bangkok" }
+          { name: "彈性節奏：改訂大城「午後日落遊船團」", note: "若不想連兩天早起，可改中午出發看夕陽，上午睡飽先逛 Siam 買禮物。", q: "Wat Chaiwatthanaram Ayutthaya" },
+          { name: "ICONSIAM（ICONCRAFT）", note: "高階泰國職人手作工藝品與室內水上市場，搭 BTS 至 Charoen Nakhon。", q: "ICONSIAM Bangkok" }
         ]
       },
       {
-        day: 11, date: "1/14 (四)", shortDate: "1/14", city: "曼谷→台北", isBkk: true,
+        day: 11, wk: "四", shortDate: "1/14", date: "1/14 (四)", city: "曼谷→台北", isBkk: true,
         theme: "悠閒退房・順利返台",
         hotelKey: "parkinn",
-        summary: ["早：08:30 早餐退房、最晚 10:30 前往 BKK", "午：13:45 星宇 JX742 返台（18:25 抵桃機 T2）"],
-        periods: [
-          {
-            label: "☀️ 上午",
-            items: [
-              { time: "08:30", title: "Park Inn 早餐・行李最後檢查", tags: ["餐飲"], desc: "確認護照、退稅單（VAT Refund）與所有易碎伴手禮都已包妥。" },
-              { time: "10:00", title: "最晚 10:00–10:30 出發前往素萬那普機場（BKK）", desc: "預留曼谷市區塞車、機場退稅海關蓋章與報到時間。", maps: [{ label: "素萬那普機場 BKK", q: "Suvarnabhumi Airport Bangkok" }] }
-            ]
-          },
-          {
-            label: "🌤️ 下午 ＆ 傍晚",
-            items: [
-              { time: "12:00", title: "BKK 管制區午餐與 King Power 最後補貨", tags: ["餐飲"], desc: "如果前面沒買到滿意的嘟嘟車模型，管制區內 King Power 紀念品店是最後防線。" },
-              { time: "13:45", title: "星宇航空 JX742 返回台北", desc: "18:25 抵達桃園機場第二航廈（T2），記得順便在機場提領預訂免稅品！滿載回憶回家 💛", maps: [{ label: "桃園機場 T2", q: "Taiwan Taoyuan International Airport Terminal 2" }] }
-            ]
-          }
+        summary: ["08:30 早餐退房、最晚 10:30 出發往 BKK", "13:45 星宇 JX742 返台（18:25 抵桃機 T2）"],
+        items: [
+          { time: "08:30", title: "Park Inn 早餐與行李檢查", kind: "food", tags: ["餐飲"], desc: "確認護照、退稅單（VAT Refund）與易碎伴手禮皆已包妥。", transit: "最晚 10:00–10:30 叫車出發，車程約 40–60 分鐘" },
+          { time: "11:15", title: "抵達素萬那普機場（BKK）", desc: "若有退稅先至出發層 4F 10 號門旁海關蓋章，再辦理星宇航空報到與托運。", maps: [{ label: "素萬那普機場 BKK", q: "Suvarnabhumi Airport Bangkok" }], transit: "過安檢進入管制區" },
+          { time: "12:15", title: "BKK 管制區午餐與 King Power 最後補貨", kind: "food", tags: ["餐飲"], desc: "若前面沒找到滿意的嘟嘟車模型，管制區內 King Power 紀念品店是最後防線。", transit: "登機準備" },
+          { time: "13:45", title: "星宇航空 JX742 返回台北", desc: "18:25 抵達桃園機場第二航廈（T2），記得提領機場預訂免稅品。", maps: [{ label: "桃園機場 T2", q: "Taiwan Taoyuan International Airport Terminal 2" }] }
         ],
         backupFood: [
-          { name: "Magic Food Point（BKK 1樓）", tag: "機場隱藏美食街", note: "素萬那普機場 1 樓 8 號門旁員工餐廳，便宜道地最後回味泰國味。", q: "Magic Food Point Suvarnabhumi Airport" },
-          { name: "Mango Tree / Nara（管制區內）", tag: "出境後", note: "過安檢後輕鬆坐著吃頓好料再登機。", q: "Suvarnabhumi Airport" }
+          { name: "Magic Food Point（BKK 1F）", tag: "機場員工餐廳", note: "1 樓 8 號門旁平價道地美食街，最後回味泰國味。", q: "Magic Food Point Suvarnabhumi Airport" },
+          { name: "Mango Tree / Nara（管制區內）", tag: "出境後", note: "過安檢後坐著輕鬆吃頓泰菜再登機。", q: "Suvarnabhumi Airport" }
         ],
         backupSpots: [
-          { name: "Gourmet Market（Terminal 21 B1）", note: "若早起有空檔，走路去超市最後補貨手標泰奶、小老闆海苔與泰式調理包。", q: "Gourmet Market Terminal 21 Bangkok" },
-          { name: "機場退稅櫃檯（出發層 4F 10號門旁）", note: "單筆滿 2,000 泰銖有辦退稅的話，記得托運行李前先去海關蓋章！", q: "Suvarnabhumi Airport" }
+          { name: "Gourmet Market（Terminal 21 B1）", note: "若早起有空檔，步行去超市補手標泰奶與零食。", q: "Gourmet Market Terminal 21 Bangkok" },
+          { name: "BKK 退稅海關櫃檯（4F 10 號門旁）", note: "單筆滿 2,000 泰銖有辦退稅者，務必托運前先蓋章。", q: "Suvarnabhumi Airport" }
         ]
       }
     ];
 
-    // App 狀態
+    // State
     let currentView = "overview";
     let currentDayIdx = 0;
     let cityFilter = "all";
     let thbRate = 0.95;
 
-    // 讀取預約勾選狀態
-    const STORAGE_KEY = "thailand_2027_bookings_v1";
+    const STORAGE_KEY = "thailand_2027_bookings_v2";
     function getSavedChecks() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
       catch { return {}; }
@@ -1111,34 +1323,30 @@
       render();
     }
 
-    // 切換主分頁
     function switchView(view, skipHash = false) {
       currentView = view;
-      document.querySelectorAll(".main-tab").forEach(btn => {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.view === view);
       });
       if (!skipHash) {
-        if (view === "daily") location.hash = `day-${currentDayIdx + 1}`;
-        else location.hash = view;
+        location.hash = view === "daily" ? `day-${currentDayIdx + 1}` : view;
       }
       render();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    // 打開特定天數頁面
     function openDay(idx, skipHash = false) {
       currentDayIdx = Math.max(0, Math.min(DAYS.length - 1, idx));
       currentView = "daily";
-      document.querySelectorAll(".main-tab").forEach(btn => {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.view === "daily");
       });
       if (!skipHash) location.hash = `day-${currentDayIdx + 1}`;
       render();
       window.scrollTo({ top: 0, behavior: "instant" });
-      // 自動把選中的日期膠囊捲進畫面
       setTimeout(() => {
-        const activeChip = document.querySelector(".day-chip.active");
-        if (activeChip) activeChip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        const chip = document.querySelector(".day-chip.active");
+        if (chip) chip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }, 30);
     }
 
@@ -1147,35 +1355,36 @@
       render();
     }
 
-    // 標籤樣式對應
-    function renderTags(tags = []) {
-      return tags.map(t => {
-        let cls = "tag-food";
-        if (t.includes("訂位") || t.includes("預訂")) cls = "tag-book";
-        else if (t.includes("必比登") || t.includes("米其林")) cls = "tag-bib";
-        else if (t.includes("按摩")) cls = "tag-relax";
-        else if (t.includes("Live")) cls = "tag-music";
-        return `<span class="tag ${cls}">${t}</span>`;
-      }).join("");
+    function badgeClass(t) {
+      if (t.includes("訂位") || t.includes("預訂")) return "b-book";
+      if (t.includes("必比登") || t.includes("米其林")) return "b-bib";
+      if (t.includes("按摩")) return "b-relax";
+      if (t.includes("Live")) return "b-music";
+      return "b-food";
     }
 
-    // 全螢幕展示視窗（司機卡／點餐卡）
-    function showModal(label, big, sub) {
-      document.getElementById("modalLabel").textContent = label;
-      document.getElementById("modalBig").textContent = big;
+    // Modal handlers
+    function showModal(kicker, thai, sub) {
+      document.getElementById("modalKicker").textContent = kicker;
+      document.getElementById("modalThai").textContent = thai;
       document.getElementById("modalSub").textContent = sub || "";
       document.getElementById("modal").classList.add("open");
     }
     function closeModal() {
       document.getElementById("modal").classList.remove("open");
     }
-    function showHotelCard(hotelKey) {
-      const h = HOTELS[hotelKey];
-      showModal(`🚕 請司機載我們到這間飯店（${h.name}）`, h.thaiName, h.address);
+    function showHotelCard(key) {
+      const h = HOTELS[key];
+      showModal(`請載我們到這間飯店・${h.name}`, h.thaiName, h.address);
+    }
+    function showThaiCard(idx) {
+      const c = THAI_CARDS[idx];
+      showModal(c.zh, c.th, c.rom);
     }
 
-    // 渲染：行程總覽
+    // View 1: Overview
     function renderOverview() {
+      document.getElementById("headerTitle").textContent = "行程總覽";
       const filtered = DAYS.filter(d => {
         if (cityFilter === "cnx") return !d.isBkk;
         if (cityFilter === "bkk") return d.isBkk;
@@ -1183,37 +1392,71 @@
       });
 
       return `
-        <section class="overview-hero">
-          <h1>2027 清邁・曼谷 11天10夜慢旅</h1>
-          <p>放鬆不趕路・避開夜市人潮・精選 2027 必比登與河畔餐廳・天天可接晚間按摩。點任一天卡片查看詳細地圖與備選名單。</p>
-        </section>
-
-        <div class="filter-row">
-          <button class="pill-btn ${cityFilter === 'all' ? 'active' : ''}" onclick="setCityFilter('all')">全部 11 天</button>
-          <button class="pill-btn ${cityFilter === 'cnx' ? 'active' : ''}" onclick="setCityFilter('cnx')">🌿 清邁（1/4–1/10）</button>
-          <button class="pill-btn ${cityFilter === 'bkk' ? 'active' : ''}" onclick="setCityFilter('bkk')">🌆 曼谷（1/11–1/14）</button>
+        <div class="sec-head">
+          <div class="sec-title">航班資訊</div>
+          <div class="sec-count">3 段航程</div>
+        </div>
+        <div class="flight-scroll">
+          ${FLIGHTS.map(f => `
+            <div class="boarding-card">
+              <div class="bp-top">
+                <div class="bp-airline">${IC.plane}<span>${f.airline}</span><span class="tabular" style="color:var(--ink-muted)">${f.code}</span></div>
+                <div class="bp-date tabular">${f.date}</div>
+              </div>
+              <div class="bp-body">
+                <div class="bp-port">
+                  <div class="bp-code">${f.fromCode}</div>
+                  <div class="bp-time tabular">${f.dep}</div>
+                  <div class="bp-name">${f.fromName}</div>
+                </div>
+                <div class="bp-mid">
+                  <div class="bp-line">${IC.plane}</div>
+                  <div class="bp-dur tabular">${f.dur}</div>
+                </div>
+                <div class="bp-port right">
+                  <div class="bp-code">${f.toCode}</div>
+                  <div class="bp-time tabular">${f.arr}</div>
+                  <div class="bp-name">${f.toName}</div>
+                </div>
+              </div>
+              <div class="bp-foot">
+                <span>${f.note}</span>
+              </div>
+            </div>
+          `).join("")}
         </div>
 
-        <div class="overview-list">
+        <div class="sec-head">
+          <div class="sec-title">每日行程</div>
+          <div class="sec-count">點擊進入當日地圖與備選</div>
+        </div>
+
+        <div class="segmented">
+          <button class="seg-btn ${cityFilter === 'all' ? 'active' : ''}" onclick="setCityFilter('all')">全部 11 天</button>
+          <button class="seg-btn ${cityFilter === 'cnx' ? 'active' : ''}" onclick="setCityFilter('cnx')">清邁 1/4–1/10</button>
+          <button class="seg-btn ${cityFilter === 'bkk' ? 'active' : ''}" onclick="setCityFilter('bkk')">曼谷 1/11–1/14</button>
+        </div>
+
+        <div class="ov-list">
           ${filtered.map(d => {
-            const hotel = HOTELS[d.hotelKey];
+            const h = HOTELS[d.hotelKey];
             return `
               <article class="ov-card" onclick="openDay(${d.day - 1})">
                 <div class="ov-top">
-                  <div class="ov-date-wrap">
-                    <span class="day-badge ${d.isBkk ? 'bkk' : ''}">DAY ${d.day}</span>
-                    <span class="ov-date">${d.date}</span>
+                  <div class="ov-left">
+                    <span class="day-pill ${d.isBkk ? 'bkk' : 'cnx'} tabular">DAY ${d.day}</span>
+                    <span class="ov-date tabular">${d.date}</span>
                   </div>
-                  <span class="ov-city ${d.isBkk ? 'bkk' : ''}">${d.city}</span>
+                  <span class="ov-city">${d.city}</span>
                 </div>
                 <div class="ov-theme">${d.theme}</div>
-                <div class="ov-meta">🏨 ${d.day === 11 ? '返台' : hotel.name}</div>
-                <div class="ov-summary">
-                  ${d.summary.map(s => `<div>• ${s}</div>`).join("")}
+                <div class="ov-hotel">${IC.bed}<span>${d.day === 11 ? '退房返台' : h.name}</span></div>
+                <div class="ov-bullets">
+                  ${d.summary.map(s => `<div>・${s}</div>`).join("")}
                 </div>
-                <div class="ov-footer">
-                  <span>🍽️ 備選餐廳 ${d.backupFood.length} 間・🗺️ 備選點 ${d.backupSpots.length} 個</span>
-                  <span>進入當日頁面 →</span>
+                <div class="ov-foot">
+                  <span>備選餐廳 ${d.backupFood.length} 間・備選點 ${d.backupSpots.length} 個</span>
+                  <span class="ov-go">詳情 ${IC.arrowR}</span>
                 </div>
               </article>
             `;
@@ -1222,169 +1465,209 @@
       `;
     }
 
-    // 渲染：每日獨立頁面
+    // View 2: Daily Detail
     function renderDaily() {
       const d = DAYS[currentDayIdx];
-      const hotel = HOTELS[d.hotelKey];
+      const h = HOTELS[d.hotelKey];
+      document.getElementById("headerTitle").textContent = `Day ${d.day}・${d.date}`;
 
       return `
-        <div class="day-strip">
-          ${DAYS.map((item, idx) => `
-            <button class="day-chip ${idx === currentDayIdx ? 'active' : ''} ${item.isBkk ? 'bkk' : ''}" onclick="openDay(${idx})">
-              <span class="c-num">D${item.day}</span>
-              <span class="c-date">${item.shortDate}</span>
-            </button>
-          `).join("")}
+        <div class="day-strip-wrap">
+          <div class="day-strip">
+            ${DAYS.map((item, idx) => `
+              <button class="day-chip ${idx === currentDayIdx ? 'active' : ''}" onclick="openDay(${idx})">
+                <span class="wk">週${item.wk}</span>
+                <span class="dt tabular">${item.shortDate}</span>
+              </button>
+            `).join("")}
+          </div>
         </div>
 
-        <section class="day-hero ${d.isBkk ? 'bkk' : ''}">
-          <div class="day-hero-top">
-            <div class="ov-date-wrap">
-              <span class="day-badge ${d.isBkk ? 'bkk' : ''}">DAY ${d.day}</span>
-              <span class="ov-date">${d.date}</span>
-            </div>
-            <span class="ov-city ${d.isBkk ? 'bkk' : ''}">${d.city}</span>
+        <section class="day-header-card">
+          <div class="dh-meta">
+            <span class="day-pill ${d.isBkk ? 'bkk' : 'cnx'} tabular">DAY ${d.day}・${d.city}</span>
+            <span class="ov-city tabular">${d.date}</span>
           </div>
-          <h2>${d.theme}</h2>
-          <div class="hotel-row">
-            <div><strong>🏨 ${d.day === 11 ? '退房：' : '住宿：'}</strong>${hotel.name}</div>
-            <div class="hotel-actions">
-              <button class="sub-btn" onclick="showHotelCard('${d.hotelKey}')">🚕 泰文司機卡</button>
-              <a class="map-btn" href="${gmap(hotel.mapQuery)}" target="_blank" rel="noopener">📍 飯店地圖</a>
+          <h1 class="dh-title">${d.theme}</h1>
+          <div class="dh-hotel-bar">
+            <div class="dh-hotel-name">${IC.bed}<span>${d.day === 11 ? '退房：' : ''}${h.name}</span></div>
+            <div class="btn-group">
+              <button class="chip-btn" onclick="showHotelCard('${d.hotelKey}')">${IC.card}<span>泰文司機卡</span></button>
+              <a class="chip-btn map" href="${gmap(h.mapQuery)}" target="_blank" rel="noopener">${IC.pin}<span>地圖</span></a>
             </div>
           </div>
         </section>
 
-        <div class="section-title">🧭 本日主行程</div>
-        ${d.periods.map(p => `
-          <div class="period-card">
-            <div class="period-head">${p.label}</div>
-            ${p.items.map(it => `
-              <div class="slot-item">
-                <div class="slot-top">
-                  <div class="slot-title-wrap">
-                    <span class="slot-time">${it.time}</span>
-                    <span class="slot-title">${it.title}</span>
-                    ${renderTags(it.tags)}
-                  </div>
-                </div>
-                <p class="slot-desc">${it.desc}</p>
-                ${it.maps && it.maps.length ? `
-                  <div class="map-row">
-                    ${it.maps.map(m => `<a class="map-btn" href="${gmap(m.q)}" target="_blank" rel="noopener">📍 ${m.label}</a>`).join("")}
-                  </div>
-                ` : ""}
-              </div>
-            `).join("")}
-          </div>
-        `).join("")}
+        <div class="sec-head">
+          <div class="sec-title">時間軸</div>
+          <div class="sec-count">${d.items.length} 個節點</div>
+        </div>
 
-        <div class="section-title backup-food">🍽️ 本日備選餐廳（順路／當日有開）</div>
-        <div class="backup-grid">
+        <div class="timeline">
+          ${d.items.map((it, i) => {
+            const isLast = i === d.items.length - 1;
+            return `
+              <div class="tl-row ${isLast ? 'last' : ''}">
+                <div class="tl-rail">
+                  <div class="tl-time tabular">${it.time}</div>
+                  <div class="tl-dot ${it.kind || ''}"></div>
+                  <div class="tl-stem"></div>
+                </div>
+                <div class="tl-card">
+                  <div class="tl-card-head">
+                    <div class="tl-title">${it.title}</div>
+                  </div>
+                  ${it.tags && it.tags.length ? `
+                    <div class="badge-row">
+                      ${it.tags.map(t => `<span class="badge ${badgeClass(t)}">${t}</span>`).join("")}
+                    </div>
+                  ` : ""}
+                  <p class="tl-desc">${it.desc}</p>
+                  ${it.maps && it.maps.length ? `
+                    <div class="tl-actions">
+                      ${it.maps.map(m => `<a class="chip-btn map" href="${gmap(m.q)}" target="_blank" rel="noopener">${IC.pin}<span>${m.label}</span></a>`).join("")}
+                    </div>
+                  ` : ""}
+                </div>
+              </div>
+              ${!isLast && it.transit ? `
+                <div class="transit-row">
+                  <div class="transit-rail"><span></span></div>
+                  <div class="transit-pill">${IC.move}<span>${it.transit}</span></div>
+                </div>
+              ` : (!isLast ? `<div style="height:10px"></div>` : "")}
+            `;
+          }).join("")}
+        </div>
+
+        <div class="sec-head">
+          <div class="sec-title">本日備選餐廳</div>
+          <div class="sec-count">順路・當日有開</div>
+        </div>
+        <div class="backup-list">
           ${d.backupFood.map(f => `
-            <div class="backup-card food">
-              <div>
-                <div class="bk-name">${f.name}</div>
-                <span class="tag ${f.tag.includes('必比登') ? 'tag-bib' : 'tag-food'}">${f.tag}</span>
+            <div class="bk-item">
+              <div class="bk-info">
+                <div class="bk-top">
+                  <span class="bk-name">${f.name}</span>
+                  <span class="badge ${badgeClass(f.tag)}">${f.tag}</span>
+                </div>
                 <div class="bk-note">${f.note}</div>
               </div>
-              <div class="map-row">
-                <a class="map-btn" href="${gmap(f.q)}" target="_blank" rel="noopener">📍 Google Maps</a>
-              </div>
+              <a class="bk-map-icon" href="${gmap(f.q)}" target="_blank" rel="noopener" aria-label="${f.name} Google Maps">${IC.pin}</a>
             </div>
           `).join("")}
         </div>
 
-        <div class="section-title backup-spot">🗺️ 本日備選行程／彈性點</div>
-        <div class="backup-grid">
+        <div class="sec-head">
+          <div class="sec-title">本日備選行程</div>
+          <div class="sec-count">視體力彈性增減</div>
+        </div>
+        <div class="backup-list">
           ${d.backupSpots.map(s => `
-            <div class="backup-card spot">
-              <div>
-                <div class="bk-name">${s.name}</div>
+            <div class="bk-item">
+              <div class="bk-info">
+                <div class="bk-top">
+                  <span class="bk-name">${s.name}</span>
+                </div>
                 <div class="bk-note">${s.note}</div>
               </div>
-              ${s.q ? `
-                <div class="map-row">
-                  <a class="map-btn" href="${gmap(s.q)}" target="_blank" rel="noopener">📍 Google Maps</a>
-                </div>
-              ` : ""}
+              ${s.q ? `<a class="bk-map-icon" href="${gmap(s.q)}" target="_blank" rel="noopener" aria-label="${s.name} Google Maps">${IC.pin}</a>` : ""}
             </div>
           `).join("")}
         </div>
 
         <div class="pager">
-          <button class="pager-btn" ${currentDayIdx === 0 ? 'disabled' : ''} onclick="openDay(${currentDayIdx - 1})">← 上一天</button>
-          <button class="pager-btn" ${currentDayIdx === DAYS.length - 1 ? 'disabled' : ''} onclick="openDay(${currentDayIdx + 1})">下一天 →</button>
+          <button class="pager-btn" ${currentDayIdx === 0 ? 'disabled' : ''} onclick="openDay(${currentDayIdx - 1})">${IC.arrowL}<span>上一天</span></button>
+          <button class="pager-btn" ${currentDayIdx === DAYS.length - 1 ? 'disabled' : ''} onclick="openDay(${currentDayIdx + 1})"><span>下一天</span>${IC.arrowR}</button>
         </div>
       `;
     }
 
-    // 渲染：行前與工具
-    function renderTools() {
-      const saved = getSavedChecks();
+    // View 3: Hotels Quick Access
+    function renderHotels() {
+      document.getElementById("headerTitle").textContent = "住宿速查";
       return `
-        <div class="section-title" style="margin-top:4px;">✈️ 航班資訊</div>
-        <div class="tool-card">
-          ${FLIGHTS.map(f => `
-            <div class="flight-item">
-              <div class="flight-route">${f.date}｜${f.code}</div>
-              <div class="flight-meta">${f.route}</div>
-              <div class="flight-meta">🕒 ${f.time}</div>
-            </div>
-          `).join("")}
+        <div class="sec-head">
+          <div class="sec-title">4 間飯店與司機卡</div>
+          <div class="sec-count">點擊出示泰文地址</div>
         </div>
-
-        <div class="section-title">🏨 4 間飯店＆泰文司機卡（點擊放大）</div>
-        <div class="tool-card">
-          ${Object.entries(HOTELS).map(([k, h]) => `
-            <div class="flight-item">
-              <div class="flight-route">${h.name}</div>
-              <div class="flight-meta">${h.dates}</div>
-              <div class="flight-meta" style="margin:4px 0 8px;">${h.address}</div>
-              <div class="map-row">
-                <button class="sub-btn" onclick="showHotelCard('${k}')">🚕 放大泰文地址給司機看</button>
-                <a class="map-btn" href="${gmap(h.mapQuery)}" target="_blank" rel="noopener">📍 Google Maps</a>
-              </div>
+        ${Object.entries(HOTELS).map(([key, h]) => `
+          <div class="hotel-card">
+            <div class="hc-top">
+              <span class="day-pill ${h.isBkk ? 'bkk' : 'cnx'}">${h.city}</span>
+              <span class="ov-city tabular">${h.dates}</span>
             </div>
-          `).join("")}
-        </div>
+            <div class="hc-name">${h.name}</div>
+            <div class="hc-thai">${h.thaiName}</div>
+            <div class="hc-addr">${h.address}</div>
+            <div class="bk-note" style="margin-bottom:12px;">${h.note}</div>
+            <div class="btn-group">
+              <button class="chip-btn" onclick="showHotelCard('${key}')">${IC.car}<span>放大給司機看</span></button>
+              <a class="chip-btn map" href="${gmap(h.mapQuery)}" target="_blank" rel="noopener">${IC.pin}<span>Google Maps</span></a>
+            </div>
+          </div>
+        `).join("")}
+      `;
+    }
 
-        <div class="section-title backup-food">🍜 泰文點餐忌口卡（點卡片全螢幕出示）</div>
-        <div class="tool-card">
+    // View 4: Field Tools
+    function renderTools() {
+      document.getElementById("headerTitle").textContent = "行前與隨身工具";
+      const saved = getSavedChecks();
+      const doneCount = BOOKINGS.filter(b => saved[b.id]).length;
+      const pct = Math.round((doneCount / BOOKINGS.length) * 100);
+
+      return `
+        <div class="sec-head">
+          <div class="sec-title">泰文點餐忌口卡</div>
+          <div class="sec-count">點擊全螢幕出示</div>
+        </div>
+        <div class="panel">
           <div class="thai-grid">
-            ${THAI_CARDS.map(c => `
-              <div class="thai-card" onclick="showModal('${c.zh}', '${c.th}', '${c.rom}')">
-                <div class="thai-zh">${c.zh}</div>
-                <div class="thai-th">${c.th}</div>
-                <div class="thai-rom">${c.rom}</div>
-              </div>
+            ${THAI_CARDS.map((c, idx) => `
+              <button class="thai-tile" onclick="showThaiCard(${idx})">
+                <div class="tt-zh">${c.zh}</div>
+                <div class="tt-th">${c.th}</div>
+                <div class="tt-rom">${c.rom}</div>
+              </button>
             `).join("")}
           </div>
         </div>
 
-        <div class="section-title">📋 行前需預訂清單（勾選自動儲存）</div>
-        <div class="tool-card">
+        <div class="sec-head">
+          <div class="sec-title">泰銖快速換算</div>
+          <div class="sec-count">僅供現場參考</div>
+        </div>
+        <div class="panel">
+          <div class="rate-row">
+            <span>參考匯率（1 THB 折合 TWD）</span>
+            <input class="rate-input tabular" id="rateInput" type="number" step="0.01" value="${thbRate}" oninput="updateRate(this.value)" />
+          </div>
+          <div class="conv-grid">
+            <div class="conv-field">
+              <label>泰銖 THB</label>
+              <input class="tabular" id="thbInput" type="number" inputmode="decimal" placeholder="350" oninput="calcFromThb(this.value)" />
+            </div>
+            <div class="conv-field">
+              <label>台幣 TWD</label>
+              <input class="tabular" id="twdInput" type="number" inputmode="decimal" placeholder="0" oninput="calcFromTwd(this.value)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <div class="sec-title">行前需預訂清單</div>
+          <div class="sec-count tabular">${doneCount} / ${BOOKINGS.length}</div>
+        </div>
+        <div class="panel">
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
           ${BOOKINGS.map(b => `
-            <label class="check-item ${saved[b.id] ? 'done' : ''}">
+            <label class="check-row ${saved[b.id] ? 'done' : ''}">
               <input type="checkbox" ${saved[b.id] ? 'checked' : ''} onchange="toggleCheck('${b.id}')" />
               <span>${b.text}</span>
             </label>
           `).join("")}
-        </div>
-
-        <div class="section-title">💱 泰銖即時換算器</div>
-        <div class="tool-card">
-          <div class="flight-meta">參考匯率：1 THB ≈ <input id="rateInput" type="number" step="0.01" value="${thbRate}" style="width:64px;border:1px solid var(--border);border-radius:6px;padding:2px 6px;font-weight:700;" oninput="updateRate(this.value)" /> TWD</div>
-          <div class="calc-grid">
-            <div class="calc-box">
-              <label>泰銖 (THB ฿)</label>
-              <input id="thbInput" type="number" placeholder="例如 350" oninput="calcFromThb(this.value)" />
-            </div>
-            <div class="calc-box">
-              <label>台幣 (TWD NT$)</label>
-              <input id="twdInput" type="number" placeholder="自動換算" oninput="calcFromTwd(this.value)" />
-            </div>
-          </div>
         </div>
       `;
     }
@@ -1410,10 +1693,10 @@
       const app = document.getElementById("app");
       if (currentView === "overview") app.innerHTML = renderOverview();
       else if (currentView === "daily") app.innerHTML = renderDaily();
+      else if (currentView === "hotels") app.innerHTML = renderHotels();
       else app.innerHTML = renderTools();
     }
 
-    // 支援網址 Hash 路由（例如 #day-5 直接打開第 5 天）
     function handleHash() {
       const h = location.hash.replace("#", "");
       if (h.startsWith("day-")) {
@@ -1422,8 +1705,8 @@
           openDay(num - 1, true);
           return;
         }
-      } else if (h === "tools") {
-        switchView("tools", true);
+      } else if (h === "hotels" || h === "tools") {
+        switchView(h, true);
         return;
       }
       switchView("overview", true);
