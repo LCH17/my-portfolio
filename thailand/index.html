@@ -8,6 +8,8 @@
   <meta name="apple-mobile-web-app-title" content="Thailand 2027" />
   <meta name="theme-color" content="#F5F5F7" />
   <title>Thailand 2027｜清邁・曼谷行程</title>
+  <link rel="stylesheet" href="./leaflet.css" />
+  <script src="./leaflet.js"></script>
   <style>
     :root {
       --bg: #F5F5F7;
@@ -882,7 +884,33 @@
     .order-note>div{display:flow-root}
     .order-note .plate{width:clamp(50px,26%,78px);margin:0 0 0 8px}
     .bk-note + .order-note .plate{width:54px}
-    </style>
+  
+    /* Quiet, consistent trip priorities and offline controls. */
+    .priority-legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px;font-size:.73rem;color:var(--ink-secondary)}
+    .priority-tag{font-size:.67rem;line-height:1.35;font-weight:700;padding:3px 7px;border-radius:6px;display:inline-flex;align-items:center;white-space:nowrap}
+    .priority-time{color:#9F1239;background:#FFF1F2}
+    .priority-main{color:#0F766E;background:#E6F5F0}
+    .priority-flex{color:#52525B;background:#F0F0F3}
+    .tl-card.priority-card-time{border-left:3px solid #B85B70}
+    .tl-card.priority-card-main{border-left:3px solid #76A89D}
+    .priority-legend .priority-hint{flex-basis:100%;font-size:.72rem;line-height:1.45;margin-top:1px}
+    .offline-panel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface)}
+    .offline-panel h3{font-size:.87rem;margin:0 0 4px}.offline-panel p{font-size:.73rem;line-height:1.45;margin:0;color:var(--ink-secondary)}
+    .offline-panel button{flex-shrink:0;border:0;background:var(--ink);color:#fff;padding:9px 12px;border-radius:9px;font-size:.76rem;font-weight:600;cursor:pointer}
+    .offline-panel button:disabled{opacity:.5;cursor:default}.offline-status{font-size:.72rem!important;color:var(--cnx)!important;margin-top:5px!important}
+    .map-panel{margin:0 0 14px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);overflow:hidden}
+    .map-panel summary{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;font-weight:700;padding:12px 14px;cursor:pointer;list-style:none}
+    .map-panel summary::-webkit-details-marker{display:none}.map-panel summary:after{content:'展開 ＋';font-size:.71rem;color:var(--ink-secondary);font-weight:500}
+    .map-panel[open] summary:after{content:'收合 －'}.map-wrap{position:relative;width:100%;height:clamp(205px,35vh,330px);background:#ECF1ED}
+    .trip-map{height:100%;width:100%;z-index:0}.map-recenter{position:absolute;z-index:500;top:10px;right:10px;background:#fff;box-shadow:0 1px 4px #0003;border:1px solid #DADCE0;border-radius:6px;padding:8px 10px;font-size:.72rem;font-weight:600;cursor:pointer;color:#333}
+    .map-marker{border:none;background:none}.map-pin{height:28px;min-width:28px;padding:0 5px;border:2px solid white;border-radius:50%;color:white;font-size:12px;font-weight:750;line-height:24px;text-align:center;box-shadow:0 1px 5px #0005;background:#0F766E}
+    .map-pin.bkk{background:#3730A3}.map-pin.flex{background:#777}.map-popup{font-size:.82rem;line-height:1.5}.map-popup a{font-weight:600;color:#0F766E}
+    .map-list{border-top:1px solid var(--line-subtle)}.map-list summary{padding:9px 12px;font-size:.75rem}.map-context{font-size:.71rem;color:var(--ink-secondary);padding:8px 12px;line-height:1.5;margin:0}
+    .map-stops{padding:0 12px 10px;display:flex;flex-wrap:wrap;gap:6px}.map-stop{font-size:.72rem;padding:5px 8px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+    .map-stop small{color:var(--ink-secondary)}.map-stop:focus-visible,.map-recenter:focus-visible{outline:2px solid var(--cnx)}
+    .time-range{display:block}.tl-index{color:var(--ink-muted);font-size:.72rem;font-weight:700}
+
+  </style>
 </head>
 <body>
   <header class="app-header">
@@ -1691,6 +1719,7 @@ function saveDaily(box,id){
 
       return `
         <aside class="plan">${todayLink()}<strong>預約進度　${BOOKINGS.filter(b=>getSavedChecks()[b.id]).length} / ${BOOKINGS.length}</strong><p>店家及交通資料於 2026/12/30–31 核對常態營業時間與班次；跨年後臨時店休、最後收客及座位仍需確認。按摩可到每天底部選看。餐點插圖依推薦菜色繪製，部分參考同款料理，擺盤以店家為準。推薦點法綜合 Google 地圖食客留言、Wanderlog 收錄評論與餐廳資料，品項依現場供應。</p>${[3,5,8,9].map((i,k)=>`<button class="chip-btn" onclick="openDay(${i})">${DAYS[i].shortDate} ${['Chez Marco 訂位','Away／河東','鄭王廟／天空公園','帕亞泰宮／Siam'][k]}</button>`).join(' ')}</aside>
+        ${offlineCard()}
         <div class="sec-head">
           <div class="sec-title">航班資訊</div>
           <div class="sec-count">3 段航程</div>
@@ -2230,6 +2259,83 @@ function saveDaily(box,id){
       }).join('')+'</div></details>';
     }
 
+
+    const TIME_PRIORITY = /(?:台北桃園 T2 出發|返回台北|前往清邁機場|抵達廊曼機場|抵達素萬那普機場|Park Inn 早餐與行李檢查|退房|入住、洗衣|回 Away 洗衣|HIDELAND|搭藍旗船|昭披耶河觀光船|回飯店整理行李|晚餐：SANAE|晚餐：Chez Marco|Burapa｜)/;
+    const FLEX_PRIORITY = /(?:Mee Kwam Pang|fimue|羅摩利寺|Herb Basics|Mahoree|Monsoon Tea|MINTNIMAL|Akha Ama|OBG CHANG MOI|Siamaya|Roti Pa Dae|早餐後自由活動|Cult Caffeine|自由活動｜|Ari 午餐|Boyis|LOFT EYES|BKK 管制區)/;
+    function formatTime(v){return String(v).replace(/(\d{2}:\d{2})–(\d{2}:\d{2})/,'$1<span class="time-range">–$2</span>')}
+    function priority(it){return TIME_PRIORITY.test(it.title)||it.laundry?'time':FLEX_PRIORITY.test(it.title)?'flex':'main'}
+    const PRIORITY_LABEL={time:'時間優先',main:'優先保留',flex:'彈性'};
+    function priorityTag(p){return '<span class="priority-tag priority-'+p+'">'+PRIORITY_LABEL[p]+'</span>'}
+    function priorityLegend(){return '<div class="priority-legend">'+['time','main','flex'].map(priorityTag).join('')+'<span class="priority-hint">時間優先＝航班、船班、日落、換宿、洗衣或訂位等需留意的時段；優先保留重要地點，彈性行程可視體力省略。航班不可延誤，其他仍依現場調整。</span></div>'}
+
+
+    const MAP_APPROX=new Set(['Mee Kwam Pang Chiang Mai','Herb Basics Rachadamnoen Road Chiang Mai','Chang Moi Wicker Street Chiang Mai','Taiwan Taoyuan International Airport Terminal 2']);
+    const MAP_COORDS = {"Chiang Mai International Airport":[18.7668427,98.9648781],"The Nimman Hotel Chiang Mai":[18.7951715,98.9692716],"Huen Muan Jai Chiang Mai":[18.7998203,98.9754726],"Anchan Noodle Chiang Mai":[18.794229,98.9725519],"Baan Kang Wat Chiang Mai":[18.7767499,98.9482643],"Wat Lok Moli Chiang Mai":[18.7962064,98.982734],"Wat Chedi Luang Varavihara Chiang Mai":[18.7871427,98.986784],"Blue Noodle Shop 71 Ratchadamnoen Chiang Mai":[18.7875041,98.9901937],"Wat Phra Singh Woramahawihan Chiang Mai":[18.7882068,98.9813773],"Kiat O Cha Restaurant Chiang Mai":[18.789718,98.9864543],"Kalm Village Chiang Mai":[18.7835231,98.9864631],"Akha Ama Phrasingh 175/2 Chiang Mai":[18.7884299,98.9832154],"Chez Marco 15/7 Loi Kroh Road Chiang Mai":[18.7850149,98.9942144],"Away Chiang Mai Thapae Resort":[18.786428,98.9948899],"mr.pierre money exchange Chiang Mai":[18.7881564,98.997591],"Warorot Market Chiang Mai":[18.7902357,99.000535],"Cult Caffeine Chiang Mai":[18.7871884,99.0083358],"Auf der Au Garden German buffet Chiang Mai":[18.7785539,98.9923601],"Changthong Heritage Park Chiang Mai":[18.8641127,98.9925414],"Kiti Panit Chiang Mai":[18.7879728,99.0005014],"Don Mueang International Airport":[13.9122207,100.6035314],"Terminal 21 Asok Bangkok":[13.7378687,100.5604106],"GAPOW TAPAE Sukhumvit 23 Bangkok":[13.7388316,100.562907],"MRT Itsaraphap Bangkok":[13.7383645,100.4857002],"Wat Arun Bangkok":[13.7438976,100.4885137],"ICONSIAM Bangkok":[13.7268227,100.510294],"Ratchawong Pier Bangkok":[13.7385062,100.5046803],"Mega Plaza Saphan Lek Bangkok":[13.7454183,100.5023764],"MRT Sam Yot Bangkok":[13.7470886,100.501895],"Phaya Thai Palace Bangkok":[13.7688209,100.5329132],"Siam Paragon Bangkok":[13.7467785,100.534954],"Suvarnabhumi Airport Bangkok":[13.6818767,100.7485803],"Huen Phen 112 Ratchamanka Road Phra Sing Chiang Mai":[18.7858382,98.9851584],"Wat Arun Pier Bangkok":[13.7449657,100.4892081],"Mee Kwam Pang Chiang Mai":[18.793909,98.970875],"ROAST8RY Flagship Store Chiang Mai":[18.79492,98.968576],"Khao Soi Mae Sai Chiang Mai":[18.7998196,98.9752185],"fimue Chiang Mai":[18.7969678,98.9707519],"SANAE Sanae Thai Cuisine 68 Soi Baan Khang Wat Chiang Mai":[18.7768678,98.9460387],"BED Phrasingh Adults Only Chiang Mai":[18.7873444,98.9813528],"Herb Basics Rachadamnoen Road Chiang Mai":[18.788254,98.988056],"Mahoree City of Music 208/1 Prapokklao Chiang Mai":[18.789,98.9879],"Monsoon Tea Chiang Mai Gate":[18.7823844,98.9888961],"MINTNIMAL Chiang Mai":[18.78302,98.98865],"Kaprao Nueanuea Chang Moi Chiang Mai":[18.789964,98.997084],"OBG CHANG MOI Chiang Mai":[18.790126,98.9953716],"Monday__attack Chiang Mai":[18.7903,98.9953],"Chang Moi Wicker Street Chiang Mai":[18.79035,98.99478],"Siamaya Tha Pae Flagship Store Chiang Mai":[18.78822,99],"HIDELAND.cnx Chiang Mai":[18.7893039,98.996456],"Roti Pa Dae Tha Phae Chiang Mai":[18.788065,98.9958975],"Neng Roasted Pork Chiang Mai":[18.7998228,99.0048013],"Anusarn Sanpakoi Chiang Mai":[18.7868,99.0072],"Coconut Market Chiang Mai":[18.817771,99.010107],"Park Inn by Radisson Bangkok Sukhumvit 13":[13.7427902,100.5579662],"MRT Sukhumvit Bangkok":[13.738524,100.561446],"ICONSIAM Pier Bangkok":[13.7266,100.5099],"Sri Trat @ Burapa Railway Sukhumvit 11 Bangkok":[13.744743,100.556925],"GUMP’s Ari Community Space Bangkok":[13.7830899,100.5432399],"HIDE.Selected Bangkok":[13.779691,100.5384226],"HIDE.apato Bangkok":[13.783494,100.5422178],"Numthong Art Space Bangkok":[13.7841885,100.5423984],"Cafe Narasingh Phaya Thai Palace Bangkok":[13.76838,100.53276],"Thewarat Saparom Throne Hall Bangkok":[13.768083,100.533],"Boyis Flagship Store Galile Oasis Bangkok":[13.7513448,100.5265925],"LOFT EYES Siam Flagship Bangkok":[13.7457673,100.5322657],"CentralWorld Bangkok":[13.74658,100.53904],"Taiwan Taoyuan International Airport Terminal 2":[25.0794,121.2341],"Watsons Maya Shopping Center Chiang Mai":[18.8024324,98.967298],"Copenn Chiangmai Nimman 17 Chiang Mai":[18.79492,98.968576],"Park Inn by Radisson Bangkok Sukhumvit 13 Bangkok":[13.7427902,100.5579662],"Tiewsri Boat Noodle Asok Branch Bangkok":[13.7329986,100.5605284],"FRIEND FRIEND Emporium Bangkok":[13.730199,100.5688922],"Have a Zeed Terminal 21 Asoke Bangkok":[13.7378687,100.5604106],"SOOKSIAM ICONSIAM Bangkok":[13.7268227,100.510294],"ICONCRAFT ICONSIAM Bangkok":[13.7268227,100.510294],"Here Hai Siam Paragon Branch Bangkok":[13.7467785,100.534954],"Kampang ISAN Artisan Siam Paragon Bangkok":[13.7467785,100.534954]};
+    let tripMap=null, mapExpanded=true, mapSeg=null, mapDay=null;
+    const escapeMap=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+    function mapArea(q,coord,d){
+      if(q.includes('Taoyuan'))return '台北';
+      if(q.includes('Chiang Mai')||q.includes('BED Phrasingh')||q.includes('Away Chiang Mai'))return '清邁';
+      if(coord&&coord[0]>17&&coord[0]<20)return '清邁';
+      if(coord&&coord[0]>12&&coord[0]<15)return '曼谷';
+      return d.isBkk?'曼谷':'清邁';
+    }
+    function mapPoints(d){
+      const points=[];
+      const hotel=HOTELS[d.hotelKey];
+      if(d.day!==1&&d.day!==8&&hotel?.mapQuery&&!d.items[0].maps?.some(m=>m.q===hotel.mapQuery)){
+        const q=hotel.mapQuery,coord=MAP_COORDS[q];points.push({id:'H',label:hotel.name,q,coord,area:mapArea(q,coord,d),priority:'time'});
+      }
+      d.items.forEach((it,i)=>(it.maps||[]).forEach((m,j)=>{
+        // Alternative locations remain on their own markers, not connected to an invented route.
+        const coord=MAP_COORDS[m.q],p=priority(it),id=String(i+1)+(it.maps.length>1?String.fromCharCode(97+j):'');
+        points.push({id,label:m.label+(MAP_APPROX.has(m.q)?'（附近）':''),q:m.q,coord,area:mapArea(m.q,coord,d),priority:p});
+      }));
+      return points;
+    }
+    function dailyMap(d){
+      const all=mapPoints(d),areas=[...new Set(all.map(p=>p.area))];
+      const area=areas.includes(mapSeg)&&mapDay===d.day?mapSeg:(d.isBkk&&areas.includes('曼谷')?'曼谷':areas[0]);
+      const pts=all.filter(p=>p.area===area),mapped=pts.filter(p=>p.coord).length;
+      return '<details class="map-panel" '+(mapExpanded?'open':'')+' ontoggle="toggleDailyMap(this)"><summary>今日地圖 · '+escapeMap(area)+' '+mapped+' 個地點</summary><div class="map-wrap"><div class="trip-map" id="trip-map" aria-label="當日地點分布圖"></div><button class="map-recenter" onclick="fitTripMap()">全覽</button></div>'+(areas.length>1?'<div class="map-stops" style="padding-top:8px">'+areas.map(a=>'<button class="map-stop" aria-pressed="'+(a===area)+'" onclick="chooseMapArea(&quot;'+escapeMap(a)+'&quot;)">'+escapeMap(a)+'</button>').join('')+'</div>':'')+'<p class="map-context">點編號看地點並開 Google Maps。編號對應下方時間軸；同時段 a／b／c 為同組或備選，同棟建築合併標記。僅顯示位置分布，不是導航路線。底圖需網路，離線仍保留標記及行程。標示「附近」者為街區位置，確切店面請用 Google Maps。座標來源：OpenStreetMap 與公開店家資料。'+(mapped<pts.length?' '+(pts.length-mapped)+' 處尚未核實座標，可從名單直接開 Google Maps。':'')+'</p><details class="map-list"><summary>地點列表</summary><div class="map-stops">'+pts.map(p=>p.coord?'<button class="map-stop" type="button" onclick="focusMapPoint(&quot;'+p.id+'&quot;)"><b>'+p.id+'</b> '+escapeMap(p.label)+'</button>':'<a class="map-stop" href="'+gmap(p.q)+'" target="_blank" rel="noopener"><b>'+p.id+'</b> '+escapeMap(p.label)+' <small>↗</small></a>').join('')+'</div></details></details>';
+    }
+    function chooseMapArea(area){mapSeg=area;mapDay=DAYS[currentDayIdx].day;render()}
+    function toggleDailyMap(el){
+      if(!el.isConnected)return;
+      mapExpanded=el.open;
+      if(el.open)requestAnimationFrame(startTripMap);
+    }
+    let tripMarkers=new Map(),tripBounds=null;
+    function fitTripMap(){if(tripMap&&tripBounds){if(tripBounds.getNorthEast().equals(tripBounds.getSouthWest()))tripMap.setView(tripBounds.getCenter(),15);else tripMap.fitBounds(tripBounds.pad(.10),{padding:[24,24],maxZoom:17})}}
+    function focusMapPoint(id){
+      const m=tripMarkers.get(id);
+      if(m&&tripMap){tripMap.setView(m.getLatLng(),Math.max(tripMap.getZoom(),17),{animate:true});m.openPopup()}
+    }
+    function startTripMap(){
+      if(typeof L==='undefined')return;
+      const el=document.getElementById('trip-map');
+      if(!el||!el.closest('.map-panel')?.open)return;
+      if(tripMap){tripMap.invalidateSize();return}
+      const d=DAYS[currentDayIdx],all=mapPoints(d),areas=[...new Set(all.map(p=>p.area))];
+      const area=areas.includes(mapSeg)&&mapDay===d.day?mapSeg:(d.isBkk&&areas.includes('曼谷')?'曼谷':areas[0]);
+      const points=all.filter(p=>p.area===area&&Array.isArray(p.coord));
+      tripMarkers=new Map();
+      tripMap=L.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true,tap:false});
+      if(navigator.onLine!==false)L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(tripMap);
+      else tripMap.attributionControl.addAttribution('離線｜未下載底圖');
+      let groups=[];
+      points.forEach(p=>{let g=groups.find(g=>Math.abs(g.coord[0]-p.coord[0])<.00001&&Math.abs(g.coord[1]-p.coord[1])<.00001);if(!g){g={coord:p.coord,points:[]};groups.push(g)}g.points.push(p)});
+      groups.forEach(g=>{
+        const ids=g.points.map(p=>p.id),label=ids.length===1?ids[0]:ids.slice(0,2).join('·')+(ids.length>2?'…':'');
+        const icon=L.divIcon({className:'map-marker',html:'<div class="map-pin '+(area==='曼谷'?'bkk ':'')+(g.points.every(p=>p.priority==='flex')?'flex':'')+'">'+escapeMap(label)+'</div>',iconSize:[Math.max(28,14+label.length*7),28],iconAnchor:[Math.max(28,14+label.length*7)/2,14]});
+        const m=L.marker(g.coord,{icon,alt:g.points.map(p=>p.label).join('、'),title:g.points.map(p=>p.label).join('、')}).addTo(tripMap);
+        m.bindPopup('<div class="map-popup">'+g.points.map(p=>'<div><b>'+escapeMap(p.id)+' '+escapeMap(p.label)+'</b><br><a href="'+gmap(p.q)+'" target="_blank" rel="noopener">開啟 Google Maps ↗</a></div>').join('<hr>')+'</div>');
+        g.points.forEach(p=>tripMarkers.set(p.id,m));
+      });
+      tripBounds=points.length?L.latLngBounds(points.map(p=>p.coord)):null;
+      if(tripBounds)fitTripMap();else tripMap.setView(area==='曼谷'?[13.75,100.53]:[18.79,98.99],13);
+    }
+
     const HOTEL_DEPARTURES = ["18:05（抵達後出門吃飯）","09:20","10:30（退房）","09:20","09:30（退房）","09:15（可留飯店至約 11:00）","09:30","08:45（去機場）","09:20","09:20","10:00（去機場；需海關查驗則 09:30）"];
     function renderDaily() {
       const d = DAYS[currentDayIdx];
@@ -2248,6 +2354,7 @@ function saveDaily(box,id){
           </div>
         </div>
 
+        ${dailyMap(d)}
         <section class="day-header-card">
           <div class="dh-meta">
             <span class="day-pill ${d.isBkk ? 'bkk' : 'cnx'} tabular">DAY ${d.day}・${d.city}</span>
@@ -2271,19 +2378,22 @@ function saveDaily(box,id){
           <div class="sec-count">下方為建議離開時間</div>
         </div>
 
+        ${priorityLegend()}
         <div class="timeline">
           ${d.items.map((it, i) => {
             const isLast = i === d.items.length - 1;
+            const p=priority(it);
             return `
               <div class="tl-row ${isLast ? 'last' : ''}">
                 <div class="tl-rail">
-                  <div class="tl-time tabular" style="text-align:center;line-height:1.25">${it.time}${it.leave ? `<span class="depart"><small>離開</small>${it.leave}</span>` : ""}</div>
+                  <div class="tl-time tabular" style="text-align:center;line-height:1.25">${formatTime(it.time)}${it.leave ? `<span class="depart"><small>離開</small>${formatTime(it.leave)}</span>` : ""}</div>
                   <div class="tl-dot ${it.kind || ''}"></div>
                   <div class="tl-stem"></div>
                 </div>
-                <div class="tl-card">${spotSketch(d.day,i)}
+                <div class="tl-card priority-card-${p}">${spotSketch(d.day,i)}
                   <div class="tl-card-head">
-                    <div class="tl-title">${it.title}</div>
+                    <div class="tl-title">${it.maps?.length?'<span class="tl-index">'+(i+1)+'</span> ':''}${it.title}</div>
+                    ${priorityTag(p)}
                   </div>
                   ${it.tags && it.tags.length ? `
                     <div class="badge-row">
@@ -2409,6 +2519,7 @@ function saveDaily(box,id){
       const pct = Math.round((doneCount / BOOKINGS.length) * 100);
 
       return `
+        ${offlineCard()}
         <section id="hotel-list">${renderHotels()}</section>
         <div class="sec-head">
           <div class="sec-title">行前餐廳預訂與確認</div>
@@ -2426,12 +2537,81 @@ function saveDaily(box,id){
       `;
     }
 
+
+    let offlineState={state:'checking'}, offlineWorkerPromise, offlineBusy=false;
+    function offlineCard(){return '<section class="offline-panel"><div><h3>離線行程</h3><p>一次保存 11 天行程與本站插圖。Google Maps、開放街圖底圖與外部實照需網路。</p><p class="offline-status" aria-live="polite"></p></div><button type="button" onclick="downloadOffline()">下載離線版</button></section>'}
+    function showOffline(){
+      if(typeof navigator==='undefined')return;
+      const st=offlineState;
+      const date=st.savedAt?new Date(st.savedAt).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+      let msg={checking:'正在確認離線資料…',empty:'尚未下載',ready:'已保存 '+date+'｜網站有更新時可重新下載',progress:'下載中 '+st.done+' / '+st.total,error:(st.message||'下載失敗，請再試')+'（若曾下載，舊版仍保留）',unsupported:'此瀏覽器不支援離線保存'}[st.state]||'';
+      if(navigator.onLine===false)msg='離線中｜'+(st.state==='ready'?'已有離線版本':msg);
+      document.querySelectorAll('.offline-panel').forEach(el=>{
+        const text=el.querySelector('.offline-status'),btn=el.querySelector('button');
+        text.textContent=msg;
+        btn.textContent=offlineBusy?'下載中…':st.state==='ready'?'重新下載':'下載離線版';
+        btn.disabled=offlineBusy||st.state==='unsupported'||st.state==='checking'||navigator.onLine===false;
+      });
+    }
+    async function offlineWorker(){
+      if(offlineWorkerPromise)return offlineWorkerPromise;
+      offlineWorkerPromise=(async()=>{
+        if(!('serviceWorker' in navigator)||!('caches' in window))throw Error('此瀏覽器不支援離線保存');
+        let reg=await navigator.serviceWorker.getRegistration('./');
+        if(!reg||!reg.active||!reg.active.scriptURL.endsWith('/thailand/offline-sw.js'))
+          reg=await navigator.serviceWorker.register('./offline-sw.js',{scope:'./'});
+        if(reg.active)return reg.active;
+        const ready=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('離線功能初始化逾時')),15000))]);
+        return ready.active;
+      })();
+      try{return await offlineWorkerPromise}catch(err){offlineWorkerPromise=null;throw err}
+    }
+    function offlineStatus(){
+      if(typeof navigator==='undefined')return;
+      offlineWorker().then(worker=>{
+        const chan=new MessageChannel();chan.port1.onmessage=e=>{chan.port1.close();if(!offlineBusy){offlineState=e.data;showOffline()}};
+        worker.postMessage({type:'THAILAND_STATUS'},[chan.port2]);
+      }).catch(err=>{offlineState={state:'unsupported',message:err.message};showOffline()});
+    }
+    function offlineAssets(){
+      const old=currentDayIdx,title=document.getElementById('headerTitle').textContent;
+      let rendered='';
+      try{for(let i=0;i<DAYS.length;i++){currentDayIdx=i;rendered+=renderDaily()}}finally{currentDayIdx=old;document.getElementById('headerTitle').textContent=title}
+      const sources=[...rendered.matchAll(/url\(['"]?([^'")]+)['"]?\)/g),...rendered.matchAll(/<img[^>]*?src=["']([^"']+)/g)].map(m=>m[1]);
+      sources.push('./leaflet.js','./leaflet.css');
+      const base=new URL('./',location.href);
+      return [...new Set(sources.map(x=>new URL(x,base)).filter(u=>u.origin===base.origin&&u.pathname.startsWith(base.pathname)&&!u.search&&!u.hash).map(u=>u.href))];
+    }
+    async function downloadOffline(){
+      if(offlineBusy||navigator.onLine===false)return;
+      offlineBusy=true;offlineState={state:'progress',done:0,total:0};showOffline();
+      try{
+        const worker=await offlineWorker(),assets=offlineAssets();
+        const copy=document.documentElement.cloneNode(true);
+        copy.querySelector('#app').innerHTML='';
+        copy.querySelector('#headerTitle').textContent='Thailand 2027';
+        const html='<!DOCTYPE html>\n'+copy.outerHTML;
+        const chan=new MessageChannel();let timer;
+        const fail=()=>{clearTimeout(timer);chan.port1.close();offlineBusy=false;offlineState={state:'error',message:'下載逾時，請重新下載'};showOffline()};
+        timer=setTimeout(fail,180000);
+        chan.port1.onmessage=e=>{
+          offlineState=e.data;
+          if(e.data.state==='ready'||e.data.state==='error'){clearTimeout(timer);chan.port1.close();offlineBusy=false}
+          showOffline();
+        };
+        worker.postMessage({type:'THAILAND_DOWNLOAD',html,assets},[chan.port2]);
+      }catch(err){offlineBusy=false;offlineState={state:'error',message:err.message};showOffline()}
+    }
+
     function render() {
+      if(tripMap){tripMap.remove();tripMap=null;}
       const app = document.getElementById("app");
       if (currentView === "overview") app.innerHTML = renderOverview();
       else if (currentView === "daily") app.innerHTML = renderDaily();
 
       else app.innerHTML = renderTools();
+      showOffline();
+      if(typeof requestAnimationFrame!=='undefined'&&currentView==='daily'&&mapExpanded)requestAnimationFrame(startTripMap);
     }
 
     function handleHash() {
@@ -2454,6 +2634,7 @@ function saveDaily(box,id){
 
     window.addEventListener("hashchange", handleHash);
     handleHash();
+    if(typeof navigator!=='undefined'){offlineStatus();window.addEventListener('online',showOffline);window.addEventListener('offline',showOffline)}
   </script>
 </body>
 </html>
