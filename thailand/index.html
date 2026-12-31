@@ -1086,7 +1086,7 @@
       [{"id":"cnx2027-sense","name":"Sense Garden Massage & Spa","note":"古城北側 Sri Poom Rd，公開常態 11:00–22:00。今晚優先聽團。若取消聽團才考慮按摩，先問雙人空位。","q":"Sense Garden Massage & Spa Chiang Mai","source":"https://www.sensemassagespa.com/sense-garden-massage-spa"}],
       [{"id":"cnx2027-buri","name":"BURI DHARA SPA","note":"古城正式 SPA 門市，常態至 22:00。Chez Marco 晚餐後再決定，兩人時段需確認；與下列 Chinola 擇一。","q":"BURI DHARA SPA Chiang Mai","source":"https://buridhara.com/contact-us/"},{"id":"spa-chinola","name":"Chinola Massage","note":"古城室內按摩備選，公開常態至 22:00；先查當天最後收客，和 BURI DHARA 二選一即可。","q":"Chinola Massage Chiang Mai"}],
       [{"id":"spa-ziri","name":"Ziri Massage and Spa","note":"塔佩門附近的正式門市，公開常態 10:00–22:00；若香蕉煎餅吃完較晚，20:30 左右僅考慮 60 分鐘，先確認。與 Antique 二選一。","q":"Ziri Massage and Spa Chiang Mai"},{"id":"spa-antique","name":"Antique Massage Chiangmai","note":"塔佩門一帶按摩備選，公開常態 10:00–22:00；若選 90 分鐘需提早開始，確認當天最後收客。","q":"Antique Massage Chiangmai Chiang Mai","source":"https://www.antiquemassage.com/?lang=EN"}],
-      [{"id":"cnx2027-away-spa","name":"Away 飯店內 Nirand Naam Spa & Yoga","note":"飯店 SPA 官方 11:00–20:00。想做 60 分鐘雙人療程可先詢問 18:45 或 19:00 最後場次；訂到再調整德國晚餐離店時間。不必為了按摩提前結束晚餐。","q":"Nirand Naam Spa Away Chiang Mai Thapae Resort","source":"https://www.awaychiangmai.com/wellness"}],
+      [{"id":"cnx2027-away-spa","mapUrl":"https://www.google.com/maps/place/Away+Chiang+Mai+Thapae+Resort+-+A+Vegan+Retreat/@18.7862753,98.9950272,17z/data=!4m9!3m8!1s0x30da3aa15e17b819:0x37c941ba52390ba!5m2!4m1!1i2!8m2!3d18.7862753!4d98.9950272!16s%2Fg%2F11f24xr_ym","name":"Away 飯店內 Nirand Naam Spa & Yoga","note":"飯店 SPA 官方 11:00–20:00。想做 60 分鐘雙人療程可先詢問 18:45 或 19:00 最後場次；訂到再調整德國晚餐離店時間。不必為了按摩提前結束晚餐。","q":"Nirand Naam Spa Away Chiang Mai Thapae Resort","source":"https://www.awaychiangmai.com/wellness"}],
       [{"id":"cnx2027-home","name":"The Home Massage and Spa – Ragang","note":"官方 10:00–22:00；晚餐後可約 60 分鐘或視情況 90 分鐘，先確認兩人時段及接送服務。隔天要搭飛機，太累可省略。","q":"The Home Massage and Spa At Ragang Chiang Mai","source":"https://thehomemassageandspa.com/location"}],
       [{"id":"spa-makkha-21","name":"Makkha Health & Spa Bangkok（Sukhumvit 21）","note":"Hilton Bangkok Grande Asoke 七樓的室內 SPA（非客房按摩），官方預約頁 10:00–00:00；在 Asok 附近吃完晚餐即可順路進去，先確認雙人及最後收客。","q":"Makkha Health & Spa Bangkok Sukhumvit 21","source":"https://book.makkhahealthandspa.com/"}],
       [{"id":"spa-health-land-asoke","name":"Health Land Spa & Massage – Asoke","note":"Asok 商圈大型室內按摩店，官網每日 09:00–23:00，官方預約頁最後接單 21:00（各療程不同）。Burapa 晚餐後有時間才去，約 20:00 左右較從容，雙人療程建議先訂。","q":"Health Land Spa Asoke Bangkok","source":"https://www.healthlandspa.com/en/location/bangkok/asoke"}],
@@ -1836,7 +1836,7 @@ function saveDaily(box,id){
               ${s.source ? `<a class="chip-btn" href="${s.source}" target="_blank" rel="noopener">店家資訊 ↗</a>` : ""}
               <label class="massage-check"><input type="checkbox" ${saved[s.id] ? "checked" : ""} onchange="saveOptionalSpa(this,'${s.id}')"> 已確認／預約（選配）</label>
             </div>
-            <a class="bk-map-icon" href="${gmap(s.q)}" target="_blank" rel="noopener" aria-label="${s.name} Google Maps">${IC.pin}</a>
+            <a class="bk-map-icon" href="${s.mapUrl || gmap(s.q)}" target="_blank" rel="noopener" aria-label="${s.name} Google Maps">${IC.pin}</a>
           </div>`).join("")}
         </section>`;
     }
