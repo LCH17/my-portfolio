@@ -651,6 +651,9 @@
     }
 
     /* Hotel Cards (Hotels View) */
+    .hotel-list { margin: 20px 0; scroll-margin-top: 100px; }
+    .hotel-list summary { cursor: pointer; padding: 16px; border: 1px solid var(--line); border-radius: 14px; font-weight: 700; }
+    .hotel-list summary small { font-weight: 500; color: var(--ink-muted); margin-left: 8px; }
     .hotel-card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -690,38 +693,6 @@
       box-shadow: var(--shadow-card);
       margin-bottom: 14px;
     }
-    .thai-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .thai-tile {
-      border: 1px solid var(--line);
-      background: #FAFAFC;
-      border-radius: var(--radius-md);
-      padding: 12px 10px;
-      text-align: left;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    .thai-tile:hover { background: var(--surface-subtle); }
-    .tt-zh {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-    .tt-th {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--cnx);
-      line-height: 1.3;
-    }
-    .tt-rom {
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      margin-top: 3px;
-    }
 
     /* Checklist */
     .progress-bar {
@@ -758,54 +729,6 @@
       color: var(--ink-muted);
     }
 
-    /* Converter */
-    .rate-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--ink-secondary);
-      margin-bottom: 10px;
-    }
-    .rate-input {
-      width: 68px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      padding: 4px 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-align: right;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    .conv-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .conv-field label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-    .conv-field input {
-      width: 100%;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .conv-field input:focus {
-      outline: none;
-      border-color: var(--ink);
-      background: var(--surface);
-    }
-
     /* Fixed Bottom Native-style Tab Bar */
     .bottom-nav {
       position: fixed;
@@ -824,7 +747,7 @@
       margin: 0 auto;
       height: var(--tab-h);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
     }
     .tab-btn {
       border: none;
@@ -955,10 +878,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span>每日行程</span>
       </button>
-      <button class="tab-btn" data-view="hotels" onclick="switchView('hotels')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h.01"/><path d="M9 13h.01"/><path d="M9 17h.01"/></svg>
-        <span>住宿</span>
-      </button>
+
       <button class="tab-btn" data-view="tools" onclick="switchView('tools')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         <span>工具</span>
@@ -1063,12 +983,6 @@
         mapQuery: "Park Inn by Radisson Bangkok Sukhumvit 13"
       }
     };
-
-    const THAI_CARDS = [
-      { zh: "微辣就好", th: "เผ็ดน้อย", rom: "Phet noi" },
-      { zh: "完全不要辣", th: "ไม่เผ็ดเลย", rom: "Mai phet loei" },
-      { zh: "去冰 / 不加冰", th: "ไม่ใส่น้ำแข็ง", rom: "Mai sai nam khaeng" }
-    ];
 
     const BOOKINGS = [
       {"id":"cnx2027-r4","text":"1/4 (一) Huen Muan Jai 晚餐（選配訂位）"},
@@ -1485,7 +1399,6 @@
     let currentView = "overview";
     let currentDayIdx = 0;
     let cityFilter = "all";
-    let thbRate = 0.95;
 
     const STORAGE_KEY = "thailand_2027_bookings_v2";
     function getSavedChecks() {
@@ -1553,11 +1466,6 @@
       const h = HOTELS[key];
       showModal(`請載我們到這間飯店・${h.name}`, h.thaiName, h.address);
     }
-    function showThaiCard(idx) {
-      const c = THAI_CARDS[idx];
-      showModal(c.zh, c.th, c.rom);
-    }
-
     // View 1: Overview
     const tips=[
 "落地先吃飯、晚餐後買日用品；MAYA Watsons 至 22:00，Mee Kwam Pang 至約 23:00。晚間不趕行程，按摩只作下方備選。",
@@ -1815,6 +1723,10 @@ function saveDaily(box,id){
             `;
           }).join("")}
         </div>
+        <details class="hotel-list" id="hotel-list">
+          <summary>住宿速查<small>4 間飯店・泰文司機卡</small></summary>
+          ${renderHotels()}
+        </details>
       `;
     }
 
@@ -2075,7 +1987,7 @@ function saveDaily(box,id){
 
     // View 3: Hotels Quick Access
     function renderHotels() {
-      document.getElementById("headerTitle").textContent = "住宿速查";
+
       return `
         <div class="sec-head">
           <div class="sec-title">4 間飯店與司機卡</div>
@@ -2109,43 +2021,6 @@ function saveDaily(box,id){
 
       return `
         <div class="sec-head">
-          <div class="sec-title">泰文點餐卡</div>
-          <div class="sec-count">點擊全螢幕出示</div>
-        </div>
-        <div class="panel">
-          <div class="thai-grid">
-            ${THAI_CARDS.map((c, idx) => `
-              <button class="thai-tile" onclick="showThaiCard(${idx})">
-                <div class="tt-zh">${c.zh}</div>
-                <div class="tt-th">${c.th}</div>
-                <div class="tt-rom">${c.rom}</div>
-              </button>
-            `).join("")}
-          </div>
-        </div>
-
-        <div class="sec-head">
-          <div class="sec-title">泰銖快速換算</div>
-          <div class="sec-count">僅供現場參考</div>
-        </div>
-        <div class="panel">
-          <div class="rate-row">
-            <span>參考匯率（1 THB 折合 TWD）</span>
-            <input class="rate-input tabular" id="rateInput" type="number" step="0.01" value="${thbRate}" oninput="updateRate(this.value)" />
-          </div>
-          <div class="conv-grid">
-            <div class="conv-field">
-              <label>泰銖 THB</label>
-              <input class="tabular" id="thbInput" type="number" inputmode="decimal" placeholder="350" oninput="calcFromThb(this.value)" />
-            </div>
-            <div class="conv-field">
-              <label>台幣 TWD</label>
-              <input class="tabular" id="twdInput" type="number" inputmode="decimal" placeholder="0" oninput="calcFromTwd(this.value)" />
-            </div>
-          </div>
-        </div>
-
-        <div class="sec-head">
           <div class="sec-title">行前餐廳預訂與確認</div>
           <div class="sec-count tabular">${doneCount} / ${BOOKINGS.length}</div>
         </div>
@@ -2161,28 +2036,11 @@ function saveDaily(box,id){
       `;
     }
 
-    function updateRate(val) {
-      const n = parseFloat(val);
-      if (!isNaN(n) && n > 0) {
-        thbRate = n;
-        const thb = document.getElementById("thbInput").value;
-        if (thb) calcFromThb(thb);
-      }
-    }
-    function calcFromThb(val) {
-      const n = parseFloat(val);
-      document.getElementById("twdInput").value = isNaN(n) ? "" : Math.round(n * thbRate);
-    }
-    function calcFromTwd(val) {
-      const n = parseFloat(val);
-      document.getElementById("thbInput").value = isNaN(n) ? "" : Math.round(n / thbRate);
-    }
-
     function render() {
       const app = document.getElementById("app");
       if (currentView === "overview") app.innerHTML = renderOverview();
       else if (currentView === "daily") app.innerHTML = renderDaily();
-      else if (currentView === "hotels") app.innerHTML = renderHotels();
+
       else app.innerHTML = renderTools();
     }
 
@@ -2194,7 +2052,13 @@ function saveDaily(box,id){
           openDay(num - 1, true);
           return;
         }
-      } else if (h === "hotels" || h === "tools") {
+      } else if (h === "hotels") {
+        switchView("overview", true);
+        const list = document.getElementById("hotel-list");
+        list.open = true;
+        list.scrollIntoView();
+        return;
+      } else if (h === "tools") {
         switchView(h, true);
         return;
       }
