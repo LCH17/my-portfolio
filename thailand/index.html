@@ -668,6 +668,7 @@
     .early-option { padding:10px 0; border-top:1px solid var(--line); overflow:auto; line-height:1.55; }
     .early-option .spot-sketch,.early-photo { float:right!important; width:74px!important; height:74px!important; margin:2px 0 6px 8px!important; border-radius:8px; }
     .early-photo { object-fit:cover; }
+    .main-venue-photo { object-fit:cover; border-radius:9px; mix-blend-mode:normal!important; }
     .early-badge { display:inline-block; border-radius:5px; background:#e2ebdf; color:#385a3e; font-size:.7rem; font-weight:650; padding:2px 6px; margin-bottom:4px; }
     .early-title { font-weight:650; font-size:.86rem; }
     .early-move { color:var(--ink-muted); font-size:.76rem; margin:4px 0; }
@@ -1177,12 +1178,15 @@
         date: "1/8 (五)",
         city: "清邁",
         isBkk: false,
-        theme: "換宿塔佩門・昌茂咖啡、屋頂夕陽與晚餐",
+        theme: "換宿塔佩門・換匯與瓦洛洛市場、昌茂與屋頂夕陽",
         hotelKey: "away",
-        summary: ["換宿 Away、Kaprao 打拋飯、泰奶","昌茂路咖啡、藤編街、15:00 洗衣、Siamaya、屋頂夕陽","HIDELAND 串燒、香蕉煎餅"],
+        summary: ["換宿 Away、巫宗雄換匯、瓦洛洛市場、Lung Khajohn（選配）","Kaprao 打拋飯、泰奶、昌茂咖啡與藤編街、15:00 洗衣","Siamaya 巧克力、HIDELAND 屋頂串燒、香蕉煎餅"],
         items: [
-          {"time":"11:00","title":"BED 退房 → Away 寄存行李","desc":"先把行李寄放到第三間飯店，輕裝出門。","kind":"hotel","maps":[{"label":"Away Chiang Mai Thapae Resort","q":"Away Chiang Mai Thapae Resort"}],"transit":"Away → 昌茂打拋飯｜步行約 7–11 分（600 公尺）","walkBefore":"BED → Away｜Grab／Bolt 約 10–15 分","leave":"11:45"},
-          {"time":"12:00","title":"Kaprao Nueanuea 打拋飯","desc":"昌茂店；店家公布每日 11:00–20:00（19:30 最後點餐）。","kind":"food","maps":[{"label":"Kaprao Nueanuea 打拋飯","q":"Kaprao Nueanuea Chang Moi Chiang Mai"}],"source":"https://n.openlink.co/kapraonueanuea","transit":"打拋飯 → Kad Luang 奶茶車｜步行約 5–7 分（400 公尺）（攤車位置可能微調）","stay":"35–45","leave":"12:45"},
+          {"time":"09:30","title":"BED 退房 → Away 寄存行李","desc":"早餐後提早退房，叫車到 Away 寄放行李（正式入住仍是下午）。護照與換匯現金帶在身上，不要留在行李裡。","kind":"hotel","maps":[{"label":"Away Chiang Mai Thapae Resort","q":"Away Chiang Mai Thapae Resort"}],"transit":"Away → 巫宗雄換匯｜步行約 6–8 分（500 公尺）","walkBefore":"BED → Away｜Grab／Bolt 約 10–15 分","leave":"10:00"},
+          {"time":"10:10","title":"mr.pierre 巫宗雄換匯","kind":"shop","desc":"塔佩路 119/2 號，週一至六常態 09:00–18:00，週日休。先取號碼牌，比較當日台幣現鈔買入價，帶護照。若排隊太久可縮短逛市場或跳過小吃。","maps":[{"label":"mr.pierre Money Exchange","q":"mr.pierre money exchange Chiang Mai"}],"source":"https://jietravelblog.com/mr-pierre-exchange-chiangmai/","photo":"https://www.cmhy.city/uploads/photos/88-Bank/91-Money-Exchange/11751-Mr-Piere-money-Exchange/place11751_IMG_20190403_1527576.jpg","photoSource":"https://www.cmhy.city/place/11751-Mrpierre-money-exchange","transit":"巫宗雄 → 瓦洛洛市場｜步行約 6–9 分（510 公尺）","stay":"15–25","leave":"10:35"},
+          {"time":"10:45","title":"瓦洛洛市場 Warorot Market","kind":"spot","desc":"Kad Luang 清邁在地市場。先逛果乾、香料、泰北零食、乾貨與服飾，趁白天店家較齊全；市場常態 06:00–18:00，各攤不同。想多逛就省略下一站小吃，不必趕。","maps":[{"label":"瓦洛洛市場 Warorot Market","q":"Warorot Market Chiang Mai"}],"source":"https://www.timeout.com/chiang-mai/attractions/warorot-market","artQ":"Warorot Market Chiang Mai","transit":"市場 → Lung Khajohn｜經 Chansom 人行橋步行約 5–8 分（410 公尺）；若略過小吃，市場 → Kaprao 直接步行約 5–8 分（410 公尺）","stay":"30–40","leave":"11:25"},
+          {"time":"11:35","title":"Lung Khajohn Wat Ket｜蒸米皮餃（選配）","kind":"food","tags":["彈性小吃"],"desc":"平河對岸瓦凱寺旁 109 Charoen Rajd Rd，米其林指南週一至六 06:00–14:30、週日休，可能提早售罄。只當小吃，兩人分一份；若市場逛久、排隊太長或沒胃口，直接吃打拋飯。","maps":[{"label":"Lung Khajohn Wat Ket","q":"Lung Khajohn Wat Ket Chiang Mai"}],"source":"https://guide.michelin.com/gb/en/chiang-mai-region/chiang-mai/restaurant/lung-khajohn-wat-ket","artQ":"Lung Khajohn Wat Ket Chiang Mai","recommend":"Khao Kriap Pak Mo 蒸米皮豬肉餃，淋椰奶；也可分食 Sakhu Sai Mu 木薯粉豬肉丸。","transit":"Lung Khajohn → Kaprao Chang Moi｜過河步行約 8–12 分（670 公尺）","stay":"10–15","leave":"11:50"},
+          {"time":"12:00","title":"Kaprao Nueanuea 打拋飯","desc":"昌茂分店 180/4 Chang Moi Rd，店家公布 11:00 起營業（19:30 最後點餐）。若先吃了米皮餃，打拋飯可兩人分食或減量；前面逛久則午餐稍延後。","kind":"food","maps":[{"label":"Kaprao Nueanuea 打拋飯","q":"Kaprao Nueanuea Chang Moi Chiang Mai"}],"source":"https://n.openlink.co/kapraonueanuea","transit":"打拋飯 → Kad Luang 奶茶車｜步行約 5–7 分（400 公尺）（攤車位置可能微調）","stay":"35–45","leave":"12:45"},
           {"time":"13:00","title":"Somnuek Kopi 泰式奶茶車","desc":"Kad Luang 郵局附近泰奶車，公開資料 11:30–16:00，若沒有出攤便跳過。","kind":"food","maps":[{"label":"Somnuek Kopi 泰式奶茶車","q":"Somnuek Kopi Chiang Mai"}],"transit":"奶茶車 → OBG｜步行約 7–10 分（550 公尺）；或 Monday__attack｜步行約 8–11 分（600 公尺）","stay":"10–15","leave":"13:15"},
           {"time":"13:30","title":"OBG CHANG MOI／Monday__attack","desc":"OBG（09:00–18:00）與 Monday__attack（公開 09:00–18:00）只選一間。15:00 回飯店洗衣。","kind":"food","maps":[{"label":"OBG CHANG MOI","q":"OBG CHANG MOI Chiang Mai"},{"label":"Monday__attack","q":"Monday__attack Chiang Mai"}],"transit":"咖啡廳 → 藤編街 Brewginning 轉角｜步行約 1–3 分（100 公尺）（Monday__attack 出發時間相近）","stay":"30–35","leave":"14:05"},
           {"time":"14:10","title":"昌茂路藤編街・手工選物","desc":"從咖啡店沿 Chang Moi 路往塔佩門走，找 Brewginning 轉角一帶的藤編包、草帽和竹籃。逛 25–30 分鐘，太熱就縮短，15:00 回 Away。","kind":"shop","maps":[{"label":"昌茂路藤編街","q":"Chang Moi Wicker Street Chiang Mai"}],"transit":"藤編街 → Away｜步行約 6–9 分（500 公尺）","stay":"25–30","leave":"14:40"},
@@ -1196,8 +1200,6 @@
           {"name":"Brewginning Coffee","tag":"昌茂路","note":"藤編街轉角老屋咖啡店。","q":"Brewginning Coffee Chiang Mai"}
         ],
         backupSpots: [
-
-          {"name":"瓦洛洛市場 Warorot Market","note":"清邁最大在地市場，可逛果乾、茶葉與雜貨。","q":"Warorot Market Chiang Mai"},
           {"name":"Thapae East","note":"過橋即達的紅磚老屋獨立展演空間。","q":"Thapae East Chiang Mai"}
         ]
       },
@@ -1497,7 +1499,7 @@
 "09:00 蝶豆花麵，10:00 Copenn、10:25 ROAST8RY，11:05 離開。11:30 咖哩麵，12:40 fimue。14:00–16:00 逛藝術村，之後可散步到 Wat Ram Poeng。17:30 SANAE 晚餐。",
 "換宿後先吃 Huen Phen。午餐晚了就只逛柴迪隆寺，15:00 回 BED 洗衣。牛肉麵後逛 Herb Basics，19:00 去 Mahoree 聽一組樂團，演出待確認。",
 "帕辛寺和海南雞飯後，11:20 逛 Kalm Village。12:20 可看園內展覽。13:30 喝茶，14:20 吃冰，15:05 買咖啡豆，約 15:30 回 BED 休息。18:00 Chez Marco。",
-"喝完泰奶，咖啡店二選一，順路逛藤編街。15:00 回 Away 洗衣，傍晚買巧克力、看夕陽吃串燒，最後分一份香蕉煎餅。",
+"09:30 退房，寄放行李後到巫宗雄換匯、瓦洛洛市場，走過平河吃 Lung Khajohn（選配），12:00 打拋飯。若換匯或市場拖晚，跳過小吃。下午泰奶、咖啡二選一與藤編街，15:00 回 Away 洗衣；傍晚巧克力、屋頂夕陽串燒和香蕉煎餅。",
 "早餐後選布帕蘭寺或錯視美術館。午餐後逛 Sanpakoi、喝咖啡。Central Festival 可選 14:20 或晚餐後，去一次就好。16:30 德國 Buffet。",
 "10:00–12:00 椰林市集含午餐，12:40–13:50 古樹森林。下午三選一，15:50 叫車，16:30 回 Away 洗衣、整理行李。18:30 KitiPanit。",
 "07:30 早餐，08:45 出發去機場。到曼谷後優先保留 FRIEND FRIEND；船麵和 Terminal 21 看抵達時間，EmQuartier 只作備選。",
@@ -1529,7 +1531,7 @@ function saveDaily(box,id){
     // One-based positions in the three 5 x 5 travel sketch sheets.
     const sketches=[
       [1,2,3,4,5],[6,7,8,9,10,11],[12,13,14,74,16,17,75,76],[77,18,19,20,21,78,22],
-      [23,24,25,26,79,27,28,29,30],[31,32,33,34,35,37],[31,38,39,40,41,42,43],
+      [23,null,null,null,24,25,26,79,27,28,29,30],[31,32,33,34,35,37],[31,38,39,40,41,42,43],
       [31,44,45,46,47,49],[50,51,52,53,54,55,56,58,59,60],
       [61,62,63,64,65,66,67,68,69],[70,71,72,73]
     ];
@@ -1618,6 +1620,10 @@ function saveDaily(box,id){
     }
     const extraStopPhotos=["https://tour.interpark.com/freeya/Spot/View.aspx?SpotNo=110843", "https://www.bigfang.tw/blog/post/herbbasics-chiangmai", "https://th.trip.com/moments/detail/chiang-mai-209-131357613/", "https://en.wikipedia.org/wiki/Wat_Phra_Singh", "https://shopee.co.th/PONLAMAI-AKHA-AMA-COFFEE-%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B9%87%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F%E0%B8%84%E0%B8%B1%E0%B9%88%E0%B8%A7-%E0%B8%AD%E0%B8%B2%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%AD%E0%B8%B2%E0%B8%A1%E0%B9%88%E0%B8%B2%28%E0%B8%84%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B8%AD%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%A1%E0%B8%B2%E0%B8%81%29-i.17808397.18517109272", "https://salehere.co.th/posts/3f2bdf569e8641e7a2f0aa4efc6578e8"];
     function spotSketch(day,i){
+      const it=DAYS[day-1]?.items[i];
+      if(it?.artQ)return backupSketch({q:it.artQ,name:it.title});
+      if(it?.photo)return '<img class="spot-sketch main-venue-photo" loading="lazy" referrerpolicy="no-referrer" alt="'+it.title+'店面實景" src="'+it.photo+'">';
+      if(sketches[day-1]?.[i]==null)return '';
       const index=sketches[day-1]?.[i]-1;
       if(!Number.isInteger(index))return '';
       const item=index+1;
@@ -2296,7 +2302,9 @@ function saveDaily(box,id){
                   ${earlyOptions(d,it,i)}
                   ${it.laundry ? laundryInfo(d.hotelKey, it.laundry) : ""}
                   ${it.walkNote ? `<div class="walk-detail">${it.walkNote}</div>` : ""}
-                  ${mealNotes(mealIds[sketches[d.day-1][i]])}
+                  ${it.recommend ? `<div class="order-note"><b>推薦點法</b> ${it.recommend}</div>` : mealNotes(mealIds[sketches[d.day-1][i]])}
+                  ${it.artQ ? backupPhotoLink({q:it.artQ,name:it.title}) : ""}
+                  ${it.photoSource ? `<a class="bk-art-source" href="${it.photoSource}" target="_blank" rel="noopener">店面舊照 ↗</a>` : ""}
                   ${it.source ? `<a class="chip-btn" href="${it.source}" target="_blank" rel="noopener">營業資訊來源 ↗</a>` : ""}
                   ${it.maps && it.maps.length ? `
                     <div class="tl-actions">
