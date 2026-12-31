@@ -656,6 +656,26 @@
     .nearby-stop { border-left: 3px solid #927044; background:var(--surface-subtle); padding:10px 12px; margin:12px 0; font-size:.84rem; line-height:1.6; overflow-wrap:anywhere; }
     .nearby-stop strong { display:block; margin-bottom:4px; }
     .nearby-stop a { margin:6px 4px 0 0; }
+
+    .early-box { clear:both; margin:12px 0 8px; border:1px solid var(--line); border-left:3px solid #65816c; border-radius:10px; background:var(--surface-subtle); overflow:hidden; font-size:.83rem; }
+    .early-box summary { list-style:none; display:flex; align-items:center; gap:8px; cursor:pointer; padding:11px 10px; font-weight:650; color:var(--ink); min-height:44px; }
+    .early-box summary::-webkit-details-marker { display:none; }
+    .early-box summary::before { content:'+'; color:#527259; font-size:1.12rem; font-weight:700; flex:none; }
+    .early-box[open] summary::before { content:'−'; }
+    .early-summary-time { font-size:.72rem; color:#527259; font-weight:600; margin-left:auto; white-space:nowrap; }
+    .early-body { padding:0 10px 10px; }
+    .early-help { font-size:.73rem; color:var(--ink-muted); line-height:1.55; margin:0 0 8px; }
+    .early-option { padding:10px 0; border-top:1px solid var(--line); overflow:auto; line-height:1.55; }
+    .early-option .spot-sketch,.early-photo { float:right!important; width:74px!important; height:74px!important; margin:2px 0 6px 8px!important; border-radius:8px; }
+    .early-photo { object-fit:cover; }
+    .early-badge { display:inline-block; border-radius:5px; background:#e2ebdf; color:#385a3e; font-size:.7rem; font-weight:650; padding:2px 6px; margin-bottom:4px; }
+    .early-title { font-weight:650; font-size:.86rem; }
+    .early-move { color:var(--ink-muted); font-size:.76rem; margin:4px 0; }
+    .early-note { font-size:.78rem; overflow-wrap:anywhere; }
+    .early-links { margin-top:6px; display:flex; flex-wrap:wrap; gap:5px; }
+    .early-links a { font-size:.7rem; }
+    @media(max-width:390px){.early-option .spot-sketch,.early-photo{width:58px!important;height:58px!important;}.early-box summary {gap:5px;padding:9px 7px}.early-summary-time{font-size:.66rem}}
+
     .stay-time { font-size: .79rem; font-weight: 600; color: var(--ink-muted); line-height: 1.5; margin: 4px 0 6px; }
     .wash-info { margin:12px 0; padding:12px; background:var(--surface-subtle); border:1px solid var(--line); border-radius:12px; font-size:.86rem; line-height:1.65; overflow-wrap:anywhere; }
     .wash-info .chip-btn { margin-top:8px; }
@@ -1893,6 +1913,324 @@ function saveDaily(box,id){
       const info = source ? '<a class="chip-btn" target="_blank" rel="noopener" href="'+source+'">園區資訊 ↗</a>' : '';
       return '<aside class="nearby-stop"><strong>備選 · '+title+'</strong>'+note+'<div>'+buttons+info+'</div></aside>';
     }
+
+    // Additional time is the spare time AFTER reserving travel to the next main stop.
+    const EARLY_OPTIONS = [
+  {
+    "day": 1,
+    "anchor": "MAYA 百貨",
+    "options": [
+      {
+        "min": 30,
+        "name": "MAYA 頂樓 Nimman Hill",
+        "q": "Nimman Hill MAYA Chiang Mai",
+        "move": "同棟搭電梯約 3–5 分",
+        "stay": "15–20 分",
+        "note": "買完日用品再上 6 樓看夜景；露台沒開就直接去吐司店。",
+        "source": "https://chiangmai-property.com/chiang-mai/places/shopping-malls/maya-lifestyle-shopping-center"
+      },
+      {
+        "min": 60,
+        "name": "One Nimman",
+        "q": "One Nimman Chiang Mai",
+        "move": "步行約 4–8 分（約 180 公尺，含過馬路）",
+        "stay": "25–35 分",
+        "note": "逛紅磚廣場與生活選物；商店常態 21:00 結束，20:25 前到才值得逛，留時間前往吐司店。",
+        "source": "https://chiangmaipicks.com/guides/chiang-mai-shopping-malls/"
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "anchor": "Copenn",
+    "options": [
+      {
+        "min": 30,
+        "name": "Gallery Seescape",
+        "q": "Gallery Seescape Chiang Mai",
+        "move": "同在尼曼 17 巷，步行估 2–5 分（約 100–300 公尺）",
+        "stay": "15–20 分",
+        "note": "週二 10:00–17:00，當期展覽先看公告；保留到 Mae Sai 的步行時間。",
+        "source": "https://linktr.ee/galleryseescape"
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "anchor": "Baan Kang Wat",
+    "options": [
+      {
+        "min": 30,
+        "name": "藝術村裡的咖啡／手作小店",
+        "q": "Baan Kang Wat Chiang Mai",
+        "main": true,
+        "move": "園區內步行約 1–3 分",
+        "stay": "20–25 分",
+        "note": "在園區小店補逛或坐下喝咖啡，不必另外叫車；店家各自營業。",
+        "source": "https://creativechiangmai.com/wp-content/uploads/2020/08/Creative_Mapping_2019-2020.pdf"
+      },
+      {
+        "min": 60,
+        "name": "Wat Ram Poeng 寺廟",
+        "q": "Wat Ram Poeng Tapotaram Chiang Mai",
+        "move": "單程步行約 4 分（270 公尺）",
+        "stay": "30–40 分",
+        "note": "參觀公開寺院區，不進禪修區、不打擾修行者；開放未確認，現場問。約 17:10 前回藝術村，再步行去 SANAE。",
+        "photo": "https://static.wixstatic.com/media/f58d27_6d1144c97c074a328c329fb43307fe70~mv2.jpg/v1/fill/w_350,h_350,al_c,q_80/f58d27_6d1144c97c074a328c329fb43307fe70~mv2.jpg",
+        "photoPage": "https://watrampoeng.wixsite.com/my-site-2/en/viharnlaikhamchapel",
+        "source": "https://watrampoeng.wixsite.com/my-site-2/en/vipassana-information"
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "anchor": "柴迪隆寺",
+    "options": [
+      {
+        "min": 30,
+        "name": "盼道寺 Wat Phan Tao",
+        "q": "Wat Phan Tao Chiang Mai",
+        "move": "隔壁步行約 2–4 分（約 100–200 公尺）",
+        "stay": "15–20 分",
+        "note": "看柚木佛殿；常態 08:00–17:00。約 14:40 前離開往 BED，保留洗衣時間。",
+        "source": "https://www.tourismthailand.org/attraction/wat-phan-tao"
+      },
+      {
+        "min": 60,
+        "name": "三王紀念碑廣場",
+        "q": "Three Kings Monument Chiang Mai",
+        "move": "柴迪隆寺往北步行約 7–10 分（約 500–700 公尺）",
+        "stay": "20–30 分",
+        "note": "沿古城老街看廣場、公共藝術，外觀不需門票；14:35 前出發往 BED，勿壓縮洗衣。",
+        "source": "https://viachiangmai.com/temples/wat-chedi-luang/"
+      }
+    ]
+  },
+  {
+    "day": 4,
+    "anchor": "Kalm Village",
+    "options": [
+      {
+        "min": 30,
+        "name": "Kalm Village 藝廊",
+        "q": "Kalm Village Chiang Mai",
+        "main": true,
+        "move": "同園區步行約 1–3 分",
+        "stay": "20–25 分",
+        "note": "多看當期工藝展與織品收藏，約 13:20 前離開，走去 Monsoon Tea。",
+        "source": "https://www.kalmvillage.com/visit"
+      },
+      {
+        "min": 60,
+        "name": "Kalm Village 圖書館＋工藝展",
+        "q": "Kalm Village Chiang Mai",
+        "main": true,
+        "move": "同園區步行約 1–3 分",
+        "stay": "40–50 分",
+        "note": "逛完展覽再翻藝術與建築書；與 30 分鐘方案擇一，不用離開園區。",
+        "source": "https://www.kalmvillage.com/visit"
+      }
+    ]
+  },
+  {
+    "day": 5,
+    "anchor": "Somnuek Kopi",
+    "options": [
+      {
+        "min": 30,
+        "name": "瓦洛洛市場 Warorot Market",
+        "q": "Warorot Market Chiang Mai",
+        "move": "Kad Luang 奶茶攤到市場，步行估 2–5 分（約 100–300 公尺，依攤位）",
+        "stay": "15–20 分",
+        "note": "看看果乾、泰北香料與零食；若早上已逛過就省略。館內商家各自時間，常態白天營業。",
+        "source": "https://www.timeout.com/chiang-mai/attractions/warorot-market"
+      }
+    ]
+  },
+  {
+    "day": 5,
+    "anchor": "昌茂路藤編街",
+    "options": [
+      {
+        "min": 30,
+        "name": "Brewginning Coffee",
+        "q": "Brewginning Coffee Chiang Mai",
+        "move": "藤編街轉角步行約 1–3 分（約 100 公尺）",
+        "stay": "15–20 分",
+        "note": "若還有咖啡胃可試柚子／橙香咖啡；常態 07:00–19:00，15:00 入住洗衣仍保留。",
+        "source": "https://www.chiangmaicitylife.com/clg/places/brewginning-a-local-coffee-house-and-its-social-media-following/"
+      }
+    ]
+  },
+  {
+    "day": 6,
+    "anchor": "Cult Caffeine",
+    "options": [
+      {
+        "min": 60,
+        "name": "Charoen Rat Rd 老屋選物街",
+        "q": "Charoen Rat Road Chiang Mai",
+        "move": "Grab／Bolt 估 5–15 分（另留等車；看實際目的店）",
+        "stay": "25–35 分",
+        "note": "沿平河東岸看藍染、陶器與老木屋；只在不去 Central Festival 的下午選擇，15:55 前叫車去 Buffet。各店時間不一，沒開就散步。"
+      }
+    ]
+  },
+  {
+    "day": 7,
+    "anchor": "Coconut Market",
+    "options": [
+      {
+        "min": 30,
+        "name": "椰林市集手作攤與椰子飲料",
+        "q": "Coconut Market Chiang Mai",
+        "main": true,
+        "move": "市集內步行約 1–3 分",
+        "stay": "20–25 分",
+        "note": "再逛手作攤或坐椰林喝飲料，可在市集吃午餐，仍於 12:00 前搭車去古樹森林。"
+      }
+    ]
+  },
+  {
+    "day": 7,
+    "anchor": "自由活動｜百貨",
+    "options": [
+      {
+        "min": 30,
+        "name": "Chansom Bridge 平河人行橋",
+        "q": "Chansom Memorial Bridge Chiang Mai",
+        "move": "從瓦凱寺步行約 5 分（約 300 公尺）；橋長約 110 公尺",
+        "stay": "10–15 分",
+        "note": "僅當下午選瓦凱寺且提前結束時使用；走到對岸看河景後，15:50 前叫車回 Away。若選百貨或冰淇淋就不繞路。",
+        "photo": "https://whatsoncm.com/wp-content/uploads/2024/06/IMG_0386.jpg",
+        "photoPage": "https://whatsoncm.com/things-to-do/591/",
+        "source": "https://whatsoncm.com/things-to-do/591/"
+      }
+    ]
+  },
+  {
+    "day": 8,
+    "anchor": "Tiewsri 船麵",
+    "options": [
+      {
+        "min": 30,
+        "name": "KFC Terminal 21 Asok",
+        "q": "KFC Terminal 21 Asok",
+        "move": "只在已到 Terminal 21 時，同棟搭電梯約 3–5 分",
+        "stay": "15–20 分",
+        "note": "5 樓試 WingZ Zabb 泰式酸辣雞翅，兩人分一份，不代替晚餐。若吃 Tiewsri 或班機晚到，略過。",
+        "source": "https://www.kfc.co.th/menu/rice-bowls"
+      }
+    ]
+  },
+  {
+    "day": 8,
+    "anchor": "FRIEND FRIEND",
+    "options": [
+      {
+        "min": 30,
+        "name": "EmQuartier",
+        "q": "EmQuartier Bangkok",
+        "move": "由 Emporium 經 BTS 連通步道約 5–8 分（含樓層移動）",
+        "stay": "15–20 分",
+        "note": "逛一小區選物或書店即回 BTS，不另去 EmSphere；晚餐時間不變。",
+        "source": "https://emdistrict.com/tourist/"
+      },
+      {
+        "min": 60,
+        "name": "EmQuartier 輕鬆逛",
+        "q": "EmQuartier Bangkok",
+        "move": "BTS 連通步道約 5–8 分（含樓層移動）",
+        "stay": "35–40 分",
+        "note": "同商圈多逛一層或吹冷氣；與 30 分方案擇一，保留 Asok 晚餐路程。",
+        "source": "https://emdistrict.com/tourist/"
+      }
+    ]
+  },
+  {
+    "day": 9,
+    "anchor": "宋瓦路散步",
+    "options": [
+      {
+        "min": 30,
+        "name": "Road of Cinnamon",
+        "q": "Road of Cinnamon Bangkok",
+        "move": "PLAY 對街，步行約 1–3 分（約 100 公尺內）",
+        "stay": "15–20 分",
+        "note": "看泰國各府手作與小物；週二白天可逛，14:00 前叫車去 Mega Plaza。時間不足就跳過。",
+        "source": "https://sawasdee.thaiairways.com/8-spots-song-wat/"
+      }
+    ]
+  },
+  {
+    "day": 10,
+    "anchor": "HIDE.Selected",
+    "options": [
+      {
+        "min": 30,
+        "name": "MADBACON",
+        "q": "MADBACON Ari Bangkok",
+        "move": "Ari 5 巷，從 HIDE／Ari 4–5 巷步行估 3–8 分（約 200–500 公尺，依出發點）",
+        "stay": "15–20 分",
+        "note": "設計文具、玩具、舊物；週三 11:00–19:00，在 Ari 吃完午餐後仍於 13:00 搭車。",
+        "source": "https://www.timeout.com/bangkok/th/shopping/madbacon"
+      }
+    ]
+  },
+  {
+    "day": 10,
+    "anchor": "LOFT EYES",
+    "options": [
+      {
+        "min": 30,
+        "name": "Taco Bell Siam Paragon",
+        "q": "Taco Bell Siam Paragon",
+        "move": "若已在 Paragon，同棟到 G 樓約 3–5 分；從 LOFT 步行約 8–11 分",
+        "stay": "15–20 分",
+        "note": "兩人分食一份 Taco 或 Naked Chicken Taco，G 樓 Food Hall。不另吃一餐，已到 Paragon 且有餘裕才選；18:00 前出發往晚餐。",
+        "source": "https://www.siamparagon.co.th/th/directory/store/taco-bell-occupant-1315"
+      },
+      {
+        "min": 60,
+        "name": "Pang Cha Siam Paragon",
+        "q": "Pang Cha Siam Paragon Bangkok",
+        "move": "若已在 Paragon，同棟移動約 3–5 分（樓層依現場）",
+        "stay": "30–40 分",
+        "note": "兩人分食泰奶刨冰；與 Taco Bell 擇一，排隊太久就跳過。18:00 前出發往晚餐。"
+      }
+    ]
+  },
+  {
+    "day": 11,
+    "anchor": "BKK 管制區午餐",
+    "options": [
+      {
+        "min": 30,
+        "name": "機場管制區免稅店",
+        "q": "Suvarnabhumi Airport",
+        "main": true,
+        "move": "同航廈步行約 3–10 分（依登機門）",
+        "stay": "10–15 分",
+        "note": "過安檢後只逛登機門方向的免稅店；先確認登機門，預留 15–25 分移動，13:30 前往登機門。不要離開機場。"
+      }
+    ]
+  }
+];
+    function earlyOptions(d,it,i){
+      const group=EARLY_OPTIONS.find(g=>g.day===d.day&&it.title.includes(g.anchor));
+      if(!group)return '';
+      // A later itinerary edit may promote a backup to the main route. Avoid repeating that stop.
+      const opts=group.options.filter(o=>o.main||!d.items.some((x,j)=>j!==i&&x.maps?.some(m=>m.q===o.q)));
+      if(!opts.length)return '';
+      const times=[...new Set(opts.map(o=>o.min))].join('／')+' 分';
+      return '<details class="early-box"><summary>提早結束可以去哪裡？<span class="early-summary-time">'+times+'</span></summary><div class="early-body"><p class="early-help">先扣掉前往下一站的交通與排隊緩衝，再看剩餘時間。只選一項；不更改正式行程，營業與路況以當天為準。</p>'+opts.map(o=>{
+        const art=o.main?spotSketch(d.day,i):backupSketch(o);
+        const picture=art|| (o.photo?'<img class="early-photo" loading="lazy" referrerpolicy="no-referrer" alt="'+o.name+'實景照片" src="'+o.photo+'">':'');
+        const ref=o.photoPage&& !art?'<a class="bk-art-source" href="'+o.photoPage+'" target="_blank" rel="noopener">實景照片 ↗</a>':(o.main?'':backupPhotoLink(o));
+        return '<article class="early-option">'+picture+'<span class="early-badge">剩 '+o.min+' 分鐘以上</span><div class="early-title">'+o.name+'</div><div class="early-move">'+o.move+'<br>建議停留 '+o.stay+'</div><div class="early-note">'+o.note+'</div><div class="early-links"><a class="chip-btn map" href="'+gmap(o.q)+'" target="_blank" rel="noopener">'+IC.pin+'地圖</a>'+ (o.source?'<a class="chip-btn" href="'+o.source+'" target="_blank" rel="noopener">資訊來源 ↗</a>':'')+ref+'</div></article>';
+      }).join('')+'</div></details>';
+    }
+
     function renderDaily() {
       const d = DAYS[currentDayIdx];
       const h = HOTELS[d.hotelKey];
@@ -1955,6 +2293,7 @@ function saveDaily(box,id){
                   ${it.walkBefore ? `<div class="walk-detail">${it.walkBefore}</div>` : ""}
                   <p class="tl-desc">${it.desc}</p>
                   ${it.extra ? nearbyStop(it.extra) : ""}
+                  ${earlyOptions(d,it,i)}
                   ${it.laundry ? laundryInfo(d.hotelKey, it.laundry) : ""}
                   ${it.walkNote ? `<div class="walk-detail">${it.walkNote}</div>` : ""}
                   ${mealNotes(mealIds[sketches[d.day-1][i]])}
