@@ -654,6 +654,8 @@
     .hotel-list { margin: 20px 0; scroll-margin-top: 100px; }
     .hotel-list summary { cursor: pointer; padding: 16px; border: 1px solid var(--line); border-radius: 14px; font-weight: 700; }
     .hotel-list summary small { font-weight: 500; color: var(--ink-muted); margin-left: 8px; }
+    .wash-info { margin:12px 0; padding:12px; background:var(--surface-subtle); border:1px solid var(--line); border-radius:12px; font-size:.86rem; line-height:1.65; overflow-wrap:anywhere; }
+    .wash-info .chip-btn { margin-top:8px; }
     .hotel-card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -1085,13 +1087,13 @@
         isBkk: false,
         theme: "古城雙寺・草本香氛與現場音樂",
         hotelKey: "bed",
-        summary: ["換宿 BED、Huen Phen 泰北午餐","羅摩利寺、柴迪隆寺、回飯店休息","Blue Noodle、Herb Basics、Mahoree 聽團"],
+        summary: ["換宿 BED、Huen Phen 泰北午餐","羅摩利寺、柴迪隆寺、15:00 回 BED 洗衣","Blue Noodle、Herb Basics、Mahoree 聽團"],
         items: [
           {"time":"10:30","title":"The Nimman Hotel 退房 → BED Phrasingh","desc":"叫車把行李寄放 BED，正式入住時間依飯店規定。","kind":"hotel","maps":[{"label":"BED Phrasingh","q":"BED Phrasingh Adults Only Chiang Mai"}],"transit":"BED 寄好行李 → Huen Phen｜步行約 8–11 分（600 公尺）","walkBefore":"The Nimman → BED｜Grab／Bolt 約 10–20 分"},
           {"time":"11:30","title":"午餐：Huen Phen 泰北家常菜","desc":"古城本店 112 Ratchamanka Rd，午間常態 08:30–16:30。從 BED 寄放行李後步行前往，餐後叫車往北側羅摩利寺。","kind":"food","maps":[{"label":"Huen Phen 古城本店","q":"Huen Phen 112 Ratchamanka Road Phra Sing Chiang Mai"}],"source":"https://www.thailandtravel.or.jp/huen-phen/","transit":"Huen Phen → 羅摩利寺｜Grab／Bolt 約 8–15 分"},
           {"time":"12:45","title":"羅摩利寺 Wat Lok Moli","kind":"spot","desc":"古城北側護城河外的蘭納古寺與磚造佛塔。公開常態約 06:00–18:00；午餐後停留 30–45 分鐘，衣著遮肩及膝。","maps":[{"label":"羅摩利寺","q":"Wat Lok Moli Chiang Mai"}],"source":"https://viachiangmai.com/temples/wat-lok-moli/","transit":"羅摩利寺 → 柴迪隆寺｜Grab／Bolt 約 8–15 分"},
           {"time":"13:45","title":"柴迪隆寺 Wat Chedi Luang","desc":"從羅摩利寺叫車回古城中心，留 40–45 分鐘看磚塔與石象。若午餐拖晚，兩寺擇一，優先保留這裡。遮肩、穿過膝衣物。","kind":"spot","maps":[{"label":"柴迪隆寺 Wat Chedi Luang","q":"Wat Chedi Luang Varavihara Chiang Mai"}],"source":"https://www.chiangmai.go.th/english/index.php/welcome/tourism","transit":"柴迪隆寺 → BED｜步行約 8–12 分（650 公尺）"},
-          {"time":"15:00","title":"BED Phrasingh 入住與休息","desc":"回飯店放空，晚間保持彈性。","kind":"hotel","maps":[{"label":"BED Phrasingh","q":"BED Phrasingh Adults Only Chiang Mai"}],"transit":"BED → Blue Noodle｜步行約 14–19 分（1.1 公里）"},
+          {"time":"15:00","title":"BED Phrasingh 入住、洗衣","laundry":"第 1 次洗衣｜15:00–16:30","desc":"放好行李就去洗衣。若要等機器，可改聽團後再洗。","kind":"hotel","maps":[{"label":"BED Phrasingh","q":"BED Phrasingh Adults Only Chiang Mai"}],"transit":"BED → Blue Noodle｜步行約 14–19 分（1.1 公里）"},
           {"time":"17:00","title":"Blue Noodle 牛肉麵","desc":"古城 Rachadamnoen Rd 71 號，牛肉麵。公開營業資訊有 18:00 與 20:00 差異，所以提早 17:00 吃，避免售完。","kind":"food","maps":[{"label":"Blue Noodle 牛肉麵","q":"Blue Noodle Shop 71 Ratchadamnoen Chiang Mai"}],"transit":"Blue Noodle → Herb Basics｜步行約 3–6 分（300 公尺）"},
           {"time":"17:50","title":"Herb Basics・古城香氛選物","desc":"牛肉麵後沿 Rachadamnoen 路試聞精油、挑手工皂。週三常態 10:30–19:30，逛約半小時，再往 Prapokklao 路走。","kind":"shop","maps":[{"label":"Herb Basics","q":"Herb Basics Rachadamnoen Road Chiang Mai"}],"source":"https://www.herbbasicschiangmai.com/shops","transit":"Herb Basics → Mahoree｜步行約 1–3 分（100 公尺）"},
           {"time":"19:00","title":"Mahoree City of Music・現場樂團","desc":"古城 Prapokklao 路 208/1。先入座，首團通常約 19:15。1/6 演出與入場方式待確認，當天看店家公告。聽一組約 20:30 回 BED，若休演改 Wingman 或直接休息。","kind":"spot","maps":[{"label":"Mahoree City of Music","q":"Mahoree City of Music 208/1 Prapokklao Chiang Mai"}],"source":"https://locally.events/en/events/3h3g3yqb/nightly-live-music-at-mahoree-city-of-music/","transit":"聽完 → 回 BED｜步行約 12–15 分（900 公尺）；晚間視體力叫車"}
@@ -1154,14 +1156,14 @@
         isBkk: false,
         theme: "換宿塔佩門・昌茂咖啡、屋頂夕陽與晚餐",
         hotelKey: "away",
-        summary: ["換宿 Away、Kaprao 打拋飯、泰奶","昌茂路咖啡、藤編街、Siamaya、屋頂夕陽","HIDELAND 串燒、香蕉煎餅"],
+        summary: ["換宿 Away、Kaprao 打拋飯、泰奶","昌茂路咖啡、藤編街、15:00 洗衣、Siamaya、屋頂夕陽","HIDELAND 串燒、香蕉煎餅"],
         items: [
           {"time":"11:00","title":"BED 退房 → Away 寄存行李","desc":"先把行李寄放到第三間飯店，輕裝出門。","kind":"hotel","maps":[{"label":"Away Chiang Mai Thapae Resort","q":"Away Chiang Mai Thapae Resort"}],"transit":"Away → 昌茂打拋飯｜步行約 7–11 分（600 公尺）","walkBefore":"BED → Away｜Grab／Bolt 約 10–15 分"},
           {"time":"12:00","title":"Kaprao Nueanuea 打拋飯","desc":"昌茂店；店家公布每日 11:00–20:00（19:30 最後點餐）。","kind":"food","maps":[{"label":"Kaprao Nueanuea 打拋飯","q":"Kaprao Nueanuea Chang Moi Chiang Mai"}],"source":"https://n.openlink.co/kapraonueanuea","transit":"打拋飯 → Kad Luang 奶茶車｜步行約 5–7 分（400 公尺）（攤車位置可能微調）"},
           {"time":"13:00","title":"Somnuek Kopi 泰式奶茶車","desc":"Kad Luang 郵局附近泰奶車，公開資料 11:30–16:00，若沒有出攤便跳過。","kind":"food","maps":[{"label":"Somnuek Kopi 泰式奶茶車","q":"Somnuek Kopi Chiang Mai"}],"transit":"奶茶車 → OBG｜步行約 7–10 分（550 公尺）；或 Monday__attack｜步行約 8–11 分（600 公尺）"},
-          {"time":"13:30","title":"OBG CHANG MOI／Monday__attack","desc":"OBG（09:00–18:00）與 Monday__attack（公開 09:00–18:00）只選一間。保留 15:00 飯店休息。","kind":"food","maps":[{"label":"OBG CHANG MOI","q":"OBG CHANG MOI Chiang Mai"},{"label":"Monday__attack","q":"Monday__attack Chiang Mai"}],"transit":"咖啡廳 → 藤編街 Brewginning 轉角｜步行約 1–3 分（100 公尺）（Monday__attack 出發時間相近）"},
+          {"time":"13:30","title":"OBG CHANG MOI／Monday__attack","desc":"OBG（09:00–18:00）與 Monday__attack（公開 09:00–18:00）只選一間。15:00 回飯店洗衣。","kind":"food","maps":[{"label":"OBG CHANG MOI","q":"OBG CHANG MOI Chiang Mai"},{"label":"Monday__attack","q":"Monday__attack Chiang Mai"}],"transit":"咖啡廳 → 藤編街 Brewginning 轉角｜步行約 1–3 分（100 公尺）（Monday__attack 出發時間相近）"},
           {"time":"14:10","title":"昌茂路藤編街・手工選物","desc":"從咖啡店沿 Chang Moi 路往塔佩門走，找 Brewginning 轉角一帶的藤編包、草帽和竹籃。逛 25–30 分鐘，太熱就縮短，15:00 回 Away。","kind":"shop","maps":[{"label":"昌茂路藤編街","q":"Chang Moi Wicker Street Chiang Mai"}],"transit":"藤編街 → Away｜步行約 6–9 分（500 公尺）"},
-          {"time":"15:00","title":"Away 入住、泳池休息","desc":"保留度假村放空時間，暫不再加咖啡廳。","kind":"hotel","maps":[{"label":"Away Chiang Mai Thapae Resort","q":"Away Chiang Mai Thapae Resort"}],"transit":"Away → Siamaya Tha Pae 旗艦店｜步行約 9–12 分（700 公尺）"},
+          {"time":"15:00","title":"Away 入住、洗衣","laundry":"第 2 次洗衣｜15:00–16:30","desc":"先看洗烘時間，約 16:30 回飯店。若要排隊，可改吃完香蕉煎餅再洗。","kind":"hotel","maps":[{"label":"Away Chiang Mai Thapae Resort","q":"Away Chiang Mai Thapae Resort"}],"transit":"Away → Siamaya Tha Pae 旗艦店｜步行約 9–12 分（700 公尺）"},
           {"time":"17:00","title":"Siamaya Chocolate","desc":"Tha Pae 旗艦店 128–130 Thapae Rd；官網 10:00–21:00。買完若怕融化，先放回飯店。","kind":"shop","maps":[{"label":"Siamaya Chocolate","q":"Siamaya Tha Pae Flagship Store Chiang Mai"}],"source":"https://siamayachocolate.com/policies/contact-information","transit":"巧克力店 → HIDELAND｜步行約 7–10 分（550 公尺）；店家在屋頂，電梯另計"},
           {"time":"17:30","title":"晚餐：HIDELAND.cnx 屋頂夕陽與串燒","kind":"food","desc":"昌茂路 159/199 號的屋頂餐酒館，公開常態每日 17:00–23:30。17:30 先問屋頂座位，邊看日落邊點串燒當晚餐。約 19:15 離開，往塔佩路吃香蕉煎餅。","maps":[{"label":"HIDELAND.cnx","q":"HIDELAND.cnx Chiang Mai"}],"source":"https://www.chiangmailocator.com/chiang-mai-hangouts-7520%3Ahidelandcnx","transit":"HIDELAND → Roti Pa Dae｜步行約 2–5 分（200 公尺）"},
           {"time":"19:45","title":"Roti Pa Dae 香蕉煎餅","desc":"塔佩路 Wat Mahawan 前；米其林目錄 18:30 起營業，視食慾、售完及天候決定，不需趕場。","kind":"food","maps":[{"label":"Roti Pa Dae 香蕉煎餅","q":"Roti Pa Dae Tha Phae Chiang Mai"}],"source":"https://guide.michelin.com/gb/en/chiang-mai-region/chiang-mai/restaurant/rotee-pa-day","transit":"香蕉煎餅 → 回 Away｜步行約 3–6 分（300 公尺）"}
@@ -1221,14 +1223,14 @@
         isBkk: false,
         theme: "椰林市集・古樹森林與清邁收尾",
         hotelKey: "away",
-        summary: ["Away 飯店早餐、10:00 Coconut Market、Changthong Heritage Park","提早離園可選 Central Festival、瓦凱老照片與人行橋，或 Regina’s 冰淇淋","KitiPanit 老宅泰北料理、晚間回飯店"],
+        summary: ["Away 飯店早餐、10:00 Coconut Market、Changthong Heritage Park","提早離園可選 Central Festival、瓦凱老照片與人行橋，或 Regina’s 冰淇淋","16:30 回 Away 洗衣、KitiPanit 老宅泰北料理"],
         items: [
           {"time":"08:30","title":"Away 飯店早餐","kind":"food","desc":"飯店早餐慢慢吃，約 09:30 搭車前往北區椰林市集。","maps":[{"label":"Away Chiang Mai Thapae Resort","q":"Away Chiang Mai Thapae Resort"}],"source":"https://www.awaychiangmai.com/","transit":"09:30｜Away → 椰林市集｜Grab／Bolt 約 15–25 分"},
           {"time":"10:00","title":"Coconut Market 椰林市集","desc":"Fa Ham 北區週末椰林市集，週日常態 08:00–14:00 或 15:00。飯店吃完早餐，10:00 到仍有充裕時間。","kind":"spot","maps":[{"label":"Coconut Market","q":"Coconut Market Chiang Mai"}]},
           {"time":"12:00","title":"市集午餐","desc":"早餐已在飯店吃飽，市集午餐以少量小吃為主，吃完搭車前往古樹森林。","kind":"food","maps":[{"label":"市集午餐","q":"Coconut Market Chiang Mai"}],"transit":"椰林市集 → 古樹森林｜Grab／Bolt 約 15–30 分"},
           {"time":"13:30","title":"Changthong Heritage Park 古樹森林","desc":"San Phi Suea 古樹園區 238 號。公開時間有 09:30–16:30 與 09:00–19:00 差異；13:30 入園、15:30 前離開較穩妥，出發前確認開園。若 14:30 前逛完，可逛 Central Festival 或走瓦凱寺與平河人行橋，兩者都取代冰淇淋。","kind":"spot","maps":[{"label":"Changthong Heritage Park","q":"Changthong Heritage Park Chiang Mai"}],"source":"https://www.trip.com/moments/poi-changthong-heritage-park-149801908/","transit":"Grab／Bolt｜到 Central Festival 約 15–25 分、瓦凱寺約 20–30 分、Regina’s 約 25–40 分。郊區另留 10–15 分等車。"},
           {"time":"16:00","title":"Regina’s Ice Cream（選配）","desc":"古城帕辛寺附近 Room Y4 的冰淇淋店；營業時間現場確認，選配，若來不及或店休直接回飯店。","kind":"food","maps":[{"label":"Regina’s Ice Cream（選配）","q":"Regina's Ice Cream Chiang Mai"}],"transit":"Regina’s → Away｜Grab／Bolt 約 10–20 分\n步行約 24–30 分（1.8 公里），回飯店時間順延即可"},
-          {"time":"16:30","title":"回 Away 休息、整理行李","desc":"休息、整理隔天搭機行李，還有時間再買伴手禮。","kind":"relax","maps":[{"label":"Away Chiang Mai Thapae Resort","q":"Away Chiang Mai Thapae Resort"}],"transit":"Away → KitiPanit｜步行約 10–13 分（750 公尺）"},
+          {"time":"16:30","title":"回 Away 洗衣、整理行李","laundry":"第 3 次洗衣｜16:30–18:00","desc":"隔天飛曼谷。若回飯店較晚，或洗烘加來回步行會超過 18:00，就改在 KitiPanit 晚餐後洗。","kind":"relax","maps":[{"label":"Away Chiang Mai Thapae Resort","q":"Away Chiang Mai Thapae Resort"}],"transit":"Away → KitiPanit｜步行約 10–13 分（750 公尺）"},
           {"time":"18:30","title":"KitiPanit 老宅泰北料理","kind":"food","desc":"塔佩路 19 號，官方網站列每日午餐 11:30–15:00、晚餐 17:00–22:00；週日正常排入。","maps":[{"label":"KitiPanit 老宅泰北料理","q":"Kiti Panit Chiang Mai"}],"source":"https://www.kitipanit.com/","tags":["建議訂位"],"transit":"晚餐 → 回 Away｜步行約 10–13 分（750 公尺）"}
         ],
         backupFood: [
@@ -1470,11 +1472,11 @@
     const tips=[
 "落地先吃飯、晚餐後買日用品；MAYA Watsons 至 22:00，Mee Kwam Pang 至約 23:00。晚間不趕行程，按摩只作下方備選。",
 "上午 Anchan 蝶豆花麵、試香，午餐 Khao Soi Mae Sai；不想連吃兩餐麵可改山林烤雞。14:30 從 fimue 叫車往 Baan Kang Wat 藝術村（週二 10:00–18:00），15:00–17:00 逛工作室；17:30 直接接附近 SANAE 晚餐。",
-"換宿後先吃 Huen Phen。午餐晚了就只逛柴迪隆寺，15:00 回 BED 休息。牛肉麵後逛 Herb Basics，19:00 去 Mahoree 聽一組樂團，演出待確認。",
+"換宿後先吃 Huen Phen。午餐晚了就只逛柴迪隆寺，15:00 回 BED 洗衣。牛肉麵後逛 Herb Basics，19:00 去 Mahoree 聽一組樂團，演出待確認。",
 "早上從飯店散步到帕辛寺，再吃海南雞飯。中午逛 Kalm Village、喝茶吃冰，15:45 買咖啡豆，回 BED 休息後再去 Chez Marco。",
-"喝完泰奶，咖啡店二選一，順路逛藤編街。15:00 回 Away 休息，傍晚買巧克力、看夕陽吃串燒，最後分一份香蕉煎餅。",
+"喝完泰奶，咖啡店二選一，順路逛藤編街。15:00 回 Away 洗衣，傍晚買巧克力、看夕陽吃串燒，最後分一份香蕉煎餅。",
 "早餐後可選布帕蘭寺或錯視美術館。午後在河東慢慢喝咖啡，Kad Dhara Dhevi 只列備選。16:30–17:00 到德國自助餐廳。",
-"Away 早餐 08:30，椰林市集延到 10:00。椰林與森林同一天；古樹園時間有出入，15:30 左右離開。晚餐 KitiPanit，冰淇淋選配。",
+"Away 早餐 08:30，椰林市集延到 10:00。椰林與森林同一天；古樹園時間有出入，15:30 左右離開。16:30 回 Away 洗衣，若吃冰淇淋耽擱就改晚餐後洗。",
 "07:30 早餐，08:45 出發去機場。到曼谷後優先保留 FRIEND FRIEND；船麵和 Terminal 21 看抵達時間，EmQuartier 只作備選。",
 "搭船到鄭王廟，回 Rajinee 後視時間看天空公園。宋瓦路只散步，不趕選物店。14:05 前出發去 Mega Plaza，預留 14:30–17:00，最晚 15:00 抵達。18:30 Burapa 晚餐。",
 "上午 Ari 選兩間店；13:30 Café Narasingh 與帕亞泰宮御會館同園區，週三僅外觀不預設可進宮。15:00 Boyis、16:00 Siam 採買；以不趕路為主，大城仍為備選。",
@@ -1850,6 +1852,42 @@ function saveDaily(box,id){
         return '<div>'+(!noSketch&&(scenicMeals.includes(id)||compact)?dishSketch(id):'')+'<b>'+name+(id===53?'提醒':'推薦點法')+'</b> '+dishes[id]+' '+label+'</div>';
       }).join('')+'</div>';
     }
+    const laundryShops = {
+  "nimman": [
+    "TWJ Coin Laundry",
+    "ChIJYSu0egw72jARS0-bjDuwgpk",
+    "4 分・290 公尺",
+    "24 小時｜尼曼 17 巷，可投幣，店內有售洗衣精。"
+  ],
+  "bed": [
+    "Clean Pro Express",
+    "ChIJX2xvh6M72jARWXNIRwAxNw4",
+    "2 分・160 公尺",
+    "24 小時｜Samlan 1 巷，有烘衣機、兌幣機及洗衣精。"
+  ],
+  "away": [
+    "Skywash Wash & Dry",
+    "ChIJ8VN6HwA72jARDGnC64j6IAM",
+    "6 分・450 公尺",
+    "24 小時｜Kotchasarn 路 81 號，PTT 加油站內。先看洗衣機與烘衣機各用硬幣或代幣，再換錢。"
+  ],
+  "parkinn": [
+    "Coin Machine Super Fast",
+    "ChIJNZE02Aef4jARHaz9L0JIIto",
+    "3 分・220 公尺",
+    "10:00–19:00｜Sukhumvit Suites G 樓。自助投幣及烘衣設備尚未確認，先詢問店家。"
+  ]
+};
+    function laundryInfo(key, slot) {
+      const [name, id, walk, note] = laundryShops[key];
+      const url = gmap(name) + '&amp;query_place_id=' + id;
+      return `<aside class="wash-info">
+        <strong>${slot || '附近洗衣店'}</strong>
+        <div>${name} · 步行約 ${walk}</div>
+        <div class="bk-note">${note}</div>
+        <a class="chip-btn" href="${url}" target="_blank" rel="noopener" aria-label="${name} Google Maps">${IC.pin}洗衣店地圖</a>
+      </aside>`;
+    }
     function renderDaily() {
       const d = DAYS[currentDayIdx];
       const h = HOTELS[d.hotelKey];
@@ -1910,6 +1948,7 @@ function saveDaily(box,id){
                   ` : ""}
                   ${it.walkBefore ? `<div class="walk-detail">${it.walkBefore}</div>` : ""}
                   <p class="tl-desc">${it.desc}</p>
+                  ${it.laundry ? laundryInfo(d.hotelKey, it.laundry) : ""}
                   ${it.walkNote ? `<div class="walk-detail">${it.walkNote}</div>` : ""}
                   ${mealNotes(mealIds[sketches[d.day-1][i]])}
                   ${it.source ? `<a class="chip-btn" href="${it.source}" target="_blank" rel="noopener">營業資訊來源 ↗</a>` : ""}
@@ -2003,6 +2042,7 @@ function saveDaily(box,id){
             <div class="hc-thai">${h.thaiName}</div>
             <div class="hc-addr">${h.address}</div>
             <div class="bk-note" style="margin-bottom:12px;">${h.note}</div>
+            ${laundryInfo(key)}
             <div class="btn-group">
               <button class="chip-btn" onclick="showHotelCard('${key}')">${IC.car}<span>放大給司機看</span></button>
               <a class="chip-btn map" href="${gmap(h.mapQuery)}" target="_blank" rel="noopener">${IC.pin}<span>Google Maps</span></a>
